@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
    const broken=await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute('href').slice(1))).map(a=>a.getAttribute('href')));
    ok(!broken.length,'Anchors: '+JSON.stringify(broken));
    if(file==='index.html'){
-    ok(!/R\$/.test(await p.locator('body').innerText()),'No public prices');
+    ok(await p.locator('.commercial-plan .commercial-price strong').allTextContents().then(x=>JSON.stringify(x)===JSON.stringify(['R$ 345,00','R$ 595,00','R$ 895,00'])),'Current public prices');
     await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')!==null,'FAQ open');
     await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')===null,'FAQ closed');
     if(width<=1100){

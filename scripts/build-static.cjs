@@ -70,7 +70,7 @@ if(configuredURL){
   const old='https://usbrin.github.io/usbrin-site/';
   let home=fs.readFileSync(path.join(output,'index.html'),'utf8');
   home=home.split(old).join(base+'/');
-  if(process.env.VERCEL_ENV==='preview') home=home.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow">');
+  if(process.env.VERCEL_ENV==='preview'||(process.env.CF_PAGES_BRANCH&&process.env.CF_PAGES_BRANCH!==productionBranch)) home=home.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow">');
   fs.writeFileSync(path.join(output,'index.html'),home);
   let studio=fs.readFileSync(path.join(output,'studio.html'),'utf8');
   if(process.env.VERCEL_ENV==='production')

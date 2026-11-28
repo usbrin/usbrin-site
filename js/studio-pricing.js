@@ -6,11 +6,11 @@
   else root.USBRIN_PRICING=engine;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  const VERSION='mvp-2026-10-30';
+  const VERSION='mvp-2026-11-28';
   const PRODUCTS=Object.freeze({
-    landing:Object.freeze({label:'USBRIN Landing',base:690,pages:1,maxPages:1,description:'Uma página com até seis seções padrão'}),
-    business:Object.freeze({label:'USBRIN Business',base:1190,pages:5,maxPages:15,description:'Até cinco páginas padronizadas'}),
-    catalogo:Object.freeze({label:'USBRIN Catálogo',base:1790,pages:5,maxPages:15,description:'Até 20 itens de catálogo, sem checkout'})
+    landing:Object.freeze({label:'USBRIN Landing',base:345,pages:1,maxPages:1,description:'Uma página com até seis seções padrão'}),
+    business:Object.freeze({label:'USBRIN Business',base:595,pages:5,maxPages:15,description:'Até cinco páginas padronizadas'}),
+    catalogo:Object.freeze({label:'USBRIN Catálogo',base:895,pages:5,maxPages:15,description:'Até 20 itens de catálogo, sem checkout'})
   });
   const FEATURES=Object.freeze({
     whatsapp:Object.freeze({label:'Botão de WhatsApp',price:0}),
