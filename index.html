@@ -2,6 +2,25 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<style>
+html.usbrin-intro-pending { background: #000 !important; }
+html.usbrin-intro-pending body { visibility: hidden; }
+#usbrin-opening[open] { visibility: visible; display: block; position: fixed; inset: 0; margin: 0; padding: 0; border: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; overflow: hidden; opacity: 1; transition: opacity 400ms ease; }
+#usbrin-opening::backdrop { background: transparent; }
+#usbrin-opening video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; display: block; margin: 0; }
+#usbrin-opening[open].usbrin-opening-out { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #usbrin-opening[open] { transition: none; } }
+</style>
+<script>
+(() => {
+  try {
+    if (!('HTMLDialogElement' in window) || location.hash || document.referrer.startsWith(location.origin + '/') || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || sessionStorage.getItem('usbrin:intro:v1')) return;
+    sessionStorage.setItem('usbrin:intro:v1','1');
+    document.documentElement.classList.add('usbrin-intro-pending');
+    window.setTimeout(() => document.documentElement.classList.remove('usbrin-intro-pending'), 5000);
+  } catch (_) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>USBRIN — Criação de sites profissionais para empresas</title>
 <meta name="description" content="Sites profissionais para apresentar sua empresa, valorizar seus serviços e facilitar o contato com clientes. Conheça as demonstrações da USBRIN.">
@@ -21,9 +40,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261112-titulo">
-<link rel="stylesheet" href="css/intro.css?v=2">
 </head>
 <body>
+<dialog id="usbrin-opening" aria-label="Abertura institucional USBRIN">
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+</dialog>
+<script>
+(() => {
+  const root = document.documentElement;
+  const dialog = document.getElementById('usbrin-opening');
+  if (!root.classList.contains('usbrin-intro-pending')) { dialog.remove(); return; }
+  const video = dialog.querySelector('video');
+  let done = false, timer;
+  function finish(immediate = false) {
+    if (done) return;
+    done = true; clearTimeout(timer); video.pause();
+    root.classList.remove('usbrin-intro-pending');
+    if (immediate || !dialog.open) { if (dialog.open) dialog.close(); dialog.remove(); return; }
+    dialog.classList.add('usbrin-opening-out');
+    setTimeout(() => { dialog.close(); dialog.remove(); }, 400);
+  }
+  dialog.addEventListener('cancel', e => { e.preventDefault(); finish(); });
+  video.addEventListener('ended', () => finish());
+  video.addEventListener('error', () => finish(true));
+  video.addEventListener('playing', () => { if (done) return; clearTimeout(timer); timer = setTimeout(finish, 3400); }, {once:true});
+  try {
+    dialog.showModal();
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    timer = setTimeout(() => finish(true), 1200);
+    video.src = new URL('assets/usbrin-intro.mp4', document.baseURI).href;
+    video.play().catch(() => finish(true));
+  } catch (_) { finish(true); }
+})();
+</script>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="site-header">
@@ -691,6 +742,5 @@
 
 <script src="js/main.js?v=20261030" defer></script>
 <script src="js/quote.js?v=20261030-pt" defer></script>
-<script src="js/intro.js?v=2"></script>
 </body>
 </html>
