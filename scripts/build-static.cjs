@@ -24,6 +24,27 @@ fs.writeFileSync(path.join(output,'assets','usbrin-intro.mp4'),introVideo);
 const favicon = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-favicon.png.base64'),'utf8'),'base64');
 if(favicon.length!==898 || favicon.readUInt32BE(16)!==96 || favicon.readUInt32BE(20)!==96) throw new Error('Favicon inválido');
 fs.writeFileSync(path.join(output,'assets','usbrin-favicon-circular.png'),favicon);
+
+ // ICO com imagem PNG original de 96x96 e transparência preservada.
+const icoHeader=Buffer.alloc(22);
+icoHeader.writeUInt16LE(1,2);
+icoHeader.writeUInt16LE(1,4);
+icoHeader[6]=96; icoHeader[7]=96;
+icoHeader.writeUInt16LE(1,10);
+icoHeader.writeUInt16LE(32,12);
+icoHeader.writeUInt32LE(favicon.length,14);
+icoHeader.writeUInt32LE(22,18);
+fs.writeFileSync(path.join(output,'favicon.ico'),Buffer.concat([icoHeader,favicon]));
+// Padronizar apenas páginas institucionais; demonstrações mantêm identidade própria.
+for(const filename of ['index.html','studio.html','privacidade.html','parceiros.html','portfolio.html']){
+  const target=path.join(output,filename);
+  let html=fs.readFileSync(target,'utf8');
+  html=html.replace(/<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["'][^>]*>/gi,'');
+  if(!/<\/head>/i.test(html)) throw new Error('Cabeçalho ausente: '+filename);
+  html=html.replace(/<\/head>/i,'<link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="96x96" href="/assets/usbrin-favicon-circular.png">\n</head>');
+  fs.writeFileSync(target,html);
+}
+
 // PUBLIC_SITE_URL overrides the default for a later custom domain.
 function cloudflareProductionUrl(raw){
   if(!raw)return '';
