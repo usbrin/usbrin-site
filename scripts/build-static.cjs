@@ -18,6 +18,9 @@ for(const folder of folders){
   if(!fs.existsSync(source)) throw new Error('Diretório obrigatório ausente: '+folder);
   fs.cpSync(source,path.join(output,folder),{recursive:true});
 }
+const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-intro.mp4.base64'),'utf8'),'base64');
+if(introVideo.toString('ascii',4,8)!=='ftyp') throw new Error('Vídeo institucional inválido');
+fs.writeFileSync(path.join(output,'assets','usbrin-intro.mp4'),introVideo);
 // PUBLIC_SITE_URL overrides the default for a later custom domain.
 function cloudflareProductionUrl(raw){
   if(!raw)return '';
