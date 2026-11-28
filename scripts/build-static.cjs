@@ -21,6 +21,9 @@ for(const folder of folders){
 const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-intro.mp4.base64'),'utf8'),'base64');
 if(introVideo.toString('ascii',4,8)!=='ftyp') throw new Error('Vídeo institucional inválido');
 fs.writeFileSync(path.join(output,'assets','usbrin-intro.mp4'),introVideo);
+const favicon = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-favicon.png.base64'),'utf8'),'base64');
+if(favicon.length!==898 || favicon.readUInt32BE(16)!==96 || favicon.readUInt32BE(20)!==96) throw new Error('Favicon inválido');
+fs.writeFileSync(path.join(output,'assets','usbrin-favicon-circular.png'),favicon);
 // PUBLIC_SITE_URL overrides the default for a later custom domain.
 function cloudflareProductionUrl(raw){
   if(!raw)return '';
