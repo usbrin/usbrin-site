@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
-const pages = ['index.html','studio.html','privacidade.html','parceiros.html','portfolio.html','demo-forno-82.html','demo-salao-orla.html','demo-eixo-consultoria.html','demo-doce-mira.html','demo-opala-cloud.html','demo-nara-derma.html','demo-pausa.html','demo-arena-movimento.html','demo-aflora-spa.html','demo-linho-interiores.html','demo-casa-smash.html','demo-aurora-eventos.html','demo-maia-advocacia.html','demo-brilho-casa.html','demo-luz-solar.html','demo-barbearia-quadro.html','demo-escola-trilhas.html','demo-oficio-tecnico.html','demo-aulas-prisma.html','demo-vertice-digital.html','demo-casa-rio.html','demo-rota-brasil.html','demo-selva-viva.html','demo-ponto-filmes.html','demo-grid-estudio.html','demo-harmonia-lab.html','demo-cafe-orvalho.html','demo-helena-luz.html','demo-vereda-planejados.html','demo-sorriso-claro.html','demo-vista-hotel.html','demo-motor-forma.html','demo-aurea-joias.html','demo-essencia-cosmeticos.html','demo-lume-moda.html','demo-base-norte.html','demo-volta-tech.html','demo-casa-patta.html','demo-norte-contabil.html','demo-nexo-automacao.html','demo-pilar.html','demo-nimbo.html','demo-atelier.html','demo-fluxo.html','demo-flor-raiz.html','demo-ponte-idiomas.html','demo-clinica.html','demo-construtora.html','demo-imobiliaria.html','demo-restaurante.html','sitemap.xml','_headers'];
+const pages = ['index.html','studio.html','privacidade.html','parceiros.html','portfolio.html','demo-forno-82.html','demo-salao-orla.html','demo-eixo-consultoria.html','demo-doce-mira.html','demo-opala-cloud.html','demo-nara-derma.html','demo-pausa.html','demo-arena-movimento.html','demo-aflora-spa.html','demo-linho-interiores.html','demo-casa-smash.html','demo-aurora-eventos.html','demo-maia-advocacia.html','demo-brilho-casa.html','demo-luz-solar.html','demo-barbearia-quadro.html','demo-escola-trilhas.html','demo-oficio-tecnico.html','demo-aulas-prisma.html','demo-vertice-digital.html','demo-casa-rio.html','demo-rota-brasil.html','demo-selva-viva.html','demo-ponto-filmes.html','demo-grid-estudio.html','demo-harmonia-lab.html','demo-cafe-orvalho.html','demo-helena-luz.html','demo-vereda-planejados.html','demo-sorriso-claro.html','demo-vista-hotel.html','demo-motor-forma.html','demo-aurea-joias.html','demo-essencia-cosmeticos.html','demo-lume-moda.html','demo-base-norte.html','demo-volta-tech.html','demo-casa-patta.html','demo-norte-contabil.html','demo-nexo-automacao.html','demo-pilar.html','demo-nimbo.html','demo-atelier.html','demo-fluxo.html','demo-flor-raiz.html','demo-ponte-idiomas.html','demo-clinica.html','demo-construtora.html','demo-imobiliaria.html','demo-restaurante.html','sitemap.xml','robots.txt','_headers'];
 const folders = ['assets','css','js'];
 fs.rmSync(output, {recursive:true,force:true});
 fs.mkdirSync(output,{recursive:true});
@@ -22,10 +22,13 @@ const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-in
 if(introVideo.toString('ascii',4,8)!=='ftyp') throw new Error('Vídeo institucional inválido');
 fs.writeFileSync(path.join(output,'assets','usbrin-intro.mp4'),introVideo);
 const favicon = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-favicon.png.base64'),'utf8'),'base64');
-if(favicon.length!==898 || favicon.readUInt32BE(16)!==96 || favicon.readUInt32BE(20)!==96) throw new Error('Favicon inválido');
+if(favicon.length<33 || favicon.toString('hex',0,8)!=='89504e470d0a1a0a' ||
+   favicon.toString('ascii',12,16)!=='IHDR' ||
+   favicon.readUInt32BE(16)!==96 || favicon.readUInt32BE(20)!==96 ||
+   favicon[24]!==8 || favicon[25]!==6) throw new Error('Favicon deve ser um PNG RGBA de 96x96.');
 fs.writeFileSync(path.join(output,'assets','usbrin-favicon-circular.png'),favicon);
 
- // ICO com imagem PNG original de 96x96 e transparência preservada.
+// Compatibilidade com clientes que solicitam /favicon.ico diretamente.
 const icoHeader=Buffer.alloc(22);
 icoHeader.writeUInt16LE(1,2);
 icoHeader.writeUInt16LE(1,4);
@@ -41,7 +44,7 @@ for(const filename of ['index.html','studio.html','privacidade.html','parceiros.
   let html=fs.readFileSync(target,'utf8');
   html=html.replace(/<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["'][^>]*>/gi,'');
   if(!/<\/head>/i.test(html)) throw new Error('Cabeçalho ausente: '+filename);
-  html=html.replace(/<\/head>/i,'<link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico">\n<link rel="icon" type="image/png" sizes="96x96" href="/assets/usbrin-favicon-circular.png">\n</head>');
+  html=html.replace(/<\/head>/i,'<link rel="icon" type="image/png" sizes="96x96" href="/assets/usbrin-favicon-circular.png">\n</head>');
   fs.writeFileSync(target,html);
 }
 
