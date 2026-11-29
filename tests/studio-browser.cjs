@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
   for(const width of [320,390,768,1024,1440]){
     await page.setViewportSize({width,height:900});await page.goto(url);await page.locator('#estimate').waitFor();
     ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow '+width);
-    ok(await page.locator('#estimate').innerText()==='R$ 1.190'||(await page.locator('#estimate').innerText()).replace(/\s/g,' ')==='R$ 1.190','initial price '+width);
+    ok(await page.locator('#estimate').innerText()==='R$ 595'||(await page.locator('#estimate').innerText()).replace(/\s/g,' ')==='R$ 595','initial price '+width);
     ok(await page.locator('#site-preview').isVisible(),'preview visible '+width);
   }
   await page.setViewportSize({width:1280,height:900});await page.goto(url);
@@ -32,11 +32,11 @@ const server=http.createServer((req,res)=>{
   await page.setViewportSize({width:1280,height:900});await page.goto(url);
   await page.locator('input[name="product"][value="landing"]').check();
   ok(await page.locator('#pages option').count()===1,'landing one page');
-  ok((await page.locator('#estimate').innerText()).includes('690'),'landing amount');
+  ok((await page.locator('#estimate').innerText()).includes('345'),'landing amount');
   await page.locator('input[name="product"][value="business"]').check();
   await page.locator('#pages').selectOption('7');
   await page.locator('input[name="feature"][value="blog"]').check();
-  ok((await page.locator('#estimate').innerText()).includes('1.880'),'seven pages plus blog');
+  ok((await page.locator('#estimate').innerText()).includes('1.285'),'seven pages plus blog');
   await page.locator('#special').check();
   ok(!(await page.locator('#manual-review').isHidden()),'special manual review');
   ok((await page.locator('#estimate').innerText()).startsWith('A partir de'),'manual estimate label');

@@ -1,7 +1,8 @@
 const fs=require('fs'), path=require('path'),http=require('http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const server=http.createServer((req,res)=>{let f=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(f.endsWith('/'))f+='index.html';try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','webp':'image/webp','png':'image/png'})[f.split('.').pop()]||'application/octet-stream');res.end(b);}catch{res.statusCode=404;res.end('Not found');}});
+require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-static.cjs')],{cwd:root});
+const server=http.createServer((req,res)=>{let f=path.join(root,'dist',decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(f.endsWith('/'))f+='index.html';try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','webp':'image/webp','png':'image/png'})[f.split('.').pop()]||'application/octet-stream');res.end(b);}catch{res.statusCode=404;res.end('Not found');}});
 
 const assert=require('node:assert/strict');
 (async()=>{
@@ -20,7 +21,10 @@ const assert=require('node:assert/strict');
    const broken=await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute('href').slice(1))).map(a=>a.getAttribute('href')));
    ok(!broken.length,'Anchors: '+JSON.stringify(broken));
    if(file==='index.html'){
-    ok(!/R\$/.test(await p.locator('body').innerText()),'No public prices');
+    ok(JSON.stringify(await p.locator('.commercial-plan .commercial-price strong').allTextContents())===JSON.stringify(['R$ 345,00','R$ 595,00','R$ 895,00']),'Current public prices');
+    ok(await p.locator('#faq details').count()===15,'15 FAQ entries');
+    ok(await p.locator('#usbrin-about-title').isVisible(),'Institutional section visible');
+    ok(await p.locator('.usbrin-about-premium ol li').count()===4,'Four institutional pillars');
     await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')!==null,'FAQ open');
     await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')===null,'FAQ closed');
     if(width<=1100){
