@@ -4,11 +4,13 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
+require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-static.cjs')],{cwd:root,stdio:'inherit'});
+const publicRoot=path.join(root,'dist');
 const server=http.createServer((req,res)=>{
-  let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
-  if(!f.startsWith(root+path.sep)) {res.writeHead(403);return res.end();}
+  let f=path.resolve(publicRoot,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+  if(!f.startsWith(publicRoot+path.sep)) {res.writeHead(403);return res.end();}
   if(f.endsWith(path.sep))f=path.join(f,'index.html');
-  try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','css':'text/css','js':'text/javascript','png':'image/png','webp':'image/webp'})[path.extname(f).slice(1)]||'application/octet-stream');res.end(b)}
+  try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','css':'text/css','js':'text/javascript','png':'image/png','webp':'image/webp','svg':'image/svg+xml','ico':'image/x-icon','woff2':'font/woff2'})[path.extname(f).slice(1)]||'application/octet-stream');res.end(b)}
   catch(_){res.writeHead(404);res.end('Not found');}
 });
 (async()=>{

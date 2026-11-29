@@ -6,11 +6,14 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
+// Testar o mesmo pacote estático publicado pelo Cloudflare, inclusive assets gerados.
+require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-static.cjs')],{cwd:root,stdio:'inherit'});
+const publicRoot=path.join(root,'dist');
 const port=8013;
-const type={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/png',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon',xml:'application/xml'};
+const type={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/png',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon',xml:'application/xml',mp4:'video/mp4',woff2:'font/woff2'};
 const server=http.createServer((req,res)=>{
-  let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
-  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+  let file=path.resolve(publicRoot,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+  if(!file.startsWith(publicRoot+path.sep)){res.writeHead(403);res.end();return;}
   if(file.endsWith(path.sep))file=path.join(file,'index.html');
   try{const b=fs.readFileSync(file);res.writeHead(200,{'Content-Type':type[path.extname(file).slice(1)]||'application/octet-stream'});res.end(b);}
   catch{res.writeHead(404);res.end('Not found');}
@@ -24,6 +27,23 @@ const server=http.createServer((req,res)=>{
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',resp=>{if(resp.url().startsWith('http://127.0.0.1:'+port)&&resp.status()>=400)errors.push(resp.status()+' '+resp.url());});
   const base='http://127.0.0.1:'+port+'/';
+  // Regressão explícita: a URL pública precisa entregar o PNG transparente real.
+  const icon=await page.request.get(base+'assets/usbrin-favicon-circular.png');
+  ok(icon.status()===200,'Favicon circular disponível por HTTP');
+  ok((icon.headers()['content-type']||'').startsWith('image/png'),'Favicon servido como PNG');
+  const png=await icon.body();
+  ok(png.length>=33&&png.toString('hex',0,8)==='89504e470d0a1a0a'&&png.toString('ascii',12,16)==='IHDR'&&png.readUInt32BE(16)===96&&png.readUInt32BE(20)===96&&png[24]===8&&png[25]===6,'Favicon PNG RGBA 96x96');
+  ok(png.equals(Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-favicon.png.base64'),'utf8'),'base64')),'Favicon publicado corresponde ao asset aprovado');
+  const ico=await page.request.get(base+'favicon.ico');
+  ok(ico.status()===200,'Fallback favicon.ico disponível por HTTP');
+  const icoBytes=await ico.body();
+  ok(icoBytes.length===png.length+22&&icoBytes.readUInt16LE(2)===1&&icoBytes.readUInt16LE(4)===1&&icoBytes.subarray(22).equals(png),'Fallback ICO contém o mesmo PNG');
+  for(const filename of ['index.html','portfolio.html','studio.html']){
+    const response=await page.request.get(base+filename);
+    ok(response.status()===200,'Página institucional disponível: '+filename);
+    const html=await response.text();
+    ok(/<link rel="icon" type="image\/png" sizes="96x96" href="\/assets\/usbrin-favicon-circular\.png">/.test(html),'Referência padronizada ao favicon: '+filename);
+  }
   const demos=['portfolio.html','demo-restaurante.html','demo-construtora.html','demo-clinica.html','demo-imobiliaria.html','demo-atelier.html','demo-fluxo.html','demo-flor-raiz.html','demo-ponte-idiomas.html','demo-pilar.html','demo-nimbo.html','demo-norte-contabil.html','demo-nexo-automacao.html','demo-volta-tech.html','demo-casa-patta.html','demo-lume-moda.html','demo-base-norte.html','demo-aurea-joias.html','demo-essencia-cosmeticos.html','demo-vista-hotel.html','demo-motor-forma.html','demo-vereda-planejados.html','demo-sorriso-claro.html','demo-cafe-orvalho.html','demo-helena-luz.html','demo-forno-82.html','demo-salao-orla.html','demo-eixo-consultoria.html','demo-doce-mira.html','demo-opala-cloud.html','demo-nara-derma.html','demo-pausa.html','demo-arena-movimento.html','demo-aflora-spa.html','demo-linho-interiores.html','demo-casa-smash.html','demo-aurora-eventos.html','demo-maia-advocacia.html','demo-brilho-casa.html','demo-luz-solar.html','demo-barbearia-quadro.html','demo-escola-trilhas.html','demo-oficio-tecnico.html','demo-aulas-prisma.html','demo-vertice-digital.html','demo-casa-rio.html','demo-rota-brasil.html','demo-selva-viva.html','demo-ponto-filmes.html','demo-grid-estudio.html','demo-harmonia-lab.html'];
   for(const width of [360,390,768,1366]){
     await page.setViewportSize({width,height:850});
