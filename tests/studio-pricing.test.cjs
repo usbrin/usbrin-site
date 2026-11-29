@@ -6,33 +6,33 @@ const pricing=require('../js/studio-pricing.js');
 
 test('institucional padrão',()=>{
   const q=pricing.calculate({});
-  assert.equal(q.estimate,1190);
+  assert.equal(q.estimate,595);
   assert.equal(q.pages,5);
   assert.equal(q.reviewRequired,false);
 });
 test('landing é limitada a uma página',()=>{
   const q=pricing.calculate({product:'landing',pages:9,features:[]});
   assert.equal(q.pages,1);
-  assert.equal(q.estimate,690);
+  assert.equal(q.estimate,345);
 });
 test('páginas extras só são cobradas acima da franquia',()=>{
-  assert.equal(pricing.calculate({pages:3,features:[]}).estimate,1190);
-  assert.equal(pricing.calculate({pages:7,features:[]}).estimate,1430);
+  assert.equal(pricing.calculate({pages:3,features:[]}).estimate,595);
+  assert.equal(pricing.calculate({pages:7,features:[]}).estimate,835);
 });
 test('preços de complementos e deduplicação',()=>{
   const q=pricing.calculate({features:['blog','blog','galeria','formulario','whatsapp','unexpected']});
-  assert.equal(q.estimate,1970);
+  assert.equal(q.estimate,1375);
   assert.deepEqual(q.features,['blog','galeria','formulario','whatsapp']);
 });
 test('projeto especial exige análise e não é precificado automaticamente',()=>{
   const q=pricing.calculate({special:true});
   assert.equal(q.reviewRequired,true);
-  assert.equal(q.estimate,1190);
+  assert.equal(q.estimate,595);
 });
 test('catálogo ampliado exige análise',()=>{
   const q=pricing.calculate({product:'catalogo',largeCatalog:true});
   assert.equal(q.reviewRequired,true);
-  assert.equal(q.estimate,1790);
+  assert.equal(q.estimate,895);
 });
 test('flag de catálogo ampliado não afeta outros produtos',()=>{
   const q=pricing.calculate({product:'business',largeCatalog:true});
@@ -42,7 +42,7 @@ test('flag de catálogo ampliado não afeta outros produtos',()=>{
 test('limite e valores inválidos não entram nos cálculos',()=>{
   assert.equal(pricing.calculate({product:'business',pages:9999,features:[]}).pages,15);
   assert.equal(pricing.calculate({product:'business',pages:-3,features:[]}).pages,1);
-  assert.equal(pricing.calculate({product:'invalid',features:['invalid']}).estimate,1190);
+  assert.equal(pricing.calculate({product:'invalid',features:['invalid']}).estimate,595);
   assert.equal(pricing.calculate({product:'catalogo',pages:'não é um número',features:[]}).pages,5);
 });
 test('estilo visual não altera o preço no MVP',()=>{
