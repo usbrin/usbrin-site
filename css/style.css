@@ -1011,14 +1011,14 @@ body.menu-open{overflow:hidden;}
 
 /* USBRIN: navegacao horizontal compacta sem sobrepor a marca e o CTA.
    Em telas intermediarias, preserva todas as opcoes no menu recolhivel. */
-@media (min-width:1301px){
+@media (min-width:1101px){
   .site-header .container{
     max-width:1500px;
     height:78px;
-    display:flex;
+    display:grid;
+    grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr);
     align-items:center;
-    justify-content:space-between;
-    gap:clamp(16px,1.6vw,28px);
+    gap:clamp(12px,1.4vw,24px);
   }
   .site-header .brand{flex:0 0 auto;}
   .site-header .main-nav{
@@ -1035,16 +1035,12 @@ body.menu-open{overflow:hidden;}
     font-size:clamp(12px,.95vw,14px);
     line-height:1.4;
   }
-  .site-header .header-actions{flex:0 0 auto;}
+  .site-header .header-actions{flex:0 0 auto;justify-self:end;}
   .site-header .header-actions .btn-primary{padding:11px 17px;white-space:nowrap;}
 }
-/* O menu completo passa ao botao em vez de quebrar a linha no desktop estreito. */
-@media (min-width:1101px) and (max-width:1300px){
-  .site-header .container{height:78px;display:flex;align-items:center;justify-content:space-between;}
-  .site-header .main-nav{display:none;}
-  .site-header .nav-toggle{display:flex;}
-  .mobile-nav{display:flex;}
-}
+/* CTA do cabecalho: retangular, com cantos suaves, sem alterar os demais botoes. */
+.site-header .header-actions .btn-primary,
+.mobile-nav .btn-primary{border-radius:8px;}
 
 /* USBRIN Studio: apresentacao breve na pagina inicial */
 .studio-home{padding:88px 0;}
@@ -1217,3 +1213,65 @@ body.menu-open{overflow:hidden;}
 @media(prefers-reduced-motion:no-preference){.usbrin-about-proof{transition:color .18s ease}}
 @media(max-width:920px){.usbrin-about-premium .usbrin-about-layout{gap:5%}}
 @media(max-width:720px){.usbrin-about-premium{padding:80px 0}.usbrin-about-premium .usbrin-about-layout{grid-template-columns:minmax(0,1fr);gap:32px}.usbrin-about-label{margin-bottom:18px}.usbrin-about-premium li{padding:18px 0}.usbrin-about-copy{margin-top:22px}}
+
+/* Rodape institucional da pagina inicial — grupos tematicos e contato principal. */
+.footer-top--organized{
+  grid-template-columns:1.05fr .85fr 1fr 1fr 1.4fr;
+  align-items:start;
+  gap:clamp(20px,2.3vw,32px);
+}
+.footer-top--organized .footer-col{min-width:0;}
+.footer-top--organized .footer-col h2{color:var(--text-soft);}
+.footer-top--organized .footer-col a{overflow-wrap:anywhere;}
+.footer-top--organized .footer-contact-label{
+  display:block;
+  color:var(--text-secondary);
+  font-size:11px;
+  line-height:1.4;
+  margin-bottom:4px;
+}
+.footer-top--organized .footer-contact-primary{
+  color:var(--text);
+  font-weight:600;
+}
+@media(max-width:1100px){
+  .footer-top--organized{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;}
+  .footer-top--organized .footer-brand{grid-column:1/-1;}
+}
+@media(max-width:520px){
+  .footer-top--organized{grid-template-columns:1fr;gap:28px;}
+}
+
+/* Navegacao da home: junto à marca, dois grupos e CTA na extremidade direita. */
+@media (min-width:1101px){
+  .site-header--grouped .container{
+    display:flex;
+    justify-content:flex-start;
+    gap:clamp(16px,1.8vw,30px);
+  }
+  .site-header--grouped .main-nav{
+    flex:0 1 auto;
+    justify-content:flex-start;
+    gap:clamp(10px,1.1vw,19px);
+  }
+  .site-header--grouped .main-nav a{
+    flex:0 0 auto;
+    font-size:clamp(12px,.93vw,14px);
+    white-space:nowrap;
+  }
+  .site-header--grouped .main-nav .nav-divider{
+    flex:0 0 1px;
+    height:20px;
+    background:var(--border-strong);
+    margin-inline:2px;
+  }
+  .site-header--grouped .header-actions{margin-left:auto;}
+}
+/* No menu recolhivel, a divisoria passa a ser horizontal. */
+.mobile-nav--grouped .nav-divider{
+  display:block;
+  flex:0 0 1px;
+  width:100%;
+  background:var(--border-strong);
+  margin:6px 0;
+}
