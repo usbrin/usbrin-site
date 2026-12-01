@@ -1241,3 +1241,37 @@ body.menu-open{overflow:hidden;}
 @media(max-width:520px){
   .footer-top--organized{grid-template-columns:1fr;gap:28px;}
 }
+
+/* Navegacao da home: junto à marca, dois grupos e CTA na extremidade direita. */
+@media (min-width:1101px){
+  .site-header--grouped .container{
+    display:flex;
+    justify-content:flex-start;
+    gap:clamp(16px,1.8vw,30px);
+  }
+  .site-header--grouped .main-nav{
+    flex:0 1 auto;
+    justify-content:flex-start;
+    gap:clamp(10px,1.1vw,19px);
+  }
+  .site-header--grouped .main-nav a{
+    flex:0 0 auto;
+    font-size:clamp(12px,.93vw,14px);
+    white-space:nowrap;
+  }
+  .site-header--grouped .main-nav .nav-divider{
+    flex:0 0 1px;
+    height:20px;
+    background:var(--border-strong);
+    margin-inline:2px;
+  }
+  .site-header--grouped .header-actions{margin-left:auto;}
+}
+/* No menu recolhivel, a divisoria passa a ser horizontal. */
+.mobile-nav--grouped .nav-divider{
+  display:block;
+  flex:0 0 1px;
+  width:100%;
+  background:var(--border-strong);
+  margin:6px 0;
+}
