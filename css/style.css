@@ -1011,7 +1011,7 @@ body.menu-open{overflow:hidden;}
 
 /* USBRIN: navegacao horizontal compacta sem sobrepor a marca e o CTA.
    Em telas intermediarias, preserva todas as opcoes no menu recolhivel. */
-@media (min-width:1301px){
+@media (min-width:1101px){
   .site-header .container{
     max-width:1500px;
     height:78px;
@@ -1026,7 +1026,7 @@ body.menu-open{overflow:hidden;}
     flex:1 1 auto;
     min-width:0;
     width:auto;
-    justify-content:center;
+    justify-content:flex-end;
     gap:clamp(12px,1.3vw,22px);
     white-space:nowrap;
     border-top:0;
@@ -1038,13 +1038,9 @@ body.menu-open{overflow:hidden;}
   .site-header .header-actions{flex:0 0 auto;}
   .site-header .header-actions .btn-primary{padding:11px 17px;white-space:nowrap;}
 }
-/* O menu completo passa ao botao em vez de quebrar a linha no desktop estreito. */
-@media (min-width:1101px) and (max-width:1300px){
-  .site-header .container{height:78px;display:flex;align-items:center;justify-content:space-between;}
-  .site-header .main-nav{display:none;}
-  .site-header .nav-toggle{display:flex;}
-  .mobile-nav{display:flex;}
-}
+/* CTA do cabecalho: retangular, com cantos suaves, sem alterar os demais botoes. */
+.site-header .header-actions .btn-primary,
+.mobile-nav .btn-primary{border-radius:8px;}
 
 /* USBRIN Studio: apresentacao breve na pagina inicial */
 .studio-home{padding:88px 0;}
