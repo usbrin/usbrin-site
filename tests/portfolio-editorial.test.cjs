@@ -7,7 +7,7 @@ test('Café Orvalho: catálogo de nove itens, busca, filtros e ordenação',()=>
  assert.equal(model.catalog('Todos','latte').length,1);assert.equal(model.catalog('Todos','Café').length>=1,true);
  assert.equal(model.catalog('Todos','','menor')[0].id,'o01');
  assert.equal(model.catalog('Todos','','maior')[0].id,'o06');
- for(const item of model.menu){assert.ok(item.price>0);assert.ok(item.photo.startsWith('https://images.unsplash.com/photo-'));assert.ok(item.note);}
+ for(const item of model.menu){assert.ok(item.price>0);assert.ok(item.photo.startsWith('/assets/projetos/photo-'));assert.ok(item.note);}
 });
 test('Cafeteria: seleção limita quatro itens diferentes e soma quantidade corretamente',()=>{
  assert.deepEqual(model.selection([]),{items:[],total:0,quantity:0});
@@ -29,7 +29,7 @@ test('Cafeteria: três sugestões por ocasião permanecem válidas',()=>{
 test('Helena Luz: oito referências e filtros sem atribuição de autoria fictícia',()=>{
  assert.equal(model.work.length,8);assert.equal(new Set(model.work.map(x=>x.id)).size,8);
  assert.equal(model.gallery('Todos').length,8);assert.equal(model.gallery('Retratos').length,3);assert.equal(model.gallery('Editorial').length,3);assert.equal(model.gallery('Histórias').length,2);assert.equal(model.gallery('invalid').length,0);
- assert.ok(model.work.every(x=>x.photo.startsWith('https://images.unsplash.com/photo-')&&x.caption&&x.category));
+ assert.ok(model.work.every(x=>x.photo.startsWith('/assets/projetos/photo-')&&x.caption&&x.category));
 });
 test('Helena Luz: briefing somente institucional, com limites de texto',()=>{
  const settings={type:'editorial',place:'externo',delivery:'selecao',notes:'Luz natural e fotografias de produto'};

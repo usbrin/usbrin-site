@@ -8,7 +8,7 @@ test('Cada vitrine tem categorias e seis produtos diferentes',()=>{
   assert.ok(commerce.collections[store]);
   assert.equal(commerce.list(store).length,6);
   assert.equal(new Set(commerce.list(store).map(p=>p.id)).size,6);
-  for(const p of commerce.list(store)){assert.ok(p.variants.length>=2);assert.ok(p.price>0);assert.ok(/^https:\/\/images\.(unsplash\.com\/photo-|pexels\.com\/photos\/)/.test(p.image));assert.ok(p.alt.length>12);}
+  for(const p of commerce.list(store)){assert.ok(p.variants.length>=2);assert.ok(p.price>0);assert.ok(/^(?:\/assets\/projetos\/(?:photo-|pexels-)|https:\/\/images\.pexels\.com\/photos\/)/.test(p.image));assert.ok(p.alt.length>12);}
  }
  assert.equal(commerce.list('invalid').length,0);
  assert.equal(commerce.byId('none'),null);
@@ -52,7 +52,7 @@ test('Novos e-commerces têm estrutura sem checkout e imagens fotográficas',()=
   assert.match(html,/noindex,follow/);
   assert.match(html,/sem pedidos ou pagamentos reais/i);
   assert.match(html,/Finalização de compra indisponível/);
-  assert.match(html,/https:\/\/images\.unsplash\.com\/photo-/);
+  assert.match(html,/src="(?:https:\/\/images\.unsplash\.com\/|\/?assets\/projetos\/)photo-/);
   assert.match(html,/href="portfolio\.html"/);
   assert.match(html,/href="studio\.html"/);
   for(const id of ['catalog-search','catalog-sort','category-filters','product-grid','product-dialog','cart-dialog','detail-variant','detail-quantity','cart-items','cart-total']){

@@ -25,8 +25,8 @@ const assert=require('node:assert/strict');
     ok(await p.locator('#faq details').count()===15,'15 FAQ entries');
     ok(await p.locator('#usbrin-about-title').isVisible(),'Institutional section visible');
     ok(await p.locator('.usbrin-about-premium ol li').count()===4,'Four institutional pillars');
-    await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')!==null,'FAQ open');
-    await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')===null,'FAQ closed');
+    await p.locator('.faq-question').first().click();ok(await p.locator('#faq details').first().getAttribute('open')!==null,'FAQ open');
+    await p.locator('.faq-question').first().click();ok(await p.locator('#faq details').first().getAttribute('open')===null,'FAQ closed');
     if(width<=1100){
      await p.locator('.nav-toggle').click();ok(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='true','Menu opens');
      await p.locator('.mobile-nav a[href="#contato"]').first().click();ok(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='false','Menu closes on selection');
@@ -60,7 +60,7 @@ const assert=require('node:assert/strict');
  }
  await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../mobile-home.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../mobile-form.png'});
  await p.setViewportSize({width:1440,height:1000});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../desktop-home.png'});await p.locator('#demonstracoes').scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll('.demo-preview img')].every(i=>i.complete&&i.naturalWidth>0));ok(true,'Demo images decoded');await p.screenshot({path:root+'/../desktop-demos.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../desktop-form.png'});
- const nojs=await browser.newContext({javaScriptEnabled:false});const n=await nojs.newPage();await n.goto('http://localhost:8001/');ok(await n.locator('#quote-form').isHidden(),'No-JS form hidden');ok(await n.locator('.hero-copy').isVisible(),'No-JS content visible');await n.locator('.faq-question').first().click();ok(await n.locator('details').first().getAttribute('open')!==null,'No-JS FAQ');ok(await n.locator('.contact-actions a').count()===2,'No-JS direct contact');
+ const nojs=await browser.newContext({javaScriptEnabled:false});const n=await nojs.newPage();await n.goto('http://localhost:8001/');ok(await n.locator('#quote-form').isHidden(),'No-JS form hidden');ok(await n.locator('.hero-copy').isVisible(),'No-JS content visible');await n.locator('.faq-question').first().click();ok(await n.locator('#faq details').first().getAttribute('open')!==null,'No-JS FAQ');ok(await n.locator('.contact-actions a').count()===2,'No-JS direct contact');
  ok(errors.length===0,'No JS runtime errors');
  const output={checks,errors,networkFailures:[...new Map(network.map(x=>[x.url,x])).values()],viewports:[320,390,768,1024,1440],pages};
  console.log(JSON.stringify(output,null,2));fs.writeFileSync(root+'/../validation.json',JSON.stringify(output,null,2));await browser.close();server.close();

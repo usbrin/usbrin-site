@@ -12,7 +12,7 @@ test('Motor define 12 fichas conceituais e categorias válidas',()=>{
  assert.equal(lab.catalog('materials','Revestimentos').length,2);
  assert.equal(lab.catalog('fashion','Todos','camisa').length,1);
  assert.equal(lab.catalog('materials','Todos','pintura').length,2);
- for(const product of [...lab.fashion,...lab.materials])assert.ok(/^https:\/\/images\.unsplash\.com\/photo-/.test(product.photo));
+ for(const product of [...lab.fashion,...lab.materials])assert.ok(/^\/assets\/projetos\/photo-/.test(product.photo));
 });
 test('Composição permite três peças e recusa duplicadas ou desconhecidas',()=>{
  assert.deepEqual(lab.outfit(['f01','f02']),{pieces:2,total:65800});

@@ -5,7 +5,7 @@ const m=require('../js/portfolio-specialists.js');
 test('Vereda tem referências de três ambientes, acabamentos e layouts',()=>{
  assert.equal(m.rooms.length,3);assert.equal(m.finishes.length,3);assert.equal(m.layouts.length,3);
  assert.equal(new Set(m.rooms.map(x=>x.id)).size,3);
- assert.ok(m.rooms.every(x=>x.photo.startsWith('https://images.unsplash.com/photo-')&&x.highlights.length===3));
+ assert.ok(m.rooms.every(x=>x.photo.startsWith('/assets/projetos/photo-')&&x.highlights.length===3));
 });
 test('Vereda gera briefing sem preço, usando dimensões apenas aproximadas',()=>{
  const p={room:'cozinha',finish:'madeira',layout:'linear',width:3.2,height:2.5,notes:'Espaços fechados para utensílios'};
@@ -43,7 +43,7 @@ test('Páginas não representam serviços reais e não possuem âncoras ou IDs q
   assert.match(html,/src="js\/demo-specialists\.js"/);
   assert.match(html,/href="portfolio\.html"/);
   assert.match(html,/href="studio\.html"/);
-  assert.match(html,/https:\/\/images\.unsplash\.com\/photo-/);
+  assert.match(html,/src="(?:https:\/\/images\.unsplash\.com\/|\/?assets\/projetos\/)photo-/);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
   assert.equal(new Set(ids).size,ids.length,file+' ID duplicado');
   for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),file+' âncora ausente: '+id);

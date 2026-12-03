@@ -4,11 +4,10 @@
  */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.USBRINExperiences=api;})(typeof window==='undefined'?null:window,()=>{
 'use strict';
-const photo=id=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1200&q=80';
 const rooms=Object.freeze([
- Object.freeze({id:'classic',name:'Suíte Jardim',night:79000,guests:2,area:38,photo:photo('photo-1611892440504-42a792e24d32'),subtitle:'Luz natural, materiais suaves e uma atmosfera tranquila.',features:['Cama king-size','Área de descanso','Banheiro privativo']}),
- Object.freeze({id:'vista',name:'Suíte Panorama',night:112000,guests:3,area:54,photo:photo('photo-1566665797739-1674de7a421a'),subtitle:'Ambientes generosos para aproveitar o tempo sem pressa.',features:['Área de estar','Vista ilustrativa','Espaço adicional']}),
- Object.freeze({id:'residence',name:'Residência Vista',night:146000,guests:4,area:86,photo:photo('photo-1578683010236-d716f9a3f461'),subtitle:'Mais amplitude, privacidade e liberdade para compartilhar.',features:['Dois ambientes','Sala de convivência','Configuração familiar']})
+ Object.freeze({id:'classic',name:'Suíte Jardim',night:79000,guests:2,area:38,photo:'/assets/projetos/photo-1611892440504-42a792e24d32.webp',subtitle:'Luz natural, materiais suaves e uma atmosfera tranquila.',features:['Cama king-size','Área de descanso','Banheiro privativo']}),
+ Object.freeze({id:'vista',name:'Suíte Panorama',night:112000,guests:3,area:54,photo:'/assets/projetos/photo-1566665797739-1674de7a421a.webp',subtitle:'Ambientes generosos para aproveitar o tempo sem pressa.',features:['Área de estar','Vista ilustrativa','Espaço adicional']}),
+ Object.freeze({id:'residence',name:'Residência Vista',night:146000,guests:4,area:86,photo:'/assets/projetos/photo-1578683010236-d716f9a3f461.webp',subtitle:'Mais amplitude, privacidade e liberdade para compartilhar.',features:['Dois ambientes','Sala de convivência','Configuração familiar']})
 ]);
 const services=Object.freeze([
  Object.freeze({id:'express',name:'Cuidado Essencial',price:32000,hours:3,desc:'Etapas ilustrativas de lavagem técnica e acabamento visual.',includes:['Limpeza externa','Aspiração interna','Finalização de superfícies']}),

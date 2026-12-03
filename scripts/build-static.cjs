@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const pages = ['index.html','studio.html','privacidade.html','parceiros.html','portfolio.html','demo-forno-82.html','demo-salao-orla.html','demo-eixo-consultoria.html','demo-doce-mira.html','demo-opala-cloud.html','demo-nara-derma.html','demo-pausa.html','demo-arena-movimento.html','demo-aflora-spa.html','demo-linho-interiores.html','demo-casa-smash.html','demo-aurora-eventos.html','demo-maia-advocacia.html','demo-brilho-casa.html','demo-luz-solar.html','demo-barbearia-quadro.html','demo-escola-trilhas.html','demo-oficio-tecnico.html','demo-aulas-prisma.html','demo-vertice-digital.html','demo-casa-rio.html','demo-rota-brasil.html','demo-selva-viva.html','demo-ponto-filmes.html','demo-grid-estudio.html','demo-harmonia-lab.html','demo-cafe-orvalho.html','demo-helena-luz.html','demo-vereda-planejados.html','demo-sorriso-claro.html','demo-vista-hotel.html','demo-motor-forma.html','demo-aurea-joias.html','demo-essencia-cosmeticos.html','demo-lume-moda.html','demo-base-norte.html','demo-volta-tech.html','demo-casa-patta.html','demo-norte-contabil.html','demo-nexo-automacao.html','demo-pilar.html','demo-nimbo.html','demo-atelier.html','demo-fluxo.html','demo-flor-raiz.html','demo-ponte-idiomas.html','demo-clinica.html','demo-construtora.html','demo-imobiliaria.html','demo-restaurante.html','sitemap.xml','robots.txt','_headers'];
+pages.push('showroom.html');
 const folders = ['assets','css','js'];
 fs.rmSync(output, {recursive:true,force:true});
 fs.mkdirSync(output,{recursive:true});
@@ -17,6 +18,14 @@ for(const folder of folders){
   const source=path.join(root,folder);
   if(!fs.existsSync(source)) throw new Error('Diretório obrigatório ausente: '+folder);
   fs.cpSync(source,path.join(output,folder),{recursive:true});
+}
+// Usa exatamente o HTML da demonstração como documento editável do Studio.
+for (const demo of pages.filter(page => page.startsWith('demo-'))) {
+  const slug = demo.slice(5, -5);
+  const source = fs.readFileSync(path.join(output, demo), 'utf8');
+  const editable = source.replace(/<body\b/i, '<body data-project="' + slug + '"')
+    .replace(/<\/body>/i, '<script src="js/studio-modelo.js"></script></body>');
+  fs.writeFileSync(path.join(output, 'modelo-' + slug + '.html'), editable);
 }
 const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-intro.mp4.base64'),'utf8'),'base64');
 if(introVideo.toString('ascii',4,8)!=='ftyp') throw new Error('Vídeo institucional inválido');
@@ -100,7 +109,7 @@ if(configuredURL){
   fs.writeFileSync(path.join(output,'sitemap.xml'),sitemap);
 }
 const homepage=fs.readFileSync(path.join(output,'index.html'),'utf8');
-if(!homepage.includes('href="studio.html"')) throw new Error('Link do Studio ausente na página inicial.');
+if(!homepage.includes('href="showroom.html"')) throw new Error('Link do Studio ausente na página inicial.');
 const studioPage=fs.readFileSync(path.join(output,'studio.html'),'utf8');
 if(!studioPage.includes('id="studio-form"')) throw new Error('Formulário do Studio ausente.');
 console.log('Bundle estático gerado em dist: '+pages.length+' páginas e '+folders.length+' diretórios.');

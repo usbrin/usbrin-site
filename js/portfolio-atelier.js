@@ -4,7 +4,6 @@
  */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.USBRINAtelier=api;})(typeof window==='undefined'?null:window,function(){
 'use strict';
-const u=(id)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=920&q=78';
 const p=(id)=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=920';
 const jewelry=Object.freeze([
  {id:'j01',name:'Colar Aurora',category:'Colares',occasion:['aniversario','celebracao'],price:42900,photo:p('33740462'),detail:'Linha delicada com ponto de luz em composição ilustrativa.',finish:'Tom dourado',presentation:'Acessório de inspiração delicada'},
@@ -15,8 +14,8 @@ const jewelry=Object.freeze([
  {id:'j06',name:'Brincos Elo',category:'Brincos',occasion:['celebracao','cotidiano'],price:18900,photo:p('38984016'),detail:'Referência de brincos pequenos com desenho contemporâneo.',finish:'Tom prateado',presentation:'Peça conceitual'}
 ]);
 const cosmetics=Object.freeze([
- {id:'c01',name:'Gel Primeiro Passo',stage:'Limpar',texture:'leve',price:6900,photo:u('photo-1556228720-195a672e8a03'),detail:'Gel cosmético conceitual para uma experiência de rotina simples.',format:'Frasco ilustrativo · 150 mL'},
- {id:'c02',name:'Espuma Suave',stage:'Limpar',texture:'cremosa',price:7900,photo:u('photo-1608248543803-ba4f8c70ae0b'),detail:'Textura espumosa ilustrativa para a etapa de limpeza cosmética.',format:'Frasco ilustrativo · 160 mL'},
+ {id:'c01',name:'Gel Primeiro Passo',stage:'Limpar',texture:'leve',price:6900,photo:'/assets/projetos/photo-1556228720-195a672e8a03.webp',detail:'Gel cosmético conceitual para uma experiência de rotina simples.',format:'Frasco ilustrativo · 150 mL'},
+ {id:'c02',name:'Espuma Suave',stage:'Limpar',texture:'cremosa',price:7900,photo:'/assets/projetos/photo-1608248543803-ba4f8c70ae0b.webp',detail:'Textura espumosa ilustrativa para a etapa de limpeza cosmética.',format:'Frasco ilustrativo · 160 mL'},
  {id:'c03',name:'Loção Dia Claro',stage:'Hidratar',texture:'leve',price:11900,photo:p('28116999'),detail:'Loção de textura leve apresentada como conceito de produto.',format:'Frasco ilustrativo · 100 mL'},
  {id:'c04',name:'Creme Horizonte',stage:'Hidratar',texture:'cremosa',price:13900,photo:p('5911992'),detail:'Creme cosmético conceitual de textura mais encorpada.',format:'Pote ilustrativo · 50 g'},
  {id:'c05',name:'Óleo Ritual',stage:'Finalizar',texture:'cremosa',price:9900,photo:p('7797735'),detail:'Conceito de óleo corporal para o momento final de autocuidado.',format:'Frasco ilustrativo · 60 mL'},

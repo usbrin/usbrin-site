@@ -7,7 +7,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 test('Catálogo de hotelaria tem três suítes, capacidades e preços ilustrativos coerentes',()=>{
  assert.equal(model.rooms.length,3);
  assert.equal(new Set(model.rooms.map(x=>x.id)).size,3);
- assert.ok(model.rooms.every(x=>x.night>0&&x.guests>=2&&x.features.length===3&&x.photo.startsWith('https://images.unsplash.com/photo-')));
+ assert.ok(model.rooms.every(x=>x.night>0&&x.guests>=2&&x.features.length===3&&x.photo.startsWith('/assets/projetos/photo-')));
 });
 test('Simulador de hotel usa noites de calendário, hóspedes e opcionais',()=>{
  const q=model.lodging({roomId:'classic',arrival:'2027-01-05',departure:'2027-01-08',guests:2,breakfast:true});
@@ -46,7 +46,7 @@ test('Experiências novas têm identidade própria, navegação, imagens e nenhu
   assert.match(html,/src="js\/demo-experiences\.js"/);
   assert.match(html,/href="portfolio\.html"/);
   assert.match(html,/href="studio\.html"/);
-  assert.match(html,/https:\/\/images\.unsplash\.com\/photo-/);
+  assert.match(html,/src="(?:https:\/\/images\.unsplash\.com\/|\/?assets\/projetos\/)photo-/);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
   assert.equal(ids.length,new Set(ids).size,file+' duplicate IDs');
   for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),file+' invalid anchor: '+id);

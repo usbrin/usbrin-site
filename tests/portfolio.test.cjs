@@ -102,7 +102,7 @@ test('Vitrine apresenta fotografia editorial para os quatro primeiros projetos',
     for(const name of ['Brasa & Mesa','Alto Norte Engenharia','Vitta Clínica','PrimeLar']){
       assert.ok(html.includes(name),'Conceito ausente em '+path+': '+name);
     }
-    assert.ok((html.match(/images\.unsplash\.com\/photo-/g)||[]).length>=4,'Fotografias editoriais ausentes em '+path);
+    assert.ok((html.match(/src="(?:https:\/\/images\.unsplash\.com\/|\/?assets\/projetos\/)photo-/g)||[]).length>=4,'Fotografias editoriais ausentes em '+path);
   }
 });
 

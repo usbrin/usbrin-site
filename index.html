@@ -2,25 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<style>
-html.usbrin-intro-pending { background: #000 !important; }
-html.usbrin-intro-pending body { visibility: hidden; }
-#usbrin-opening[open] { visibility: visible; display: block; position: fixed; inset: 0; margin: 0; padding: 0; border: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; overflow: hidden; opacity: 1; transition: opacity 400ms ease; }
-#usbrin-opening::backdrop { background: transparent; }
-#usbrin-opening video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; display: block; margin: 0; }
-#usbrin-opening[open].usbrin-opening-out { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { #usbrin-opening[open] { transition: none; } }
-</style>
-<script>
-(() => {
-  try {
-    if (!('HTMLDialogElement' in window) || location.hash || document.referrer.startsWith(location.origin + '/') || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || sessionStorage.getItem('usbrin:intro:v1')) return;
-    sessionStorage.setItem('usbrin:intro:v1','1');
-    document.documentElement.classList.add('usbrin-intro-pending');
-    window.setTimeout(() => document.documentElement.classList.remove('usbrin-intro-pending'), 5000);
-  } catch (_) {}
-})();
-</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>USBRIN — Criação de sites profissionais para empresas</title>
 <meta name="description" content="Sites profissionais para apresentar sua empresa, valorizar seus serviços e facilitar o contato com clientes. Conheça os projetos autorais demonstrativos da USBRIN.">
@@ -36,51 +18,21 @@ html.usbrin-intro-pending body { visibility: hidden; }
 <meta property="og:image:alt" content="Marca USBRIN">
 <meta name="twitter:card" content="summary">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+
+
+<link rel="preload" href="assets/linho-home.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=20261201-menu-grupos">
+<link rel="stylesheet" href="css/institucional.css">
 </head>
 <body>
-<dialog id="usbrin-opening" aria-label="Abertura institucional USBRIN">
-  <video muted playsinline preload="none" aria-hidden="true"></video>
-</dialog>
-<script>
-(() => {
-  const root = document.documentElement;
-  const dialog = document.getElementById('usbrin-opening');
-  if (!root.classList.contains('usbrin-intro-pending')) { dialog.remove(); return; }
-  const video = dialog.querySelector('video');
-  let done = false, timer;
-  function finish(immediate = false) {
-    if (done) return;
-    done = true; clearTimeout(timer); video.pause();
-    root.classList.remove('usbrin-intro-pending');
-    if (immediate || !dialog.open) { if (dialog.open) dialog.close(); dialog.remove(); return; }
-    dialog.classList.add('usbrin-opening-out');
-    setTimeout(() => { dialog.close(); dialog.remove(); }, 400);
-  }
-  dialog.addEventListener('cancel', e => { e.preventDefault(); finish(); });
-  video.addEventListener('ended', () => finish());
-  video.addEventListener('error', () => finish(true));
-  video.addEventListener('playing', () => { if (done) return; clearTimeout(timer); timer = setTimeout(finish, 3400); }, {once:true});
-  try {
-    dialog.showModal();
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    timer = setTimeout(() => finish(true), 1200);
-    video.src = new URL('assets/usbrin-intro.mp4', document.baseURI).href;
-    video.play().catch(() => finish(true));
-  } catch (_) { finish(true); }
-})();
-</script>
+
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="site-header site-header--grouped">
   <div class="container">
     <a href="#inicio" class="brand">
-      <img src="assets/usbrin-logo-sem-fundo.svg" alt="USBRIN">
+      <img src="assets/marca-usbrin.webp" alt="USBRIN">
       <span class="brand-tagline">Sua solução digital</span>
     </a>
 
@@ -92,12 +44,10 @@ html.usbrin-intro-pending body { visibility: hidden; }
       <a href="#contato">Contato</a>
       <span class="nav-divider" aria-hidden="true"></span>
       <a href="portfolio.html">50 Projetos</a>
-      <a href="studio.html">Personalize seu site</a>
+      <a href="showroom.html">Personalize seu site</a>
     </nav>
 
-    <div class="header-actions">
-      <a href="#contato" class="btn btn-primary">Iniciar projeto <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-    </div>
+
 
     <button class="nav-toggle" type="button" aria-controls="mobile-menu" aria-label="Abrir menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -113,7 +63,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
   <a href="#contato">Contato</a>
   <span class="nav-divider" aria-hidden="true"></span>
   <a href="portfolio.html">50 Projetos</a>
-  <a href="studio.html">Personalize seu site</a>
+  <a href="showroom.html">Personalize seu site</a>
   <a href="#contato" class="btn btn-primary btn-block">Iniciar projeto <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 </nav>
 
@@ -123,98 +73,15 @@ html.usbrin-intro-pending body { visibility: hidden; }
   <section class="hero" id="inicio">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Criação de sites para empresas</span>
-        <h1>Sites profissionais que fortalecem o seu negócio.</h1>
-        <p>Desenvolvemos sites personalizados que valorizam sua marca, fortalecem sua presença digital e aproximam sua empresa de novos clientes.</p>
+        
+        <h1>Sites profissionais para o seu negócio.</h1>
+        <p>Apresente sua empresa, mostre seus produtos ou receba pedidos. Veja exemplos de sites que criamos e descubra quanto custa o seu.</p>
         <div class="hero-actions">
-          <a href="studio.html" class="btn btn-primary">Personalize seu site</a>
+          <a href="showroom.html" class="btn btn-primary">Personalize seu site</a>
           <a href="#demonstracoes" class="btn btn-secondary">Conheça nossos projetos</a>
         </div>
-        <div class="hero-points">
-          <div class="hero-point">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7m-3.5-4v4"/><rect x="17" y="10" width="5" height="11" rx="1"/></svg>
-            Design responsivo para todos os dispositivos
-          </div>
-          <div class="hero-point">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.3a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7 11h.01M10 7h.01M15 7h.01M18 10h.01" stroke-width="3"/></svg>
-            Desenvolvimento personalizado para sua empresa
-          </div>
-          <div class="hero-point">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
-            Segurança, qualidade e transparência
-          </div>
-        </div>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
-
-        <!-- Laptop mockup -->
-        <svg class="mock-laptop" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1B1C23"/>
-              <stop offset="100%" stop-color="#111217"/>
-            </linearGradient>
-            <linearGradient id="dishGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#6366F1"/>
-              <stop offset="100%" stop-color="#2c2e6b"/>
-            </linearGradient>
-          </defs>
-          <rect x="20" y="10" width="600" height="360" rx="14" fill="#0c0d11" stroke="#2a2b34" stroke-width="2"/>
-          <rect x="34" y="24" width="572" height="332" rx="6" fill="url(#screenGrad)"/>
-          <!-- site nav -->
-          <circle cx="56" cy="46" r="4" fill="#6366F1"/>
-          <rect x="68" y="42" width="70" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
-          <rect x="440" y="38" width="150" height="18" rx="9" fill="#6366F1"/>
-          <!-- hero image block -->
-          <rect x="56" y="76" width="340" height="180" rx="10" fill="url(#dishGrad)" opacity="0.9"/>
-          <circle cx="226" cy="166" r="46" fill="#ffffff" opacity="0.12"/>
-          <path d="M226 140a26 26 0 1 0 0.1 0Z" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.55"/>
-          <!-- headline lines -->
-          <rect x="56" y="272" width="230" height="14" rx="7" fill="#ffffff" opacity="0.9"/>
-          <rect x="56" y="294" width="160" height="10" rx="5" fill="#ffffff" opacity="0.4"/>
-          <rect x="56" y="318" width="120" height="26" rx="13" fill="#6366F1"/>
-          <!-- side card -->
-          <rect x="414" y="76" width="176" height="270" rx="10" fill="#ffffff" opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
-          <rect x="430" y="94" width="144" height="90" rx="8" fill="#ffffff" opacity="0.08"/>
-          <rect x="430" y="196" width="110" height="10" rx="5" fill="#ffffff" opacity="0.6"/>
-          <rect x="430" y="214" width="144" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
-          <rect x="430" y="228" width="144" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
-          <rect x="430" y="252" width="144" height="34" rx="8" fill="#6366F1" opacity="0.25"/>
-          <rect x="430" y="300" width="144" height="34" rx="8" fill="#ffffff" opacity="0.06"/>
-          <!-- base -->
-          <path d="M0 372h640l-24 20a20 20 0 0 1-13 5H37a20 20 0 0 1-13-5Z" fill="#1a1b21"/>
-        </svg>
-
-        <!-- Phone mockup -->
-        <svg class="mock-phone" viewBox="0 0 240 480" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="4" width="232" height="472" rx="34" fill="#0c0d11" stroke="#2a2b34" stroke-width="3"/>
-          <rect x="16" y="16" width="208" height="448" rx="24" fill="#16171D"/>
-          <rect x="90" y="26" width="60" height="10" rx="5" fill="#000000" opacity="0.5"/>
-          <circle cx="36" cy="58" r="3" fill="#6366F1"/>
-          <rect x="46" y="55" width="46" height="6" rx="3" fill="#ffffff" opacity="0.8"/>
-          <rect x="176" y="52" width="30" height="14" rx="7" fill="#6366F1"/>
-          <rect x="32" y="80" width="176" height="130" rx="10" fill="url(#dishGrad)" opacity="0.9"/>
-          <rect x="32" y="224" width="140" height="12" rx="6" fill="#ffffff" opacity="0.9"/>
-          <rect x="32" y="244" width="176" height="8" rx="4" fill="#ffffff" opacity="0.75"/>
-          <rect x="32" y="258" width="176" height="8" rx="4" fill="#ffffff" opacity="0.35"/>
-          <rect x="32" y="284" width="90" height="24" rx="12" fill="#6366F1"/>
-          <rect x="32" y="330" width="176" height="60" rx="10" fill="#ffffff" opacity="0.05"/>
-          <rect x="32" y="404" width="84" height="60" rx="10" fill="#ffffff" opacity="0.05"/>
-          <rect x="124" y="404" width="84" height="60" rx="10" fill="#ffffff" opacity="0.05"/>
-        </svg>
-
-        <div class="float-card card-a">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          Apresentação profissional
-        </div>
-        <div class="float-card card-b">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10l6 6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M14 4v6h6"/></svg>
-          Suporte sob contrato
-        </div>
-      </div>
+      <figure class="obra"><a href="demo-linho-interiores.html"><img src="assets/linho-home.webp" alt="Sala de estar do projeto demonstrativo Linho Interiores" width="960" height="660" fetchpriority="high"><figcaption><span>Linho Interiores <small>Portfólio de interiores</small></span><span>Abrir projeto ↗</span></figcaption></a></figure>
     </div>
   </section>
 
@@ -223,44 +90,13 @@ html.usbrin-intro-pending body { visibility: hidden; }
     <div class="container"><div class="usbrin-about-layout"><div>
       <div class="usbrin-about-label">SOBRE A USBRIN</div>
       <h2 id="usbrin-about-title"><span>Entendemos de tecnologia.</span> <span>Pensamos no seu negócio.</span></h2>
-      <div class="usbrin-about-copy"><p>A USBRIN é uma empresa brasileira especializada na criação de sites profissionais e soluções digitais para empresas e empreendedores.</p><p>Desenvolvemos projetos personalizados, unindo planejamento, design e tecnologia para atender às necessidades e aos objetivos de cada negócio.</p><p>Conduzimos cada etapa do desenvolvimento com transparência, responsabilidade e atenção aos detalhes, respeitando a identidade da sua empresa e o seu investimento.</p><p>Contamos com uma equipe preparada para compreender as necessidades da sua empresa e desenvolver soluções digitais alinhadas aos seus objetivos.</p></div>
-      <a class="usbrin-about-proof" href="portfolio.html">Ver os 50 projetos autorais demonstrativos <b aria-hidden="true">↗</b></a>
+      <div class="usbrin-about-copy"><p>A USBRIN é uma empresa brasileira especializada na criação de sites profissionais e soluções digitais para empresas e empreendedores.</p><p>Antes de desenhar o site, conversamos sobre o seu negócio e o que as pessoas precisam fazer ao visitar a página.</p><p>Conduzimos cada etapa do desenvolvimento com transparência, responsabilidade e atenção aos detalhes, respeitando a identidade da sua empresa e o seu investimento.</p></div>
+      <details class="brand-film"><summary>Assistir à abertura da USBRIN</summary><video controls playsinline preload="none" aria-label="Animação do logotipo USBRIN" src="assets/usbrin-intro.mp4"></video></details><a class="usbrin-about-proof" href="portfolio.html">Ver os 50 projetos autorais demonstrativos <b aria-hidden="true">↗</b></a>
     </div><ol aria-label="Pilares da USBRIN"><li><span class="usbrin-about-num" aria-hidden="true">01</span><div><h3>Visão estratégica</h3><p>Começamos pelo que seu cliente precisa fazer no site, como comparar produtos ou pedir um orçamento.</p></div></li><li><span class="usbrin-about-num" aria-hidden="true">02</span><div><h3>Excelência técnica</h3><p>Revisamos a navegação, o carregamento e a segurança dos formulários antes da entrega.</p></div></li><li><span class="usbrin-about-num" aria-hidden="true">03</span><div><h3>Identidade própria</h3><p>Sua marca orienta a escolha das imagens, o tom dos textos e a forma de apresentar seus serviços.</p></div></li><li><span class="usbrin-about-num" aria-hidden="true">04</span><div><h3>Compromisso com você</h3><p>Definimos o escopo com você e explicamos como cada escolha afeta o projeto e o investimento.</p></div></li></ol></div></div>
   </section>
 
   <!-- ================= POSSIBILIDADE ================= -->
-  <section class="section possibility" id="possibilidade">
-    <div class="container">
-      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
-        <span class="eyebrow">Mais clareza. Mais confiança.</span>
-        <h2>A confiança começa antes do primeiro contato.</h2>
-        <p>Uma apresentação clara e profissional ajuda o visitante a conhecer sua empresa e decidir se vale a pena entrar em contato.</p>
-      </div>
-
-      <div class="why-grid reveal">
-        <div class="why-card spotlight">
-          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><path d="M17.5 10 12 21l-2.5-6L3 12.5"/></svg></div>
-          <h3>Visual que representa sua marca</h3>
-          <p>Um site desenvolvido com atenção à identidade, às prioridades e ao orçamento do seu negócio.</p>
-        </div>
-        <div class="why-card spotlight">
-          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="10" height="16" rx="2"/><rect x="15" y="7" width="6" height="14" rx="1.5"/></svg></div>
-          <h3>Funciona em qualquer tela</h3>
-          <p>Seu cliente navega com facilidade pelo celular, tablet ou computador.</p>
-        </div>
-        <div class="why-card spotlight">
-          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div>
-          <h3>Processo simples</h3>
-          <p>Você acompanha as etapas do projeto, entende as entregas e participa da aprovação.</p>
-        </div>
-        <div class="why-card spotlight">
-          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0M4 13v4a2 2 0 0 0 2 2h1v-7H5a1 1 0 0 0-1 1Zm16 0v4a2 2 0 0 1-2 2h-1v-7h1a1 1 0 0 1 1 1ZM10 19h2a2 2 0 0 0 2-2"/></svg></div>
-          <h3>Suporte</h3>
-          <p>Manutenção e pequenas atualizações pelo USBRIN Care, conforme o plano contratado.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- ================= DEMONSTRAÇÕES ================= -->
   <section class="section section-alt" id="demonstracoes">
@@ -268,8 +104,8 @@ html.usbrin-intro-pending body { visibility: hidden; }
       <div class="demo-head-row">
         <div class="section-head reveal" style="margin-bottom:0;">
           <span class="eyebrow">USBRIN / PROJETOS AUTORAIS</span>
-          <h2>50 experiências para imaginar a próxima versão do seu negócio.</h2>
-          <p>Explore sites reais em código, criados como conceitos autorais. Cada experiência mostra possibilidades de design, navegação e funcionalidades — sem reproduzir marcas ou trabalhos de clientes.</p>
+          <h2>Que tipo de site você procura?</h2>
+          <p>Explore 50 projetos demonstrativos criados pela USBRIN. Abra um exemplo para experimentar o site ou use-o como referência no Studio.</p>
         </div>
         <div class="demo-nav">
           <button type="button" aria-label="Anterior" data-demo-prev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -282,7 +118,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
         <article class="demo-entry"><a class="demo-card spotlight" href="demo-restaurante.html" target="_blank" rel="noopener">
           <div class="demo-preview">
             <span class="demo-badge">Projeto autoral · Conceito</span>
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=79" alt="Fotografia editorial de referência para o conceito Brasa & Mesa" width="800" height="500" loading="lazy" decoding="async">
+            <img src="/assets/projetos/photo-1517248135467-4c7edcad34c4.webp" alt="Fotografia editorial de referência para o conceito Brasa & Mesa" width="800" height="500" loading="lazy" decoding="async">
           </div>
           <div class="demo-body">
             <h3>Restaurante</h3>
@@ -296,7 +132,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
         <article class="demo-entry"><a class="demo-card spotlight" href="demo-construtora.html" target="_blank" rel="noopener">
           <div class="demo-preview">
             <span class="demo-badge">Projeto autoral · Conceito</span>
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=79" alt="Fotografia de arquitetura como referência visual para Alto Norte Engenharia" width="800" height="500" loading="lazy" decoding="async">
+            <img src="/assets/projetos/photo-1486406146926-c627a92ad1ab.webp" alt="Fotografia de arquitetura como referência visual para Alto Norte Engenharia" width="800" height="500" loading="lazy" decoding="async">
           </div>
           <div class="demo-body">
             <h3>Construtora</h3>
@@ -310,7 +146,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
         <article class="demo-entry"><a class="demo-card spotlight" href="demo-clinica.html" target="_blank" rel="noopener">
           <div class="demo-preview">
             <span class="demo-badge">Projeto autoral · Conceito</span>
-            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=79" alt="Fotografia de ambiente de saúde, usada como referência para Vitta Clínica" width="800" height="500" loading="lazy" decoding="async">
+            <img src="/assets/projetos/photo-1576091160399-112ba8d25d1d.webp" alt="Fotografia de ambiente de saúde, usada como referência para Vitta Clínica" width="800" height="500" loading="lazy" decoding="async">
           </div>
           <div class="demo-body">
             <h3>Clínica</h3>
@@ -324,7 +160,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
         <article class="demo-entry"><a class="demo-card spotlight" href="demo-imobiliaria.html" target="_blank" rel="noopener">
           <div class="demo-preview">
             <span class="demo-badge">Projeto autoral · Conceito</span>
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=900&amp;h=600&amp;q=79" alt="Fotografia de residência como referência editorial para PrimeLar" width="800" height="500" loading="lazy" decoding="async">
+            <img src="/assets/projetos/photo-1600585154340-be6161a56a0c.webp" alt="Fotografia de residência como referência editorial para PrimeLar" width="800" height="500" loading="lazy" decoding="async">
           </div>
           <div class="demo-body">
             <h3>Imobiliária</h3>
@@ -375,7 +211,7 @@ html.usbrin-intro-pending body { visibility: hidden; }
           </div>
         </div>
         <div class="studio-home-actions">
-          <a href="studio.html" class="btn btn-primary">Experimentar o USBRIN Studio</a>
+          <a href="showroom.html" class="btn btn-primary">Experimentar o USBRIN Studio</a>
           <p class="studio-home-note">A prévia é ilustrativa e os valores são estimativas. O orçamento definitivo depende da avaliação do projeto.</p>
         </div>
       </div>
@@ -688,9 +524,9 @@ html.usbrin-intro-pending body { visibility: hidden; }
     <div class="footer-top footer-top--organized">
       <div class="footer-brand">
         <a href="#inicio" class="brand">
-          <img src="assets/usbrin-logo-sem-fundo.svg" alt="USBRIN">
+          <img src="assets/marca-usbrin.webp" alt="USBRIN">
         </a>
-        <p>Soluções digitais para empresas.</p>
+        <strong>Sua solução digital.</strong><p>Sites profissionais para empresas e empreendedores.</p>
       </div>
       <div class="footer-col">
         <h2>Institucional</h2>
@@ -704,16 +540,17 @@ html.usbrin-intro-pending body { visibility: hidden; }
         <h2>Soluções digitais</h2>
         <ul>
           <li><a href="portfolio.html">50 Projetos</a></li>
-          <li><a href="studio.html">Personalize seu site</a></li>
+          <li><a href="showroom.html">Personalize seu site</a></li>
+          <li><a href="studio.html">Retomar orçamento anterior</a></li>
           <li><a href="#solucoes">Soluções</a></li>
           <li><a href="#planos-usbrin">Preços</a></li>
           <li><a href="#contato">Iniciar projeto</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h2>Parcerias</h2>
+        <h2>USBRIN</h2>
         <ul>
-          <li><a href="parceiros.html">Trabalhe com a USBRIN</a></li>
+          <li><a href="parceiros.html">Acesso de parceiros</a></li><li><a href="https://www.instagram.com/usbrin.br/">Instagram</a></li>
         </ul>
       </div>
       <div class="footer-col footer-contact">

@@ -14,7 +14,7 @@ let drawComparison=()=>{},drawRoutine=()=>{};
 const filters=$('#atelier-filters'),cards=$('#atelier-cards'),search=$('#atelier-search'),sortControl=$('#atelier-sort'),dialog=$('#atelier-dialog'),toast=$('#atelier-toast');
 function node(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e;}
 function text(parent,tag,value,cls){const e=node(tag,cls);e.textContent=value;parent.append(e);return e;}
-const fallbackPhoto=kind==='jewelry'?'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=920&q=78':'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=920&q=78';
+const fallbackPhoto=kind==='jewelry'?'/assets/projetos/photo-1515562141207-7a88fb7ce338.webp':'/assets/projetos/photo-1596462502278-27bfdc403348.webp';
 function attachFallback(img){img.addEventListener('error',()=>{if(img.dataset.fallback==='1'){img.style.opacity='.22';img.alt='Fotografia de referência indisponível';return;}img.dataset.fallback='1';img.src=fallbackPhoto;img.alt='Fotografia editorial alternativa de referência';});}
 function picture(src,alt){const img=node('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';img.width=920;img.height=780;attachFallback(img);return img;}
 function notify(message){toast.hidden=false;toast.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,2800);}
