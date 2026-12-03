@@ -108,6 +108,14 @@ if(configuredURL){
     urls.map(x=>'<url><loc>'+x+'</loc></url>').join('\n')+'\n</urlset>\n';
   fs.writeFileSync(path.join(output,'sitemap.xml'),sitemap);
 }
+if (process.env.CF_PAGES_PROJECT_NAME === 'usbrin-excelencia-qa') {
+  fs.copyFileSync(path.join(root, 'qa/share-worker.js'), path.join(output, '_worker.js'));
+  fs.copyFileSync(path.join(root, 'qa/routes.json'), path.join(output, '_routes.json'));
+  const headersPath = path.join(output, '_headers');
+  const headers = fs.readFileSync(headersPath, 'utf8').replace('/*\n', '/*\n  X-Robots-Tag: noindex, nofollow\n');
+  fs.writeFileSync(headersPath, headers);
+  fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+}
 const homepage=fs.readFileSync(path.join(output,'index.html'),'utf8');
 if(!homepage.includes('href="showroom.html"')) throw new Error('Link do Studio ausente na página inicial.');
 const studioPage=fs.readFileSync(path.join(output,'studio.html'),'utf8');
