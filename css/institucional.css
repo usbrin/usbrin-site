@@ -7,8 +7,8 @@
 }
 :root { --institucional: 'Instrument Sans',system-ui,sans-serif; --font-display: var(--institucional); --font-body: var(--institucional); }
 body,body :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,small,strong,span,summary,legend) { font-family:var(--institucional); }
-body .site-header--grouped {background:#151418;color:#fff}
-.site-header--grouped .main-nav a:last-child {background:#fff;color:#19181b;padding:.72rem 1rem;border-radius:4px}
+body:not(:has(.hero .obra)) .site-header--grouped {background:#151418;color:#fff}
+body:not(:has(.hero .obra)) .site-header--grouped .main-nav a:last-child {background:#fff;color:#19181b;padding:.72rem 1rem;border-radius:4px}
 .hero:has(.obra) {background:#f4f2ee;color:#1c1a20;padding:clamp(46px,7vw,108px) 0}
 .hero:has(.obra)::before {display:none}
 .hero:has(.obra) .hero-grid {grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px)}

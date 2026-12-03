@@ -97,13 +97,23 @@ test('Interações por segmento são expostas como controles reais', () => {
   assert.match(read('demo-imobiliaria.html'), /id="property-dialog"/);
 });
 test('Vitrine apresenta fotografia editorial para os quatro primeiros projetos',()=>{
-  for(const path of ['index.html','portfolio.html']){
+  for(const path of ['portfolio.html']){
     const html=read(path);
     for(const name of ['Brasa & Mesa','Alto Norte Engenharia','Vitta Clínica','PrimeLar']){
       assert.ok(html.includes(name),'Conceito ausente em '+path+': '+name);
     }
     assert.ok((html.match(/src="(?:https:\/\/images\.unsplash\.com\/|\/?assets\/projetos\/)photo-/g)||[]).length>=4,'Fotografias editoriais ausentes em '+path);
   }
+});
+
+test('Página inicial apresenta seis projetos com fotos distintas', () => {
+  const html = read('index.html');
+  const section = html.match(/<section id="demonstracoes"[\s\S]*?<\/section>/)[0];
+  const demos = [...section.matchAll(/class="featured-card" href="demo-([^"]+).html"/g)].map(match => match[1]);
+  assert.deepEqual(demos, ['doce-mira', 'opala-cloud', 'salao-orla', 'eixo-consultoria', 'linho-interiores', 'maia-advocacia']);
+  const photos = [...section.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(photos.length, 6);
+  assert.equal(new Set(photos).size, 6);
 });
 
 test('Coleção de cinquenta: inventário numerado e links existentes', () => {
