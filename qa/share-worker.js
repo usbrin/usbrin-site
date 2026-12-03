@@ -12,8 +12,9 @@ export default {
     if (!data || typeof data !== 'object' || Array.isArray(data) ||
         Object.keys(data).some(key => key !== 'token') ||
         ('token' in data && typeof data.token !== 'string')) return new Response(null, {status: 400});
-    const result = await fetch('https://usbrin-studio-showroom-qa.usbrin-redes.workers.dev/chave', {
-      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data), redirect: 'error'
+    const service = new URL('https://usbrin-studio-showroom-qa.usbrin-redes.workers.dev/chave');
+    const result = await fetch(service, {
+      method: 'POST', headers: {'Content-Type':'application/json', 'Origin':service.origin}, body: JSON.stringify(data), redirect: 'error'
     });
     return new Response(result.body, {status: result.status, headers: {
       'Content-Type':'application/json', 'Cache-Control':'no-store'
