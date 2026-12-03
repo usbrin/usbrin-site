@@ -1,0 +1,50 @@
+# Projeto Excelência | Relatório de homologação
+
+Em 3 de dezembro de 2026, a Cloudflare confirmou o deployment fe0a298d-1e68-4b13-855a-82314f8fcd97 como versão ativa de usbrin-excelencia-qa. O commit de aplicação é 3a2a72d0ca0a3cfc88a0edd4bcdbcd0447d0ac52 da branch qa/excelencia-integrada-20261203. O manifesto remoto corresponde aos 448 caminhos e hashes do build. A função de compartilhamento está implantada. O projeto oficial usbrin-site permanece em 3a19e79ddbc1ba34d283f8604ac3bad011a5ccf3.
+
+## Avaliação
+
+- [Página inicial](https://usbrin-excelencia-qa.pages.dev/)
+- [Galeria dos 50 projetos](https://usbrin-excelencia-qa.pages.dev/portfolio.html)
+- [Studio integrado](https://usbrin-excelencia-qa.pages.dev/showroom.html)
+- [Configurador legado](https://usbrin-excelencia-qa.pages.dev/studio.html)
+- [Versão fixa desta entrega](https://fe0a298d.usbrin-excelencia-qa.pages.dev/)
+- [Código da aplicação publicada](https://github.com/usbrin/usbrin-site/tree/3a2a72d0ca0a3cfc88a0edd4bcdbcd0447d0ac52)
+
+O Cloudflare Access protege tanto o domínio de QA quanto seus subdomínios. A abertura do QA exige uma identidade autorizada.
+
+## Dez melhorias
+
+| Prioridade | Implementação observável |
+| --- | --- |
+| 1. Site institucional | A home usa a marca otimizada e deixa o vídeo de abertura disponível sob demanda. No par Lighthouse recuperado, a pontuação móvel de laboratório passou de 73 para 95 e o LCP de 7,95 s para 2,55 s. São medições locais da mesma rodada. |
+| 2. Variedade | O inventário dos 50 projetos identifica 15 tipos, entre eles cardápio, hospedagem, configurador, planejador, roteiro de viagens e apresentação de software. A galeria permite consultar o tipo e leva a referência ao Studio. |
+| 3. Identidade dos projetos | 21 demonstrações receberam aberturas redesenhadas em sete composições, com conteúdo setorial próprio. As demais 29 conservaram a composição. Há componentes compartilhados e uma chamada comercial comum nas 21 reformulações. A avaliação estética continua sendo qualitativa. |
+| 4. Simplificação | A primeira tela exibe a oferta e as ações principais. O vídeo é opcional. No Studio, opções secundárias de salvamento e investimento ficam agrupadas para consulta. |
+| 5. Linguagem | A home abre com “Sites profissionais para o seu negócio.” O Studio usa ações como “Voltar à personalização” e identifica separadamente o investimento único, os opcionais e o acompanhamento mensal. |
+| 6. Studio existente | O build transforma o HTML de cada demonstração no modelo correspondente. O editor permite editar textos, personalizar elementos e retornar ao original. Histórico, orçamento e proposta PDF foram exercitados. O configurador anterior continua acessível. |
+| 7. Página principal | Cabeçalho escuro, marca à esquerda, acesso branco ao Studio e abertura clara com trabalho em destaque. A folha css/institucional.css define a grade e as adaptações de largura. |
+| 8. Reformulações | Aulas Prisma abre com uma oficina de escrita em três aulas. Vértice Digital organiza a entrada em torno do roteiro de uma campanha. Escola Trilhas apresenta uma agenda de portas abertas. O comparativo inclui os 50 projetos. |
+| 9. Tipografia | Instrument Sans local nas superfícies institucionais. As demonstrações preservam suas fontes autorais. Foram conferidas 230 referências CSS a WOFF2 e 19 arquivos de fonte legíveis. A verificação do HTML e CSS publicado não encontrou referências a Google Fonts. |
+| 10. Rodapé | A home agrupa marca, navegação, acesso ao Studio e contatos. A grade passa a duas colunas em telas pequenas, com marca e contato ocupando uma linha inteira. |
+
+## Testes e limites
+
+- A suíte Node foi repetida e passou em 86 de 86 testes. O script de integridade conferiu 50 demonstrações, 50 modelos e os 50 pares de links na galeria.
+- No navegador da Cloudflare, os 50 modelos aceitaram uma alteração de título e restauraram o texto anterior. Os testes carregaram os documentos do build em uma página de teste, com dependências locais incorporadas e requisições externas bloqueadas.
+- O teste do Studio conferiu as bases de R$ 345, R$ 595 e R$ 895. Uma seção de R$ 90 levou o institucional a R$ 685. Desfazer e refazer recuperaram os valores esperados. O leitor apresentou oito páginas e gerou um PDF 1.4 de 439.198 bytes com dados de teste.
+- No configurador legado, parâmetros de uma configuração anterior restauraram Landing Page, referência Construtora e R$ 345. A âncora modelos continua presente.
+- O serviço de compartilhamento de QA respondeu HTTP 200 na criação e na recuperação da mesma chave. O adaptador da nova homologação passou em seis verificações de método, origem e corpo, com transporte simulado. O fluxo de ponta a ponta de abrir um link compartilhado em uma segunda sessão autenticada permanece sem comprovação.
+- O histórico recuperado contém capturas antes/depois e medições de largura em cinco tamanhos. Na medição original, seis páginas apresentavam excesso horizontal. Na medição posterior, o showroom apresentava 9 px em 320 px. Na prova atual isolada do showroom, a fonte institucional carregou e o excesso medido foi de 1 px a 320 px. É um detalhe visual residual.
+- As provas atuais de navegador usaram o motor da Cloudflare porque o executável Chromium local não estava instalado. A versão protegida foi validada pelo manifesto, código implantado e política de acesso. A navegação integral com a identidade de um usuário autorizado e uma nova medição Safari/WebKit seguem pendentes.
+- Os resultados 53/100 e 99/100 mencionados na auditoria inicial pertencem a outras execuções. A pontuação 95 é a do relatório Lighthouse recuperado para a versão integrada.
+
+## Preservação e restauração
+
+A cópia original em ZIP foi criada antes de qualquer alteração e contém a árvore de trabalho, o build recuperado, tests/artifacts, evidence e as capturas avulsas. O histórico local era raso. O ZIP separado do repositório Git bare inclui o limite do histórico e foi restaurado com git clone, recuperando os commits 3a19e79, 043ce90 e 3265333. O primeiro commit remoto com o código recuperado é b80a1a9. Sua árvore 05677a796221dae882f31fbc62527b86ec5c91d2 é idêntica à da cópia local com os ajustes posteriores à interrupção.
+
+As mudanças de finalização estão em scripts/build-static.cjs e qa/share-worker.js. O primeiro inclui a função, as rotas e as diretivas de indexação no build de homologação. O segundo valida a origem do navegador e encaminha o pedido ao serviço do showroom em QA. O repositório mantém os arquivos de origem em sua branch exclusiva.
+
+O deployment anterior bc22c52d contém 139 arquivos, entre eles os pacotes e caminhos do Ciclo 02. Seu manifesto contém zero modelos modelo-*.html e nenhum showroom.html. A versão fe0a298d contém os 50 modelos e o showroom.
+
+Para reproduzir o pacote publicado a partir do diretório site, executar CF_PAGES_PROJECT_NAME=usbrin-excelencia-qa CF_PAGES_BRANCH=qa PUBLIC_SITE_URL=https://usbrin-excelencia-qa.pages.dev node scripts/build-static.cjs. Os arquivos públicos são gerados em dist. Para repetir a suíte de lógica, executar node --test tests/*.test.cjs. No pacote completo, evidence/retomada contém os resultados atuais e evidence/antes e evidence/depois contêm as comparações recuperadas.
