@@ -7,7 +7,7 @@ permissions:
 jobs:
   validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +31,17 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome || node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           node tests/studio-ciclo01-browser.cjs
+      - name: Auditar exportação offline dos 50 modelos
+        if: success()
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          node tests/studio-export-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-export-audit
+          path: tests/artifacts/studio-export-audit/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

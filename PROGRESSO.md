@@ -103,3 +103,7 @@ Substituído Linho Interiores por Vereda Planejados no destaque inicial e na vit
 
 ## Consolidação após aprovação visual
 CI 47409135646 passou na compilação e nos testes iniciais da entrada, mas falhou no clique de navegação. Menu personalizado passa a usar div com papel navigation, isolado de estilos/scripts globais de nav; links com dimensões e área clicável explícitas. Teste de clique físico agora calcula coordenadas considerando a escala do iframe e verifica elementFromPoint antes de clicar, sem force ou evento sintético. Rótulo da página ativa sincronizado ao retomar projeto. CI novo pendente. Nenhuma alteração de layout da entrada, produção ou portfólio.
+
+
+## Auditoria de exportação — 50 modelos
+CI 47409845655 aprovado: 50 modelos abertos/editados/restaurados, criação/navegação de páginas, recuperação JSON e exportação offline do Linho Interiores confirmadas. Acrescentada auditoria individual dos 50 modelos (edição de título, download, abertura offline, recursos locais, erros de JS, CSP, ausência de scripts externos e formulários sem envio), relatório por modelo mesmo em falhas. Exportações passam a incorporar os avisos originais de licença das fontes. Resultados da nova auditoria ainda pendentes. Não altera a entrada aprovada ou produção.

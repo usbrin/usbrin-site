@@ -22,6 +22,6 @@ for(const el of doc.querySelectorAll('[style]'))el.setAttribute('style',await cs
 for(const a of doc.querySelectorAll('a[href]')){const h=a.getAttribute('href')||'';if(!h.startsWith('#')&&!/^(?:https?:|mailto:|tel:)/i.test(h))a.removeAttribute('href');if(a.target==='_blank')a.rel='noopener noreferrer'}
 const meta=doc.createElement('meta');meta.httpEquiv='Content-Security-Policy';meta.content="default-src 'none'; img-src data: https: http:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; media-src data: https: http:; form-action 'none'; base-uri 'none'; connect-src 'none'";doc.head.prepend(meta);
 const script=doc.createElement('script');script.textContent=router;doc.body.append(script);
-const output='<!doctype html>\n'+doc.documentElement.outerHTML;if(output.length>MAX)throw Error('Arquivo final maior que 90 MB.');const blob=new Blob([output],{type:'text/html;charset=utf-8'});download(blob,'index.html');return {bytes:blob.size,external:[...external]}
+const license=await(await fetchLocal(new URL('assets/studio-font-licenses.txt',base))).text();doc.head.append(doc.createComment('\nFontes incorporadas — avisos de licença originais\n'+license.replace(/--/g,'- -')+'\n'));const output='<!doctype html>\n'+doc.documentElement.outerHTML;if(output.length>MAX)throw Error('Arquivo final maior que 90 MB.');const blob=new Blob([output],{type:'text/html;charset=utf-8'});download(blob,'index.html');return {bytes:blob.size,external:[...external]}
 }
 return {exportHtml,saveProject};})();

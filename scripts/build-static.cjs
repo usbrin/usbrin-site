@@ -24,6 +24,9 @@ const studioFonts=[{"id":"instrument","name":"Instrument Sans","file":"instrumen
 const studioFontCss=studioFonts.map(f=>{const bytes=fs.readFileSync(path.join(root,'assets/fonts',f.file));return '@font-face{font-family:"'+f.family+'";font-style:normal;font-weight:'+(f.id==='italiana'?'400':'400 700')+';font-display:swap;src:url(data:font/woff2;base64,'+bytes.toString('base64')+') format("woff2")}'}).join('\n');
 fs.writeFileSync(path.join(output,'css/studio-fontes.css'),studioFontCss);
 fs.writeFileSync(path.join(output,'js/studio-fontes.js'),'window.USBRIN_STUDIO_FONTS='+JSON.stringify(studioFonts)+';\n');
+// Include the original license notices of all bundled open fonts in standalone exports.
+const licenseFiles=[path.join(root,'assets/fonts/OFL-Instrument-Sans.txt'),...fs.readdirSync(path.join(root,'assets/fonts/projetos')).filter(n=>n.endsWith('-license.txt')).sort().map(n=>path.join(root,'assets/fonts/projetos',n))];
+fs.writeFileSync(path.join(output,'assets/studio-font-licenses.txt'),licenseFiles.map(n=>path.basename(n)+'\n'+fs.readFileSync(n,'utf8')).join('\n\n----------------\n\n'));
 // Usa exatamente o HTML da demonstração como documento editável do Studio.
 for (const demo of pages.filter(page => page.startsWith('demo-'))) {
   const slug = demo.slice(5, -5);
