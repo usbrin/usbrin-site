@@ -119,3 +119,7 @@ CI 47410891134: testes de navegador e exportação dos 50 modelos concluídos co
 
 ## Home oficial em homologação — três caminhos
 Ajuste solicitado na abertura: Crie seu próprio site (Studio), Crie com a equipe USBRIN (contato), Conheça nossos projetos (seção de projetos). Dois botões em linha quando houver largura e terceiro abaixo; no celular, três botões empilhados. Mantidos hero, fotografia, conteúdo e demais seções. Teste em seis larguras adicionado. Sem alteração em produção.
+
+
+## Apresentação editorial do novo Studio
+Três CTAs da abertura aprovados em seis larguras (CI 47413396525). Nova seção escura, tipografia existente, acento lilás, três etapas e CTAs, captura real do editor Vereda produzida na CI e incluída no pacote, fallback de captura original nos builds locais. FAQ, menu e rodapé atualizados para remover linguagem de orçamento obsoleta. Exportação estática e armazenamento local esclarecidos. Publicação pontual exclusivamente no projeto usbrin-excelencia-qa após aprovação da CI completa; produção preservada.

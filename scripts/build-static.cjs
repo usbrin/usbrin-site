@@ -27,6 +27,8 @@ fs.writeFileSync(path.join(output,'js/studio-fontes.js'),'window.USBRIN_STUDIO_F
 // Include the original license notices of all bundled open fonts in standalone exports.
 const licenseFiles=[path.join(root,'assets/fonts/OFL-Instrument-Sans.txt'),...fs.readdirSync(path.join(root,'assets/fonts/projetos')).filter(n=>n.endsWith('-license.txt')).sort().map(n=>path.join(root,'assets/fonts/projetos',n))];
 fs.writeFileSync(path.join(output,'assets/studio-font-licenses.txt'),licenseFiles.map(n=>path.basename(n)+'\n'+fs.readFileSync(n,'utf8')).join('\n\n----------------\n\n'));
+// Fallback real do projeto para builds locais sem navegador. A CI substitui por captura autêntica do editor.
+fs.copyFileSync(path.join(output,'assets/curadoria/vereda-planejados-1200.webp'),path.join(output,'assets/studio-interface-v2.webp'));
 // Usa exatamente o HTML da demonstração como documento editável do Studio.
 for (const demo of pages.filter(page => page.startsWith('demo-'))) {
   const slug = demo.slice(5, -5);

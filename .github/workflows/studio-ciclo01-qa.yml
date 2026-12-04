@@ -69,3 +69,38 @@ jobs:
           name: studio-ciclo01-build
           path: dist/
           retention-days: 7
+
+  publicar-home-qa:
+    if: github.event.head_commit.message == 'QA — apresentação editorial do Studio e três caminhos'
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: usbrin-excelencia-qa-upload
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-ciclo01-build
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Conferir pacote aprovado
+        run: |
+          test "$(find dist -maxdepth 1 -name 'modelo-*.html' | wc -l)" -eq 50
+          test -s dist/assets/studio-interface-v2.webp
+          test -f dist/_headers
+          test -f dist/_worker.js
+          test -f dist/_routes.json
+      - name: Publicar exclusivamente em homologação
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 25eaef72c8dbc252be724778072cb0e4
+          CI: 'true'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npx --yes wrangler@4 pages deploy dist --project-name=usbrin-excelencia-qa --branch=qa --commit-hash="${{ github.sha }}" --commit-message="Home QA: apresentação do Studio validada" --commit-dirty=false
