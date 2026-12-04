@@ -63,3 +63,5 @@ Entrega integrada da etapa 02: 19 projetos preservados, 27 refinados e quatro co
 
 ## Revisão profunda da Etapa 02
 Base recuperável no GitHub: 777439b6f78fc524dee751a18343b45d9aad9da8. Revisão exclusiva do portfólio e de suas referências em QA. A primeira inspeção automatizada apontou contraste insuficiente em títulos auxiliares, selos, controles e conteúdo interno. Os nove projetos prioritários receberam tratamento na própria página, incluindo catálogos, imagens de detalhe e painéis funcionais. A fonte das fotografias está em docs/REVISAO-FOTOGRAFIAS.md.
+
+Revisão de leitura nas 50 demonstrações e na galeria. A auditoria inicial registrou 2.584 ocorrências acumuladas em três estados. As correções respeitam os fundos de cada marca. A revisão funcional recuperou o vínculo da foto do configurador Nimbo e o enquadramento tipográfico do Atelier Forma.

@@ -11,7 +11,38 @@
 <link rel="stylesheet" href="css/demo-nimbo.css">
 <script src="js/portfolio-engine.js" defer></script>
 <script src="js/demo-nimbo.js" defer></script>
-<link rel="stylesheet" href="css/marca-nimbo.css"></head>
+<link rel="stylesheet" href="css/marca-nimbo.css"><style data-leitura>
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #172432; }
+html #inicio > .wrap.hero-grid > .hero-copy > .eyebrow { color: #626052; }
+html #hero-title > em { color: #877762; }
+html #inicio > .wrap.hero-grid > .hero-copy > p { color: #5a625b; }
+html #inicio > .wrap.hero-grid > .hero-copy > .hero-note { color: #59625a; }
+html .statement > .wrap.statement-inner > .eyebrow { color: #666455; }
+html #colecao > .wrap > .section-intro > div > .eyebrow { color: #6f6c5c; }
+html #colecao > .wrap > .section-intro > p { color: #686e66; }
+html #catalog-count { color: #676e65; }
+html .item > .item-info > div > .item-sub { color: #63766b; }
+html .item > .item-info > div > p { color: #6e746d; }
+html .item > .item-info > div > .item-price { color: #617765; }
+html .item > .item-info > .item-actions > .compare-add[aria-pressed="false"] { color: #7a7160; }
+html #comparison-description { color: #5f6a5f; }
+html #configurador > .wrap > .section-intro.config-intro > div > .eyebrow { color: #676556; }
+html #config-title > em { color: #8d7b62; }
+html #configurador > .wrap > .section-intro.config-intro > p { color: #61665f; }
+html #config-form > .form-index > span { color: #657265; }
+html #config-form > .range-scale > span { color: #6a706a; }
+html #config-form > .hardware > span > small { color: #68706a; }
+html #configurador > .wrap > .config-grid > .config-preview > .preview-top > span,
+html #preview-model { color: #505f52; }
+html #configurador > .wrap > .config-grid > .config-preview > .preview-bottom > div > span { color: #585c54; }
+html #configurador > .wrap > .config-grid > .config-preview > .preview-disclaimer { color: #575c55; }
+html .closer > .wrap.closer-grid > div > .eyebrow { color: #a3a194; }
+html .closer > .wrap.closer-grid > div > p { color: #99a49a; }
+html #compare-dialog > .modal > .eyebrow { color: #706d5d; }
+html #compare-dialog > .modal > p { color: #667166; }
+html #compare-dialog > .modal > .fineprint { color: #687069; }
+html #compare-dialog > .modal > .fineprint { color: #687069 !important; opacity: 1; }
+</style></head>
 <body data-demo="nimbo">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="concept-bar">PROJETO AUTORAL USBRIN · Marca, mobiliário e preços conceituais; não há vendas ou encomendas reais. <a href="portfolio.html">Voltar ao Portfolio ↗</a></div>
@@ -82,7 +113,7 @@
 </form>
 <div class="config-preview">
 <div class="preview-top"><span>PREVIEW DE COMPOSIÇÃO</span><span id="preview-model">LINHA HORIZONTE</span></div>
-<div class="preview-visual" id="preview-visual"><img src="assets/editorial/nimbo-245208.webp" width="1440" height="1040" alt="Sistema de nichos e armazenamento em uma sala" fetchpriority="high"><span id="preview-swatch" class="finish-indicator carvalho" aria-label="Acabamento escolhido"></span></div>
+<div class="preview-visual" id="preview-visual"><img id="preview-image" src="assets/editorial/nimbo-245208.webp" width="1440" height="1040" alt="Sistema de nichos e armazenamento em uma sala" fetchpriority="high"><span id="preview-swatch" class="finish-indicator carvalho" aria-label="Acabamento escolhido"></span></div>
 <div class="preview-bottom"><div><span>REFERÊNCIA DIDÁTICA · SEM OFERTA COMERCIAL</span><strong id="preview-cost" role="status" aria-live="polite">—</strong></div><div><span>CONFIGURAÇÃO</span><strong id="preview-summary">240 cm · Carvalho claro</strong></div></div>
 <p class="preview-disclaimer">Preço calculado com valores e fatores ilustrativos, sem validade de orçamento. A imagem representa o modelo-base e não muda fisicamente de acordo com a configuração.</p>
 </div>
