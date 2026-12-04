@@ -107,3 +107,7 @@ CI 47409135646 passou na compilação e nos testes iniciais da entrada, mas falh
 
 ## Auditoria de exportação — 50 modelos
 CI 47409845655 aprovado: 50 modelos abertos/editados/restaurados, criação/navegação de páginas, recuperação JSON e exportação offline do Linho Interiores confirmadas. Acrescentada auditoria individual dos 50 modelos (edição de título, download, abertura offline, recursos locais, erros de JS, CSP, ausência de scripts externos e formulários sem envio), relatório por modelo mesmo em falhas. Exportações passam a incorporar os avisos originais de licença das fontes. Resultados da nova auditoria ainda pendentes. Não altera a entrada aprovada ou produção.
+
+
+## Preparação para homologação — segurança e compatibilidade
+CI 47410292258 integralmente aprovado (50/50 exportações estáticas). Limite de histórico de 12 milhões de caracteres, com até 30 estados, preservando pelo menos dois; filtro sugestivo dos links legados tipo landing/business/catalogo, sem preços; validação de origem opaca do iframe e tamanho das listas; CSP do editor e bloqueio de conexões/formulários nos modelos gerados; CSP da exportação autoriza apenas o hash do roteador próprio, sem liberar scripts inline arbitrários. Testes novos incluídos. Home oficial e demonstrações fonte não alteradas. Aguardando nova execução; nenhuma publicação.

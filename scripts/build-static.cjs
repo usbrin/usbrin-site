@@ -31,7 +31,7 @@ fs.writeFileSync(path.join(output,'assets/studio-font-licenses.txt'),licenseFile
 for (const demo of pages.filter(page => page.startsWith('demo-'))) {
   const slug = demo.slice(5, -5);
   const source = fs.readFileSync(path.join(output, demo), 'utf8');
-  const editable = source.replace(/<body\b/i, '<body data-project="' + slug + '"')
+  const editable = source.replace(/<head\b[^>]*>/i, h=>h+'<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\'">').replace(/<body\b/i, '<body data-project="' + slug + '"')
     .replace(/<\/body>/i, '<script src="js/studio-modelo.js"></script><script src="js/studio-paginas.js"></script></body>');
   fs.writeFileSync(path.join(output, 'modelo-' + slug + '.html'), editable);
 }
@@ -128,6 +128,9 @@ const homepage=fs.readFileSync(path.join(output,'index.html'),'utf8');
 if(!homepage.includes('href="showroom.html"')) throw new Error('Link do Studio ausente na página inicial.');
 const studioPage=fs.readFileSync(path.join(output,'studio.html'),'utf8');
 if(!studioPage.includes('showroom.html')) throw new Error('Entrada do Studio ausente.');
-const showroomPage=fs.readFileSync(path.join(output,'showroom.html'),'utf8');
+const showroomPath=path.join(output,'showroom.html');
+const editorPolicy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const showroomPage=fs.readFileSync(showroomPath,'utf8').replace(/<head\b[^>]*>/i,h=>h+'<meta http-equiv="Content-Security-Policy" content="'+editorPolicy+'">');
+fs.writeFileSync(showroomPath,showroomPage);
 if(!showroomPage.includes('id="modelFrame"')||!showroomPage.includes('js/studio-ciclo01.js')) throw new Error('Editor do Studio ausente.');
 console.log('Bundle estático gerado em dist: '+pages.length+' páginas e '+folders.length+' diretórios.');
