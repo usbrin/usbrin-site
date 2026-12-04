@@ -31,6 +31,11 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome || node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           node tests/studio-ciclo01-browser.cjs
+      - name: Testes específicos de segurança e privacidade
+        if: success()
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          node tests/studio-security.cjs
       - name: Auditar exportação offline dos 50 modelos
         if: success()
         run: |

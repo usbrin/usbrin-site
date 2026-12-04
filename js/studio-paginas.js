@@ -39,7 +39,8 @@ function snapshot(p){
  clone.querySelectorAll('script,iframe,object,embed,base,meta[http-equiv],link[rel=preconnect],link[rel=dns-prefetch],link[rel=canonical],link[rel=manifest],link[rel=modulepreload],link[as=script]').forEach(x=>x.remove());
  for(const el of clone.querySelectorAll('*')){for(const a of [...el.attributes])if(/^on/i.test(a.name)||['data-picked','contenteditable','data-studio-editable'].includes(a.name))el.removeAttribute(a.name);if(el.hasAttribute('data-slot')){el.removeAttribute('data-slot');if(el.getAttribute('tabindex')==='0')el.removeAttribute('tabindex')}}
  clone.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href')||'';if(/^\s*(?:javascript:|data:|vbscript:)/i.test(h)||/(?:^|\/)(?:showroom|studio|portfolio|modelo-[^/]+)\.html(?:[?#]|$)/i.test(h))a.removeAttribute('href')});
- clone.querySelectorAll('form').forEach(form=>{form.removeAttribute('action');form.append(make('p','Formulário demonstrativo: envio necessita de configuração profissional.'));form.querySelectorAll('button,input[type=submit],input[type=image]').forEach(x=>x.disabled=true)});
+ clone.querySelectorAll('[ping]').forEach(el=>el.removeAttribute('ping'));clone.querySelectorAll('[formaction],[formtarget]').forEach(el=>{el.removeAttribute('formaction');el.removeAttribute('formtarget')});
+ clone.querySelectorAll('form').forEach(form=>{form.removeAttribute('action');form.removeAttribute('target');form.append(make('p','Formulário demonstrativo: envio necessita de configuração profissional.'));form.querySelectorAll('button,input[type=submit],input[type=image]').forEach(x=>x.disabled=true)});
  const css=make('style');css.textContent='[data-export-page][hidden],[data-export-original][data-export-hide],#'+rootId+'[hidden]{display:none!important}';clone.querySelector('head').append(css);
  const title=clone.querySelector('title');if(title&&p.name)title.textContent=str(p.name,60);
  return '<!doctype html>\n'+clone.outerHTML;

@@ -8,7 +8,7 @@
  const focusState=new Map(nodes.map(el=>[el,el.getAttribute('tabindex')]));
  const photo=document.querySelector(".hero img, [class*='hero'] img, main img, section img");
  const brand=document.querySelector("header .brand,header .logo,header [class*='logo'],header .wordmark,header a");
- const imageOld=photo?.getAttribute("src"), brandOld=brand?.innerHTML;
+ const imageOld=photo?.getAttribute("src"), brandOld=brand?[...brand.childNodes]:[];
  const sections=[...document.querySelectorAll('section')].filter(el=>!el.parentElement.closest('section'));
  const positions=sections.map(el=>{let p=document.createComment('ordem');el.before(p);return p});
  const originalSrcset=photo?.getAttribute('srcset');
@@ -129,7 +129,7 @@ window.addEventListener('message',e=>{if(e.source!==parent||e.data?.ref!==docume
 function apply(p){
  const previous=state;state=p;editing=!!p.edit;
  for(const [id,el] of byId){const value=p.texts?.[id];if(typeof value==='string'&&value.length){if(!beforeEdit.has(el))beforeEdit.set(el,[...el.childNodes]);if(el.textContent!==value)el.textContent=value}else if(beforeEdit.has(el)){el.replaceChildren(...beforeEdit.get(el));beforeEdit.delete(el)}}
- if(brand&&(previous.name!==p.name||previous.logo!==p.logo)){if(p.logo){let im=new Image();im.alt=p.name||'Logotipo';im.src=p.logo;im.style.cssText='max-width:150px;max-height:54px';brand.replaceChildren(im)}else if(p.name&&p.name!=='Sua empresa')brand.textContent=p.name;else if(brand.innerHTML!==brandOld)brand.innerHTML=brandOld}
+ if(brand&&(previous.name!==p.name||previous.logo!==p.logo)){if(p.logo){let im=new Image();im.alt=p.name||'Logotipo';im.src=p.logo;im.style.cssText='max-width:150px;max-height:54px';brand.replaceChildren(im)}else if(p.name&&p.name!=='Sua empresa')brand.textContent=p.name;else if(brand)brand.replaceChildren(...brandOld)}
  if(photo&&previous.hero!==p.hero){if(p.hero){photo.removeAttribute('srcset');photo.src=p.hero}else{if(imageOld)photo.setAttribute('src',imageOld);if(originalSrcset)photo.setAttribute('srcset',originalSrcset)}}
  const color=/^#[0-9a-f]{6}$/i.test(p.color)?p.color:'';
  style.textContent=(Object.hasOwn(studioFamilies,p.font)?'body,body *{font-family:'+studioFamilies[p.font]+'!important}':'')+(color?':root,body{--accent:'+color+'!important;--olive:'+color+'!important}h1 em,.eyebrow{color:'+color+'!important}':'')+(p.theme==='dark'?'body{background:#17171c!important;color:#f5f3f7!important}section:not([class*=hero]){background:#222228!important;color:#faf9fc!important}section p{color:inherit!important}':'')+(editing?'[data-slot]:hover,[data-slot]:focus-visible{outline:2px dashed #8f60d6;outline-offset:3px;cursor:text}':'');

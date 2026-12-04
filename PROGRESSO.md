@@ -111,3 +111,7 @@ CI 47409845655 aprovado: 50 modelos abertos/editados/restaurados, criação/nave
 
 ## Preparação para homologação — segurança e compatibilidade
 CI 47410292258 integralmente aprovado (50/50 exportações estáticas). Limite de histórico de 12 milhões de caracteres, com até 30 estados, preservando pelo menos dois; filtro sugestivo dos links legados tipo landing/business/catalogo, sem preços; validação de origem opaca do iframe e tamanho das listas; CSP do editor e bloqueio de conexões/formulários nos modelos gerados; CSP da exportação autoriza apenas o hash do roteador próprio, sem liberar scripts inline arbitrários. Testes novos incluídos. Home oficial e demonstrações fonte não alteradas. Aguardando nova execução; nenhuma publicação.
+
+
+## Segurança dedicada
+CI 47410891134: testes de navegador e exportação dos 50 modelos concluídos com sucesso. Revalidação de rascunhos locais, verificação binária e decodificação de imagens importadas, limites de memória e campos permitidos, exclusão local mediante confirmação, aviso de privacidade, restrição de caminhos no exportador, remoção de ping e destinos de envio de formulários, restauração de marca sem innerHTML. Testes específicos de isolamento, bloqueio de rede, importação adulterada, rascunho local adulterado e exclusão. O armazenamento permanece local e não criptografado, sujeito ao perfil do navegador. Aguardando CI; sem publicação ou alteração da home aprovada.
