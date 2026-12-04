@@ -48,3 +48,7 @@ As mudanças de finalização estão em scripts/build-static.cjs e qa/share-work
 O deployment anterior bc22c52d contém 139 arquivos, entre eles os pacotes e caminhos do Ciclo 02. Seu manifesto contém zero modelos modelo-*.html e nenhum showroom.html. A versão fe0a298d contém os 50 modelos e o showroom.
 
 Para reproduzir o pacote publicado a partir do diretório site, executar CF_PAGES_PROJECT_NAME=usbrin-excelencia-qa CF_PAGES_BRANCH=qa PUBLIC_SITE_URL=https://usbrin-excelencia-qa.pages.dev node scripts/build-static.cjs. Os arquivos públicos são gerados em dist. Para repetir a suíte de lógica, executar node --test tests/*.test.cjs. No pacote completo, evidence/retomada contém os resultados atuais e evidence/antes e evidence/depois contêm as comparações recuperadas.
+
+## Etapa 02 — projetos autorais e galeria
+
+Base recuperável: a691d040d1215adcfb8aabc01f4281ecc1cc2e16. A etapa abrange as 50 demonstrações, sua galeria e a validação dos modelos gerados. A home, o editor, os preços e os sistemas operacionais estão congelados. Publicação autorizada somente no projeto usbrin-excelencia-qa protegido por Access. Os workflows de push observados usam main ou feature/usbrin-portfolio-*; a produção do domínio usa feature/usbrin-studio-mvp.
