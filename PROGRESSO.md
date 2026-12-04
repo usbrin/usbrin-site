@@ -138,3 +138,7 @@ Gravação do usuário confirma flash da página antiga studio.html entre home e
 
 ## Ajustes finais da abertura
 CI 47417234780 aprovada, incluindo navegação direta do menu. Aplicada sombra editorial neutra somente à fotografia original de Linho Interiores. Reduzida em 10% a largura combinada dos dois primeiros CTAs em telas acima de 520px, com proporção ligeiramente maior para o texto da equipe. Terceiro CTA e largura uniforme no celular preservados. Testes verificam sombra, largura, ausência de recorte e navegação. Publicação condicionada à CI, apenas QA.
+
+
+## Refinamentos finais de credibilidade e conversão
+Faixa institucional de quatro diferenciais reais, seção editorial com dois caminhos distintos (Studio gratuito para criação e exportação estática; desenvolvimento profissional contratado), CTAs pagos direcionados ao contato com tipo de projeto pré-selecionado e alternativa gratuita secundária, preços e escopos preservados. Hero com tipografia e espaçamentos compactados, mantendo Linho e sua sombra. Testes nas oito larguras, três resoluções de primeira dobra e seleção dos planos sem envio automático. Publicação exclusiva em homologação condicionada a CI. Sem mudanças no Studio, modelos ou produção.

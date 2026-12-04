@@ -22,6 +22,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   form.addEventListener('input', reset);
   form.addEventListener('change', reset);
+  // Preserve plan intent without submitting any data or bypassing the user's review.
+  const type = form.elements.namedItem('type');
+  document.querySelectorAll('[data-quote-plan]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.quotePlan;
+      if (Array.from(type.options).some(option => option.value === selected)) {
+        type.value = selected;
+        type.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    });
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     name.setCustomValidity(name.value.trim() ? '' : 'Digite seu nome. O campo não pode conter apenas espaços.');
