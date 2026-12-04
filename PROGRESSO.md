@@ -123,3 +123,7 @@ Ajuste solicitado na abertura: Crie seu próprio site (Studio), Crie com a equip
 
 ## Apresentação editorial do novo Studio
 Três CTAs da abertura aprovados em seis larguras (CI 47413396525). Nova seção escura, tipografia existente, acento lilás, três etapas e CTAs, captura real do editor Vereda produzida na CI e incluída no pacote, fallback de captura original nos builds locais. FAQ, menu e rodapé atualizados para remover linguagem de orçamento obsoleta. Exportação estática e armazenamento local esclarecidos. Publicação pontual exclusivamente no projeto usbrin-excelencia-qa após aprovação da CI completa; produção preservada.
+
+
+## Correção de regressão em Cloudflare Access
+Relato de prévia sem fotos e edição inoperante, além de atraso de entrada. Hipótese: subrecursos do iframe opaco não recebem autenticação Access. Modelos compilados como documentos autocontidos com fotografias originais, fontes, estilos e scripts locais incorporados; CSP restringe scripts por hash e bloqueia rede, mantendo sandbox. Sem alterar demos fonte. Link de entrada canônico em Pages, prefetch e indicação explícita de carregamento/falha. Teste de 50 modelos bloqueia requisições de subrecursos do iframe e exige decodificação das imagens e cliques físicos. Publicação QA condicionada à aprovação integral. Hipótese e eficácia na Cloudflare dependem de teste autenticado.

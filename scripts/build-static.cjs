@@ -29,12 +29,12 @@ const licenseFiles=[path.join(root,'assets/fonts/OFL-Instrument-Sans.txt'),...fs
 fs.writeFileSync(path.join(output,'assets/studio-font-licenses.txt'),licenseFiles.map(n=>path.basename(n)+'\n'+fs.readFileSync(n,'utf8')).join('\n\n----------------\n\n'));
 // Fallback real do projeto para builds locais sem navegador. A CI substitui por captura autêntica do editor.
 fs.copyFileSync(path.join(output,'assets/curadoria/vereda-planejados-1200.webp'),path.join(output,'assets/studio-interface-v2.webp'));
-// Usa exatamente o HTML da demonstração como documento editável do Studio.
+// Usa a demonstração original, incorporando recursos na prévia isolada para Cloudflare Access.
+const bundleModel=require('./bundle-studio-model.cjs');
 for (const demo of pages.filter(page => page.startsWith('demo-'))) {
   const slug = demo.slice(5, -5);
   const source = fs.readFileSync(path.join(output, demo), 'utf8');
-  const editable = source.replace(/<head\b[^>]*>/i, h=>h+'<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\'">').replace(/<body\b/i, '<body data-project="' + slug + '"')
-    .replace(/<\/body>/i, '<script src="js/studio-modelo.js"></script><script src="js/studio-paginas.js"></script></body>');
+  const editable = bundleModel(source,slug,output,studioFontCss);
   fs.writeFileSync(path.join(output, 'modelo-' + slug + '.html'), editable);
 }
 const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-intro.mp4.base64'),'utf8'),'base64');
@@ -92,6 +92,7 @@ if(configuredURL){
   const old='https://usbrin.github.io/usbrin-site/';
   let home=fs.readFileSync(path.join(output,'index.html'),'utf8');
   home=home.split(old).join(base+'/');
+  if(process.env.CF_PAGES_PROJECT_NAME==='usbrin-excelencia-qa')home=home.replace(/href="showroom\.html(?=["?#])/g,'href="/showroom');
   if(process.env.VERCEL_ENV==='preview'||(process.env.CF_PAGES_BRANCH&&process.env.CF_PAGES_BRANCH!==productionBranch)) home=home.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow">');
   fs.writeFileSync(path.join(output,'index.html'),home);
   let studio=fs.readFileSync(path.join(output,'studio.html'),'utf8');
@@ -127,7 +128,7 @@ if (process.env.CF_PAGES_PROJECT_NAME === 'usbrin-excelencia-qa') {
   fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
 const homepage=fs.readFileSync(path.join(output,'index.html'),'utf8');
-if(!homepage.includes('href="showroom.html"')) throw new Error('Link do Studio ausente na página inicial.');
+if(!homepage.includes('href="showroom.html"')&&!homepage.includes('href="/showroom"')) throw new Error('Link do Studio ausente na página inicial.');
 const studioPage=fs.readFileSync(path.join(output,'studio.html'),'utf8');
 if(!studioPage.includes('showroom.html')) throw new Error('Entrada do Studio ausente.');
 const showroomPath=path.join(output,'showroom.html');
