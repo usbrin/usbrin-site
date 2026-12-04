@@ -71,7 +71,7 @@ jobs:
           retention-days: 7
 
   publicar-home-qa:
-    if: github.event.head_commit.message == 'QA — refinamentos finais de credibilidade e conversão'
+    if: github.event.head_commit.message == 'QA — simplificação da contratação e serviços técnicos'
     needs: validar
     runs-on: ubuntu-latest
     timeout-minutes: 15

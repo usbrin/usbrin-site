@@ -142,3 +142,7 @@ CI 47417234780 aprovada, incluindo navegação direta do menu. Aplicada sombra e
 
 ## Refinamentos finais de credibilidade e conversão
 Faixa institucional de quatro diferenciais reais, seção editorial com dois caminhos distintos (Studio gratuito para criação e exportação estática; desenvolvimento profissional contratado), CTAs pagos direcionados ao contato com tipo de projeto pré-selecionado e alternativa gratuita secundária, preços e escopos preservados. Hero com tipografia e espaçamentos compactados, mantendo Linho e sua sombra. Testes nas oito larguras, três resoluções de primeira dobra e seleção dos planos sem envio automático. Publicação exclusiva em homologação condicionada a CI. Sem mudanças no Studio, modelos ou produção.
+
+
+## Simplificação comercial aprovada
+Removida a faixa de quatro diferenciais. Seção de dois caminhos movida integralmente para a antiga posição dos planos, depois de Como trabalhamos; eliminados três cards e preços antigos da home. Serviços de lançamento (R$ 149, R$ 99 e R$ 248) e Care (R$ 250/mês) preservados sem alteração. Menu e rodapé: Contratação; âncora anterior #planos-usbrin preservada. FAQ e disclaimer atualizados para orçamento personalizado. Testes conferem ordem, ausência de cards antigos, links, preços dos serviços restantes e responsividade. Publicação apenas QA após aprovação; produção, editor e 50 modelos intocados.
