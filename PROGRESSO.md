@@ -91,3 +91,7 @@ A execução do Ciclo 03 falhou em uma asserção de contagem de seções feita 
 
 ## Integração — correção do Ciclo 03
 CI 47403864186 compilou, mas o teste de adição de seção voltou a falhar. Evitado recriar o painel enquanto o título perde foco; teste aguarda a persistência e o DOM. Build disponível como artefato mesmo em caso de falha, para diagnóstico local. Prévia desktop ganhou espaço útil. Sem publicação.
+
+
+## Finalização — navegação e importação
+CI anterior falhou no clique em link do menu personalizado (nav interceptava eventos). Estilos do menu isolados; teste mantém clique real. Importação JSON de projeto v1 implementada com lista de campos permitidos, limites, validação de imagens WebP e URLs, confirmação de substituição e teste de ida e volta. Sintaxe verificada, novo CI pendente. Aparência principal e sites aprovados preservados. Sem publicação.
