@@ -134,15 +134,15 @@
 
 /* Ajustes finais da abertura — fotografia original e CTAs compactos. */
 .hero .obra img{box-shadow:0 22px 45px -18px rgba(32,27,33,.32),0 5px 14px -5px rgba(32,27,33,.12);}
-@media(min-width:521px){.hero-actions--studio{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;}.hero-actions--studio .btn:nth-child(1){width:calc((100% - 12px)*.42);}.hero-actions--studio .btn:nth-child(2){width:calc((100% - 12px)*.48);}.hero-actions--studio .hero-projects-link{width:100%;}.hero-actions--studio .btn:not(.hero-projects-link){padding-inline:clamp(8px,1.1vw,16px);}}
+@media(min-width:521px){.hero-actions--studio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;}.hero-actions--studio .btn{width:100%;min-height:52px;box-sizing:border-box;}.hero-actions--studio .btn:not(.hero-projects-link){padding-inline:clamp(8px,1.1vw,16px);}.hero-actions--studio .hero-projects-link{grid-column:1/-1;}}
 @media(max-width:520px){.hero .obra img{box-shadow:0 14px 28px -12px rgba(32,27,33,.30);}}
 
 /* Consolidação comercial — identidade e fotografia aprovadas preservadas. */
-.hero:has(.obra){padding-block:clamp(36px,4.2vw,72px);}
+.hero:has(.obra){padding-top:calc(79px + clamp(28px,3.4vw,56px));padding-bottom:clamp(44px,5vw,80px);}
 .hero:has(.obra) h1{font-size:clamp(37px,4.45vw,67px);line-height:1.04;max-width:16ch;margin-block:12px 17px;}
 .hero:has(.obra) .hero-copy p{margin-bottom:24px;}
 .hero:has(.obra) .hero-actions--studio{margin-bottom:0;}
-@media(min-width:801px) and (max-height:800px){.hero:has(.obra){padding-block:32px;}.hero:has(.obra) h1{font-size:clamp(37px,4.1vw,58px);}.hero:has(.obra) .hero-copy p{margin-bottom:18px;}}
+@media(min-width:801px) and (max-height:800px){.hero:has(.obra){padding-top:105px;padding-bottom:44px;}.hero:has(.obra) h1{font-size:clamp(37px,4.1vw,58px);}.hero:has(.obra) .hero-copy p{margin-bottom:18px;}}
 .home-paths{padding-block:clamp(48px,6vw,88px);background:#fcfbf8;color:#242027;}
 .paths-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:24px;align-items:end;margin-bottom:28px;}
 .paths-header h2{font-size:clamp(2rem,3.45vw,3.3rem);line-height:1.08;letter-spacing:-.045em;margin:11px 0 0;color:#242027;max-width:20ch;}

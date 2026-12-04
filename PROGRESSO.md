@@ -146,3 +146,7 @@ Faixa institucional de quatro diferenciais reais, seção editorial com dois cam
 
 ## Simplificação comercial aprovada
 Removida a faixa de quatro diferenciais. Seção de dois caminhos movida integralmente para a antiga posição dos planos, depois de Como trabalhamos; eliminados três cards e preços antigos da home. Serviços de lançamento (R$ 149, R$ 99 e R$ 248) e Care (R$ 250/mês) preservados sem alteração. Menu e rodapé: Contratação; âncora anterior #planos-usbrin preservada. FAQ e disclaimer atualizados para orçamento personalizado. Testes conferem ordem, ausência de cards antigos, links, preços dos serviços restantes e responsividade. Publicação apenas QA após aprovação; produção, editor e 50 modelos intocados.
+
+
+## Correção de alinhamento da abertura
+Corrigido padding superior para compensar o cabeçalho fixo de 79px, com margem adicional adaptativa; em telas baixas, respiro de 26px. Grade de dois CTAs superiores com larguras iguais e terceiro ocupando a soma das duas colunas, sem desalinhamento à direita. Celular estreito mantém empilhamento uniforme. Mantidos conteúdo, imagem com sombra, tipografia e seção Contratação exatamente como aprovados. Testes conferem coordenadas e ausência de recorte, além das verificações anteriores. Apenas QA.

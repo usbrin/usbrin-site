@@ -71,7 +71,7 @@ jobs:
           retention-days: 7
 
   publicar-home-qa:
-    if: github.event.head_commit.message == 'QA — simplificação da contratação e serviços técnicos'
+    if: github.event.head_commit.message == 'QA — abertura sem recorte e CTAs alinhados'
     needs: validar
     runs-on: ubuntu-latest
     timeout-minutes: 15
