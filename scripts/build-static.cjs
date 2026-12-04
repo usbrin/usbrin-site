@@ -92,7 +92,7 @@ if(configuredURL){
   const old='https://usbrin.github.io/usbrin-site/';
   let home=fs.readFileSync(path.join(output,'index.html'),'utf8');
   home=home.split(old).join(base+'/');
-  if(process.env.CF_PAGES_PROJECT_NAME==='usbrin-excelencia-qa')home=home.replace(/href="showroom\.html(?=["?#])/g,'href="/showroom');
+  if(process.env.CF_PAGES_PROJECT_NAME==='usbrin-excelencia-qa')home=home.replace(/href="(?:studio|showroom)\.html(?=["?#])/g,'href="/showroom');
   if(process.env.VERCEL_ENV==='preview'||(process.env.CF_PAGES_BRANCH&&process.env.CF_PAGES_BRANCH!==productionBranch)) home=home.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow">');
   fs.writeFileSync(path.join(output,'index.html'),home);
   let studio=fs.readFileSync(path.join(output,'studio.html'),'utf8');

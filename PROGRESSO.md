@@ -130,3 +130,7 @@ Relato de prévia sem fotos e edição inoperante, além de atraso de entrada. H
 
 
 CI 47415556425: compilação e captura autêntica de Vereda restauradas; cliques físicos nos primeiros 13 modelos passaram. Falha ao decodificar imagens do próximo modelo (Casa Patta), cuja função pexels constrói caminhos dinamicamente. Incorporadas as chamadas pexels com IDs literais na compilação; diagnóstico agora registra foto, alt e caminho caso outro recurso falhe. Mantido bloqueio de publicação até aprovação integral.
+
+
+## Abertura direta do Studio
+Gravação do usuário confirma flash da página antiga studio.html entre home e showroom. Todos os links da home (menu desktop/móvel, botões, planos e rodapé) e prefetch apontam para showroom; na compilação QA, URL canônica /showroom. Parâmetros dos planos preservados, alias antigo mantido para links externos. Teste navegador exige apenas uma navegação do menu e registra tempo observado localmente; publicação automática exclusiva em QA após validação. Sem alterações no editor ou modelos.
