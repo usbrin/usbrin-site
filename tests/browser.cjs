@@ -50,7 +50,11 @@ const assert=require('node:assert/strict');
  }
  await p.locator('#quote-company').fill('');await p.locator('#quote-notes').fill('');await p.locator('input[value="Contato pelo WhatsApp"]').uncheck();await p.locator('button[type="submit"]').click();ok((await p.locator('#quote-preview').innerText()).includes('A definir com a orientação'),'Optional fields empty');
  await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:8001/');
- await p.locator('[data-demo-next]').click();await p.waitForFunction(()=>document.querySelector('.demo-grid').scrollLeft>0);ok(true,'Carousel next');await p.locator('[data-demo-prev]').click();await p.waitForFunction(()=>document.querySelector('.demo-grid').scrollLeft<5);ok(true,'Carousel previous');
+ const featured = p.locator('#demonstracoes .featured-card');
+ ok(await featured.count()===6,'Six featured projects on mobile');
+ const target=await featured.first().getAttribute('href');
+ await featured.first().click();ok(new URL(p.url()).pathname.endsWith('/'+target),'Featured project opens from mobile');
+ await p.goBack();ok(await p.locator('#demonstracoes .featured-all').getAttribute('href')==='portfolio.html','Complete gallery linked');
  await p.goto('http://localhost:8001/?demo=unknown');ok(await p.locator('#quote-context').isHidden(),'Unknown parameter ignored');
  // Internal resources and all local links exist, including each demo request.
  for(const file of pages){
@@ -59,7 +63,7 @@ const assert=require('node:assert/strict');
   for(const dest of paths){const response=await p.request.get(new URL(dest,'http://localhost:8001/').href);ok(response.ok(),'Local link/resource '+dest);}
  }
  await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../mobile-home.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../mobile-form.png'});
- await p.setViewportSize({width:1440,height:1000});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../desktop-home.png'});await p.locator('#demonstracoes').scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll('.demo-preview img')].every(i=>i.complete&&i.naturalWidth>0));ok(true,'Demo images decoded');await p.screenshot({path:root+'/../desktop-demos.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../desktop-form.png'});
+ await p.setViewportSize({width:1440,height:1000});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../desktop-home.png'});await p.locator('#demonstracoes').scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll('#demonstracoes .featured-card img')].every(i=>i.complete&&i.naturalWidth>0));ok(true,'Demo images decoded');await p.screenshot({path:root+'/../desktop-demos.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../desktop-form.png'});
  const nojs=await browser.newContext({javaScriptEnabled:false});const n=await nojs.newPage();await n.goto('http://localhost:8001/');ok(await n.locator('#quote-form').isHidden(),'No-JS form hidden');ok(await n.locator('.hero-copy').isVisible(),'No-JS content visible');await n.locator('.faq-question').first().click();ok(await n.locator('#faq details').first().getAttribute('open')!==null,'No-JS FAQ');ok(await n.locator('.contact-actions a').count()===2,'No-JS direct contact');
  ok(errors.length===0,'No JS runtime errors');
  const output={checks,errors,networkFailures:[...new Map(network.map(x=>[x.url,x])).values()],viewports:[320,390,768,1024,1440],pages};

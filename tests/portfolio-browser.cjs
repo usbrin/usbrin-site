@@ -696,7 +696,7 @@ const server=http.createServer((req,res)=>{
     await page.goto(base+filename);
     ok(await page.locator('.product').count()===6,'Catálogo fotográfico disponível em '+filename);
     const media=await page.evaluate(async ()=>{
-      const imgs=[...document.images].filter(img=>/(?:https:\/\/images\.(?:unsplash|pexels)\.com\/|\/assets\/projetos\/photo-)/.test(img.currentSrc||img.src));
+      const imgs=[...document.images].filter(img=>/(?:https:\/\/images\.(?:unsplash|pexels)\.com\/|\/assets\/projetos\/(?:photo-|pexels-))/.test(img.currentSrc||img.src));
       imgs.forEach(img=>{img.loading='eager';});
       await Promise.race([
         Promise.allSettled(imgs.map(img=>img.decode())),
@@ -713,7 +713,7 @@ const server=http.createServer((req,res)=>{
   for(const [file,minimum] of [['demo-vista-hotel.html',6],['demo-motor-forma.html',3]]){
     await page.goto(base+file);
     const images=await page.evaluate(async()=>{
-      const list=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)photo-/.test(img.currentSrc||img.src));
+      const list=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/.test(img.currentSrc||img.src));
       list.forEach(img=>{img.loading='eager';});
       await Promise.race([Promise.allSettled(list.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,13000))]);
       return list.map(img=>({ok:img.naturalWidth>0,url:(img.currentSrc||img.src).split('?')[0]}));
@@ -725,7 +725,7 @@ const server=http.createServer((req,res)=>{
   for(const [file,minimum] of [['demo-vereda-planejados.html',7],['demo-sorriso-claro.html',6]]){
     await page.goto(base+file);
     const media=await page.evaluate(async()=>{
-      const list=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)photo-/.test(img.currentSrc||img.src));
+      const list=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/.test(img.currentSrc||img.src));
       list.forEach(img=>img.loading='eager');
       await Promise.race([Promise.allSettled(list.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,14000))]);
       return list.map(img=>({ok:img.naturalWidth>0,url:(img.currentSrc||img.src).split('?')[0]}));
@@ -739,7 +739,7 @@ const server=http.createServer((req,res)=>{
   for(const [file,minImages] of [['demo-cafe-orvalho.html',12],['demo-helena-luz.html',10],['demo-forno-82.html',8]]){
     await page.goto(base+file);
     const images=await page.evaluate(async()=>{
-      const pics=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)photo-/.test(img.currentSrc||img.src));
+      const pics=[...document.images].filter(img=>/(?:https:\/\/images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/.test(img.currentSrc||img.src));
       pics.forEach(img=>img.loading='eager');
       await Promise.race([Promise.allSettled(pics.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,14500))]);
       return pics.map(img=>({ok:img.naturalWidth>0,url:(img.currentSrc||img.src).split('?')[0]}));
@@ -751,7 +751,7 @@ const server=http.createServer((req,res)=>{
   for(const [file,minimum] of [['demo-salao-orla.html',4],['demo-eixo-consultoria.html',3],['demo-doce-mira.html',9],['demo-opala-cloud.html',2]]){
     await page.goto(base+file);
     const images=await page.evaluate(async()=>{
-      const list=[...document.images].filter(img=>(img.currentSrc||img.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)photo-/));
+      const list=[...document.images].filter(img=>(img.currentSrc||img.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/));
       list.forEach(img=>img.loading='eager');
       await Promise.race([Promise.allSettled(list.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,14000))]);
       return list.map(img=>({ok:img.naturalWidth>0,url:(img.currentSrc||img.src).split('?')[0]}));
@@ -766,7 +766,7 @@ const server=http.createServer((req,res)=>{
   for(const file of ['demo-restaurante.html','demo-construtora.html','demo-clinica.html','demo-imobiliaria.html']){
     await page.goto(base+file,{waitUntil:'domcontentloaded'});
     const images=await page.evaluate(async()=>{
-      const all=[...document.images].filter(x=>(x.currentSrc||x.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)photo-/));
+      const all=[...document.images].filter(x=>(x.currentSrc||x.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/));
       all.forEach(x=>x.loading='eager');
       await Promise.race([Promise.allSettled(all.map(x=>x.decode())),new Promise(done=>setTimeout(done,10000))]);
       return all.map(x=>({ok:x.naturalWidth>0,url:(x.currentSrc||x.src).split('?')[0]}));
@@ -782,7 +782,7 @@ const server=http.createServer((req,res)=>{
   for(const file of ["demo-nara-derma.html","demo-pausa.html","demo-arena-movimento.html","demo-aflora-spa.html","demo-linho-interiores.html","demo-casa-smash.html","demo-aurora-eventos.html","demo-maia-advocacia.html","demo-brilho-casa.html","demo-luz-solar.html","demo-barbearia-quadro.html","demo-escola-trilhas.html","demo-oficio-tecnico.html","demo-aulas-prisma.html","demo-vertice-digital.html","demo-casa-rio.html","demo-rota-brasil.html","demo-selva-viva.html","demo-ponto-filmes.html","demo-grid-estudio.html","demo-harmonia-lab.html"]){
     await page.goto(base+file,{waitUntil:'domcontentloaded'});
     const images=await page.evaluate(async()=>{
-      const elements=[...document.images].filter(img=>(img.currentSrc||img.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)photo-/));
+      const elements=[...document.images].filter(img=>(img.currentSrc||img.src).match(/(?:images\.unsplash\.com\/|\/assets\/projetos\/)(?:photo-|pexels-)/));
       elements.forEach(img=>img.loading='eager');
       await Promise.race([Promise.allSettled(elements.map(img=>img.decode())),new Promise(done=>setTimeout(done,12000))]);
       return elements.map(img=>({ok:img.naturalWidth>0,url:(img.currentSrc||img.src).split('?')[0]}));
