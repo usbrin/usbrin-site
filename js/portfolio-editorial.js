@@ -10,8 +10,8 @@ const menu=Object.freeze([
  Object.freeze({id:'o04',name:'Toast Artesanal',category:'Comidas',price:2850,photo:'/assets/projetos/photo-1484723091739-30a097e8f929.webp',description:'Pão tostado e sabores simples de uma manhã tranquila.',note:'Foto editorial de comida · receita não especificada'}),
  Object.freeze({id:'o05',name:'Sanduíche da Horta',category:'Comidas',price:3250,photo:'/assets/projetos/photo-1528735602780-2552fd46c7af.webp',description:'Uma refeição leve em uma composição conceitual.',note:'Ingredientes e alergênicos não verificados'}),
  Object.freeze({id:'o06',name:'Brunch da Casa',category:'Comidas',price:3950,photo:'/assets/projetos/photo-1490645935967-10de6ba17061.webp',description:'Um convite para desacelerar e aproveitar o momento.',note:'Foto de ambientação · composição ilustrativa'}),
- Object.freeze({id:'o07',name:'Bolo do Dia',category:'Doces',price:2150,photo:'/assets/projetos/photo-1578985545062-69928b1d9587.webp',description:'Uma fatia para acompanhar histórias e conversas.',note:'Produto conceitual · sabores hipotéticos'}),
- Object.freeze({id:'o08',name:'Cookie de Chocolate',category:'Doces',price:1450,photo:'/assets/projetos/photo-1499636136210-6f4ee915583e.webp',description:'Uma pequena pausa doce entre um compromisso e outro.',note:'Produto conceitual · alergênicos não verificados'}),
+ Object.freeze({id:'o07',name:'Bolo do Dia',category:'Doces',price:2150,photo:'/assets/projetos/photo-pexels-291528.webp',description:'Uma fatia para acompanhar histórias e conversas.',note:'Produto conceitual · sabores hipotéticos'}),
+ Object.freeze({id:'o08',name:'Cookie de Chocolate',category:'Doces',price:1450,photo:'/assets/projetos/photo-pexels-230325.webp',description:'Uma pequena pausa doce entre um compromisso e outro.',note:'Produto conceitual · alergênicos não verificados'}),
  Object.freeze({id:'o09',name:'Cheesecake Leve',category:'Doces',price:2550,photo:'/assets/projetos/photo-1533134242443-d4fd215305ad.webp',description:'Um final de tarde com textura delicada e sabor imaginado.',note:'Produto conceitual · ingredientes não verificados'})
 ]);
 const moments=Object.freeze([
@@ -22,9 +22,9 @@ const moments=Object.freeze([
 const work=Object.freeze([
  Object.freeze({id:'h01',title:'Luz de manhã',category:'Retratos',photo:'/assets/projetos/photo-1544005313-94ddf0286df2.webp',caption:'Retrato editorial de referência com luz suave e composição simples.',shape:'vertical'}),
  Object.freeze({id:'h02',title:'Entre luzes',category:'Retratos',photo:'/assets/projetos/photo-1534528741775-53994a69daeb.webp',caption:'Retrato fotográfico usado como estudo de atmosfera e enquadramento.',shape:'vertical'}),
- Object.freeze({id:'h03',title:'Presença',category:'Retratos',photo:'/assets/projetos/photo-1524504388940-b1c1722653e1.webp',caption:'Ensaio fotográfico de referência, sem vínculo com clientes da marca.',shape:'vertical'}),
- Object.freeze({id:'h04',title:'Movimento',category:'Editorial',photo:'/assets/projetos/photo-1483985988355-763728e1935b.webp',caption:'Fotografia editorial de moda como inspiração visual.',shape:'wide'}),
- Object.freeze({id:'h05',title:'Contraste',category:'Editorial',photo:'/assets/projetos/photo-1492691527719-9d1e07e534b4.webp',caption:'Imagem de referência sobre o universo da fotografia e seus detalhes.',shape:'wide'}),
+ Object.freeze({id:'h03',title:'Presença',category:'Retratos',photo:'/assets/projetos/photo-pexels-4098274.webp',caption:'Ensaio fotográfico de referência, sem vínculo com clientes da marca.',shape:'vertical'}),
+ Object.freeze({id:'h04',title:'Movimento',category:'Editorial',photo:'/assets/projetos/photo-pexels-2122361.webp',caption:'Fotografia editorial de moda como inspiração visual.',shape:'wide'}),
+ Object.freeze({id:'h05',title:'Contraste',category:'Editorial',photo:'/assets/projetos/photo-pexels-167964.webp',caption:'Imagem de referência sobre o universo da fotografia e seus detalhes.',shape:'wide'}),
  Object.freeze({id:'h06',title:'Enquadramento',category:'Editorial',photo:'/assets/projetos/photo-1542038784456-1ea8e935640e.webp',caption:'Estudo de luz, processo e linguagem fotográfica.',shape:'vertical'}),
  Object.freeze({id:'h07',title:'Um instante',category:'Histórias',photo:'/assets/projetos/photo-1519741497674-611481863552.webp',caption:'Fotografia documental de referência de uma celebração.',shape:'wide'}),
  Object.freeze({id:'h08',title:'Memória',category:'Histórias',photo:'/assets/projetos/photo-1511285560929-80b456fea0bc.webp',caption:'Cena de celebração apresentada como referência de narrativa visual.',shape:'wide'})

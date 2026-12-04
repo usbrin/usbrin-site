@@ -6,7 +6,7 @@
 const rooms=Object.freeze([
  Object.freeze({id:'cozinha',name:'Cozinha',subtitle:'Funcionalidade e matéria em equilíbrio.',photo:'/assets/projetos/photo-1764526624453-db32c24eca55.webp',secondary:'/assets/projetos/photo-1600607687920-4e2a09cf159d.webp',highlights:['Organização inteligente','Acabamentos resistentes','Integração de ambientes']}),
  Object.freeze({id:'closet',name:'Closet',subtitle:'Cada detalhe pensado para a rotina.',photo:'/assets/projetos/photo-1791140842017-ff731195de5c.webp',secondary:'/assets/projetos/photo-1615874694520-474822394e73.webp',highlights:['Setorização pessoal','Iluminação funcional','Aproveitamento do espaço']}),
- Object.freeze({id:'estar',name:'Sala de estar',subtitle:'Arquitetura que acolhe diferentes momentos.',photo:'/assets/projetos/photo-1600607687939-ce8a6c25118c.webp',secondary:'/assets/projetos/photo-1600566753190-17f0baa2a6c3.webp',highlights:['Painéis integrados','Volumes discretos','Materiais harmônicos']})
+ Object.freeze({id:'estar',name:'Sala de estar',subtitle:'Arquitetura que acolhe diferentes momentos.',photo:'/assets/projetos/photo-pexels-1571460.webp',secondary:'/assets/projetos/photo-pexels-534151.webp',highlights:['Painéis integrados','Volumes discretos','Materiais harmônicos']})
 ]);
 const finishes=Object.freeze([
  Object.freeze({id:'madeira',name:'Madeira natural',code:'#ad8a69',description:'Referência de textura quente e orgânica, sem especificação de material.'}),

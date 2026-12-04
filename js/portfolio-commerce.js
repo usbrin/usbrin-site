@@ -4,7 +4,7 @@
  */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.USBRINCommerce=api;})(typeof window==='undefined'?null:window,function(){
 'use strict';
-const pexels=id=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=980';
+const pexels = id => '/assets/projetos/pexels-' + id + '.webp';
 const collections=Object.freeze({
  tech:Object.freeze({name:'VOLTA / tech store',categories:['Todos','Áudio','Computadores','Fotografia','Acessórios'],hero:'/assets/projetos/photo-1695753456538-3d29fa0a4ba0.webp'}),
  pet:Object.freeze({name:'CASA PATTA',categories:['Todos','Passeio','Alimentação','Conforto','Brincadeiras'],hero:'/assets/projetos/photo-1548199973-03cce0bbc87b.webp'})

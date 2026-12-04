@@ -12,12 +12,12 @@ const fashion=Object.freeze([
 {id:'f06',name:'Jaqueta Urbana',type:'Casacos',price:44900,fit:'Solto',photo:'/assets/projetos/photo-1544923246-77307dd654cb.webp',description:'Proposta casual de sobreposição com linguagem urbana.'}
 ]);
 const materials=Object.freeze([
-{id:'m01',name:'Revestimento Areia',type:'Revestimentos',price:8290,unit:'m²',photo:'/assets/projetos/photo-1600607687939-ce8a6c25118c.webp',description:'Referência de acabamento em tom natural para ambientes internos.'},
-{id:'m02',name:'Porcelanato Mineral',type:'Revestimentos',price:11990,unit:'m²',photo:'/assets/projetos/photo-1600566753190-17f0baa2a6c3.webp',description:'Estudo de superfície contemporânea em projeto residencial.'},
+{id:'m01',name:'Revestimento Areia',type:'Revestimentos',price:8290,unit:'m²',photo:'/assets/projetos/photo-pexels-271624.webp',description:'Referência de acabamento em tom natural para ambientes internos.'},
+{id:'m02',name:'Porcelanato Mineral',type:'Revestimentos',price:11990,unit:'m²',photo:'/assets/projetos/photo-pexels-1743231.webp',description:'Estudo de superfície contemporânea em projeto residencial.'},
 {id:'m03',name:'Tinta Neutra',type:'Pintura',price:21900,unit:'lata (18 L)',photo:'/assets/projetos/photo-1562259949-e8e7689d7828.webp',description:'Proposta de pintura com acabamento neutro e uniforme.'},
 {id:'m04',name:'Tinta Acento',type:'Pintura',price:13900,unit:'lata (3,6 L)',photo:'/assets/projetos/photo-1579783902614-a3fb3927b6a5.webp',description:'Referência de cor para destacar um ambiente.'},
 {id:'m05',name:'Cimento Base',type:'Estrutura',price:4590,unit:'saco (50 kg)',photo:'/assets/projetos/photo-1504307651254-35680f356dfd.webp',description:'Exemplo de material de obra para montar uma lista de cotação.'},
-{id:'m06',name:'Madeira Natural',type:'Acabamentos',price:8990,unit:'m²',photo:'/assets/projetos/photo-1600566753086-00f18fb6b3ea.webp',description:'Inspiração em texturas amadeiradas para interiores.'}
+{id:'m06',name:'Madeira Natural',type:'Acabamentos',price:8990,unit:'m²',photo:'/assets/projetos/photo-pexels-5089154.webp',description:'Inspiração em texturas amadeiradas para interiores.'}
 ]);
 const measurements=Object.freeze({P:92,M:100,G:108,GG:116});
 const shoppingFilters=Object.freeze({fashion:['Todos','Camisas','Alfaiataria','Malhas','Vestidos','Casacos'],materials:['Todos','Revestimentos','Pintura','Estrutura','Acabamentos']});

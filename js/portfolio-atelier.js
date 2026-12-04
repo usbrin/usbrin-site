@@ -4,7 +4,7 @@
  */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.USBRINAtelier=api;})(typeof window==='undefined'?null:window,function(){
 'use strict';
-const p=(id)=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=920';
+const p = id => '/assets/projetos/pexels-' + id + '.webp';
 const jewelry=Object.freeze([
  {id:'j01',name:'Colar Aurora',category:'Colares',occasion:['aniversario','celebracao'],price:42900,photo:p('33740462'),detail:'Linha delicada com ponto de luz em composição ilustrativa.',finish:'Tom dourado',presentation:'Acessório de inspiração delicada'},
  {id:'j02',name:'Argolas Forma',category:'Brincos',occasion:['cotidiano','aniversario'],price:25900,photo:p('12194347'),detail:'Um desenho essencial de argolas para acompanhar diversas composições.',finish:'Tom dourado',presentation:'Acessório versátil'},
