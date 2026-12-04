@@ -245,6 +245,7 @@ const server=http.createServer((req,res)=>{
   ok((await page.locator('#journey-summary').innerText()).includes('Nutrição'),'Preferência especialidade');
 
   await page.goto(base+'demo-imobiliaria.html');
+  ok(await page.locator('.prop-grid > .prop-card').count()===3,'Os três imóveis pertencem à mesma grade');
   await page.locator('[data-prop-filter="casa"]').click();
   ok(await page.locator('.prop-card:not([hidden])').count()===1,'Filtro por casas');
   await page.locator('[data-property-open="casa"]').first().click();

@@ -1,0 +1,35 @@
+{
+  "motor": "Chromium e Firefox 153 (layout, recursos e erros em seis larguras). axe e interações no Chromium.",
+  "contraste_inicial": {
+    "paginas": 51,
+    "ocorrencias": 2584,
+    "inconclusivos": 1213
+  },
+  "contraste_final_leitura_dialogos_menu": {
+    "paginas": 51,
+    "ocorrencias": 0,
+    "inconclusivos": 910
+  },
+  "contraste_final_selecao_hover_foco": {
+    "paginas": 51,
+    "ocorrencias": 0,
+    "inconclusivos": 683
+  },
+  "comparacao_de_texto_e_fundo_solidos_iguais": 0,
+  "larguras": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "registros_de_layout": 306,
+  "modelos_editados_restaurados": 50,
+  "testes_unitarios": 87,
+  "verificacoes_portfolio": 1320,
+  "verificacoes_navegacao": 233,
+  "verificacoes_studio": 38,
+  "home": "23 arquivos idênticos a a691d04. Capturas integrais coincidentes em 390 e 1440 em execuções distintas. Variação intermitente de rasterização em textos de campos de seleção.",
+  "limites": "Teste de contraste de texto em seis estados. Fundos fotográficos, gradientes e controles com estados não atingidos não permitem declarar conformidade universal. Medidas locais não representam desempenho real em rede móvel."
+}

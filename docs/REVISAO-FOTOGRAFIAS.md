@@ -25,3 +25,4 @@ Arquivos WebP locais. Cada fotografia representa um estudo conceitual. Licença 
 | nimbo | Bancada clara e armários junto à mesa | https://www.pexels.com/photo/373548/ |
 | nimbo | Cama com cabeceira e mesinhas de apoio | https://www.pexels.com/photo/1648776/ |
 | imobiliaria | Sala com janelas panorâmicas em imóvel residencial | https://www.pexels.com/photo/1457842/ |
+| PrimeLar | Rua residencial arborizada | https://www.pexels.com/photo/1370704/ |
