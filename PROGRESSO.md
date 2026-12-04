@@ -87,3 +87,7 @@ Ciclo 02 aprovado no CI https://github.com/usbrin/usbrin-site/actions/runs/47402
 
 ## Etapa 03 — Ciclo 04 (exportação estática inicial)
 A execução do Ciclo 03 falhou em uma asserção de contagem de seções feita antes da resposta assíncrona do iframe; teste ajustado para aguardar o elemento. A exportação inicial produz index.html com o DOM personalizado, estilos, fontes e imagens locais incorporados, páginas internas por hash e formulário demonstrativo sem envio. Scripts de demonstração são removidos de propósito: interações avançadas não estão exportadas nesta versão e a interface declara isso. Recursos externos podem depender de internet. Exporta cópia JSON; importação segura e pacote ZIP multipágina ainda não implementados. Teste de abertura offline, navegação e capturas adicionado para Linho Interiores; resultados pendentes. Sem publicação ou alterações nos sites aprovados.
+
+
+## Integração — correção do Ciclo 03
+CI 47403864186 compilou, mas o teste de adição de seção voltou a falhar. Evitado recriar o painel enquanto o título perde foco; teste aguarda a persistência e o DOM. Build disponível como artefato mesmo em caso de falha, para diagnóstico local. Prévia desktop ganhou espaço útil. Sem publicação.

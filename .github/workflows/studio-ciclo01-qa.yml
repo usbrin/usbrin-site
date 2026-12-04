@@ -38,7 +38,7 @@ jobs:
           path: tests/artifacts/studio-ciclo01/
           retention-days: 7
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: studio-ciclo01-build
           path: dist/
