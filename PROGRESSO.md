@@ -99,3 +99,7 @@ CI anterior falhou no clique em link do menu personalizado (nav interceptava eve
 
 ## Ajuste visual aprovado — entrada do Studio
 Substituído Linho Interiores por Vereda Planejados no destaque inicial e na vitrine de três projetos (Casa Patta, Vista Hotel, Vereda Planejados). Capturas reais existentes em WebP responsivo, maior resolução de referência, proporção 8:5, altura automática e object-fit contain para evitar cortes. Alteração exclusiva da entrada do Studio; home oficial e demos preservadas. Testes específicos adicionados.
+
+
+## Consolidação após aprovação visual
+CI 47409135646 passou na compilação e nos testes iniciais da entrada, mas falhou no clique de navegação. Menu personalizado passa a usar div com papel navigation, isolado de estilos/scripts globais de nav; links com dimensões e área clicável explícitas. Teste de clique físico agora calcula coordenadas considerando a escala do iframe e verifica elementFromPoint antes de clicar, sem force ou evento sintético. Rótulo da página ativa sincronizado ao retomar projeto. CI novo pendente. Nenhuma alteração de layout da entrada, produção ou portfólio.
