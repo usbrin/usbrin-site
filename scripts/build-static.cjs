@@ -29,7 +29,7 @@ for (const demo of pages.filter(page => page.startsWith('demo-'))) {
   const slug = demo.slice(5, -5);
   const source = fs.readFileSync(path.join(output, demo), 'utf8');
   const editable = source.replace(/<body\b/i, '<body data-project="' + slug + '"')
-    .replace(/<\/body>/i, '<script src="js/studio-modelo.js"></script></body>');
+    .replace(/<\/body>/i, '<script src="js/studio-modelo.js"></script><script src="js/studio-paginas.js"></script></body>');
   fs.writeFileSync(path.join(output, 'modelo-' + slug + '.html'), editable);
 }
 const introVideo = Buffer.from(fs.readFileSync(path.join(root,'scripts/usbrin-intro.mp4.base64'),'utf8'),'base64');

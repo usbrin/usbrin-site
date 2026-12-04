@@ -79,3 +79,7 @@ O ciclo inclui navegação pelos modelos, edição contextual básica via ponte,
 
 ## Etapa 03 — Ciclo 02 (implementação inicial)
 Ciclo 01: build e teste Chromium dos 50 modelos aprovados em https://github.com/usbrin/usbrin-site/actions/runs/47401049377. Nova curadoria local de 12 fontes já existentes e licenciadas, edição de propriedades e links, adição/exclusão de componentes em âncoras compatíveis, upload direto e biblioteca local reutilizável, com limite inicial de 3 MB por rascunho e otimização WebP. A exportação e criação de páginas permanecem pendentes. Testes ampliados incluídos; resultados ainda não confirmados. Nenhuma publicação ou alteração da home, portfólio ou produção.
+
+
+## Etapa 03 — Ciclo 03 (páginas e estruturas)
+Ciclo 02 aprovado no CI https://github.com/usbrin/usbrin-site/actions/runs/47402328617. Implementadas páginas adicionais em branco ou com conteúdo institucional, serviços, contato e blog estático; nomes, endereços únicos, ordem, menu, página inicial, duplicação e exclusão. A página original é protegida. Novas seções editáveis, duplicáveis e reordenáveis na página original ou adicional; navegação real na prévia por links internos, dados persistidos localmente. A estrutura usa uma visão de página por vez no iframe, não diálogos. Limites iniciais de 20 páginas e 30 novas seções por página. Exportação final e edição visual completa de componentes dentro das novas páginas ainda pendentes; blog não é CMS. Testes novos incluídos, não confirmados nesta gravação. Produção, home e galeria preservadas.
