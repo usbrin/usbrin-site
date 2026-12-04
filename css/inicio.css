@@ -92,3 +92,9 @@
   .sector-layout h3 {margin-top:12px;}
   .sector-layout article:last-child {border:0; padding:0;}
 }
+
+/* Três caminhos na abertura: autonomia, atendimento e portfólio. */
+.hero-actions--studio {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;align-items:stretch;}
+.hero-actions--studio .btn {min-width:0;min-height:48px;padding:12px clamp(12px,1.5vw,22px);font-size:clamp(.88rem,1.1vw,1rem);justify-content:center;text-align:center;white-space:normal;}
+.hero-actions--studio .hero-projects-link {grid-column:1/-1;}
+@media(max-width:520px){.hero-actions--studio {grid-template-columns:minmax(0,1fr);max-width:none;gap:10px;}.hero-actions--studio .btn {width:100%;font-size:1rem;}}

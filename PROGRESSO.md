@@ -115,3 +115,7 @@ CI 47410292258 integralmente aprovado (50/50 exportações estáticas). Limite d
 
 ## Segurança dedicada
 CI 47410891134: testes de navegador e exportação dos 50 modelos concluídos com sucesso. Revalidação de rascunhos locais, verificação binária e decodificação de imagens importadas, limites de memória e campos permitidos, exclusão local mediante confirmação, aviso de privacidade, restrição de caminhos no exportador, remoção de ping e destinos de envio de formulários, restauração de marca sem innerHTML. Testes específicos de isolamento, bloqueio de rede, importação adulterada, rascunho local adulterado e exclusão. O armazenamento permanece local e não criptografado, sujeito ao perfil do navegador. Aguardando CI; sem publicação ou alteração da home aprovada.
+
+
+## Home oficial em homologação — três caminhos
+Ajuste solicitado na abertura: Crie seu próprio site (Studio), Crie com a equipe USBRIN (contato), Conheça nossos projetos (seção de projetos). Dois botões em linha quando houver largura e terceiro abaixo; no celular, três botões empilhados. Mantidos hero, fotografia, conteúdo e demais seções. Teste em seis larguras adicionado. Sem alteração em produção.
