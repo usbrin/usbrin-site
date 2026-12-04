@@ -127,3 +127,6 @@ Três CTAs da abertura aprovados em seis larguras (CI 47413396525). Nova seção
 
 ## Correção de regressão em Cloudflare Access
 Relato de prévia sem fotos e edição inoperante, além de atraso de entrada. Hipótese: subrecursos do iframe opaco não recebem autenticação Access. Modelos compilados como documentos autocontidos com fotografias originais, fontes, estilos e scripts locais incorporados; CSP restringe scripts por hash e bloqueia rede, mantendo sandbox. Sem alterar demos fonte. Link de entrada canônico em Pages, prefetch e indicação explícita de carregamento/falha. Teste de 50 modelos bloqueia requisições de subrecursos do iframe e exige decodificação das imagens e cliques físicos. Publicação QA condicionada à aprovação integral. Hipótese e eficácia na Cloudflare dependem de teste autenticado.
+
+
+CI 47415556425: compilação e captura autêntica de Vereda restauradas; cliques físicos nos primeiros 13 modelos passaram. Falha ao decodificar imagens do próximo modelo (Casa Patta), cuja função pexels constrói caminhos dinamicamente. Incorporadas as chamadas pexels com IDs literais na compilação; diagnóstico agora registra foto, alt e caminho caso outro recurso falhe. Mantido bloqueio de publicação até aprovação integral.
