@@ -22,5 +22,26 @@ root.replaceChildren();extras.replaceChildren();root.hidden=id===original;docume
 if(id===original){const list=(Array.isArray(p.homeSections)?p.homeSections:[]).filter(s=>s&&validId(s.id)).slice(0,30);extras.hidden=!list.length;for(const s of list)extras.append(section(s,p,allowed));}
 else{extras.hidden=true;const page=pages.find(x=>x.id===id);root.append(make('h1',str(page.title,80)));const list=(Array.isArray(page.sections)?page.sections:[]).filter(s=>s&&validId(s.id)).slice(0,30);for(const s of list)root.append(section(s,p,allowed));if(!list.length&&p.edit)root.append(make('p','Página em branco. Adicione seções pelo painel do Studio.'))}
 if(changed)window.scrollTo(0,0)}
-window.addEventListener('message',e=>{if(e.source!==parent||e.data?.kind!=='design'||e.data.ref!==document.body.dataset.project)return;draw(e.data.payload||{})});
+
+let last={};
+function snapshot(p){
+ const ps=(Array.isArray(p.pages)?p.pages:[]).filter(x=>x&&validId(x.id)).slice(0,20),allowed=new Set([original,...ps.map(x=>x.id)]),start=allowed.has(p.homePage)?p.homePage:original;
+ const routes=new Map([[original,'original'],...ps.map(x=>[x.id,/^[a-z0-9-]{1,60}$/.test(x.slug||'')?x.slug:x.id])]);
+ const clone=document.documentElement.cloneNode(true),b=clone.querySelector('body');b.removeAttribute('data-studio-page-mode');b.removeAttribute('data-project');
+ for(const id of [menuId,rootId,extraId])clone.querySelector('#'+id)?.remove();
+ for(const el of [...b.children])if(!['SCRIPT','STYLE','LINK'].includes(el.tagName))el.dataset.exportOriginal='';
+ function exportedLink(id,title){const a=make('a',title);a.href='#pagina-'+routes.get(id);a.dataset.exportRoute=routes.get(id);return a}
+ function exportSection(s){const el=section(s,{edit:false},allowed);el.removeAttribute('data-studio-section');el.removeAttribute('data-studio-editable');for(const a of el.querySelectorAll('[data-studio-route]')){const id=a.dataset.studioRoute;a.href='#pagina-'+routes.get(id);a.dataset.exportRoute=routes.get(id);a.removeAttribute('data-studio-route')}return el}
+ const ext=make('div');ext.id=extraId;ext.dataset.exportOriginal='';for(const s of (p.homeSections||[]).filter(s=>s&&validId(s.id)).slice(0,30))ext.append(exportSection(s));if(ext.childNodes.length){const footer=[...b.children].find(e=>e.tagName==='FOOTER');if(footer)footer.before(ext);else b.append(ext)}
+ if(ps.length){const nav=make('nav');nav.id=menuId;nav.setAttribute('aria-label','Páginas do site');nav.append(exportedLink(original,start===original?'Início':'Página original'));for(const pg of ps)if(pg.menu||pg.id===start)nav.append(exportedLink(pg.id,str(pg.title,80)));b.prepend(nav);const main=make('main');main.id=rootId;for(const pg of ps){const view=make('div');view.dataset.exportPage=routes.get(pg.id);view.append(make('h1',str(pg.title,80)));for(const s of (pg.sections||[]).filter(s=>s&&validId(s.id)).slice(0,30))view.append(exportSection(s));main.append(view)}b.append(main);b.dataset.exportDefault=routes.get(start)}
+ clone.querySelectorAll('script,iframe,object,embed,base,meta[http-equiv],link[rel=preconnect],link[rel=dns-prefetch],link[rel=canonical],link[rel=manifest],link[rel=modulepreload],link[as=script]').forEach(x=>x.remove());
+ for(const el of clone.querySelectorAll('*')){for(const a of [...el.attributes])if(/^on/i.test(a.name)||['data-picked','contenteditable','data-studio-editable'].includes(a.name))el.removeAttribute(a.name);if(el.hasAttribute('data-slot')){el.removeAttribute('data-slot');if(el.getAttribute('tabindex')==='0')el.removeAttribute('tabindex')}}
+ clone.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href')||'';if(/^\s*(?:javascript:|data:|vbscript:)/i.test(h)||/(?:^|\/)(?:showroom|studio|portfolio|modelo-[^/]+)\.html(?:[?#]|$)/i.test(h))a.removeAttribute('href')});
+ clone.querySelectorAll('form').forEach(form=>{form.removeAttribute('action');form.append(make('p','Formulário demonstrativo: envio necessita de configuração profissional.'));form.querySelectorAll('button,input[type=submit],input[type=image]').forEach(x=>x.disabled=true)});
+ const css=make('style');css.textContent='[data-export-page][hidden],[data-export-original][data-export-hide],#'+rootId+'[hidden]{display:none!important}';clone.querySelector('head').append(css);
+ const title=clone.querySelector('title');if(title&&p.name)title.textContent=str(p.name,60);
+ return '<!doctype html>\n'+clone.outerHTML;
+}
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.ref!==document.body.dataset.project)return;if(e.data.kind==='design'){last=e.data.payload||{};draw(last)}else if(e.data.kind==='studio-export-snapshot'&&typeof e.data.requestId==='string'){try{emit('studio-export-snapshot-result',{requestId:e.data.requestId,html:snapshot(last)})}catch(err){emit('studio-export-snapshot-result',{requestId:e.data.requestId,error:String(err.message||err)})}}});
+
 })();
