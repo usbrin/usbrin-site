@@ -95,3 +95,7 @@ CI 47403864186 compilou, mas o teste de adição de seção voltou a falhar. Evi
 
 ## Finalização — navegação e importação
 CI anterior falhou no clique em link do menu personalizado (nav interceptava eventos). Estilos do menu isolados; teste mantém clique real. Importação JSON de projeto v1 implementada com lista de campos permitidos, limites, validação de imagens WebP e URLs, confirmação de substituição e teste de ida e volta. Sintaxe verificada, novo CI pendente. Aparência principal e sites aprovados preservados. Sem publicação.
+
+
+## Ajuste visual aprovado — entrada do Studio
+Substituído Linho Interiores por Vereda Planejados no destaque inicial e na vitrine de três projetos (Casa Patta, Vista Hotel, Vereda Planejados). Capturas reais existentes em WebP responsivo, maior resolução de referência, proporção 8:5, altura automática e object-fit contain para evitar cortes. Alteração exclusiva da entrada do Studio; home oficial e demos preservadas. Testes específicos adicionados.
