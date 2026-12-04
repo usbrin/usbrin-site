@@ -119,5 +119,7 @@ if (process.env.CF_PAGES_PROJECT_NAME === 'usbrin-excelencia-qa') {
 const homepage=fs.readFileSync(path.join(output,'index.html'),'utf8');
 if(!homepage.includes('href="showroom.html"')) throw new Error('Link do Studio ausente na página inicial.');
 const studioPage=fs.readFileSync(path.join(output,'studio.html'),'utf8');
-if(!studioPage.includes('id="studio-form"')) throw new Error('Formulário do Studio ausente.');
+if(!studioPage.includes('showroom.html')) throw new Error('Entrada do Studio ausente.');
+const showroomPage=fs.readFileSync(path.join(output,'showroom.html'),'utf8');
+if(!showroomPage.includes('id="modelFrame"')||!showroomPage.includes('js/studio-ciclo01.js')) throw new Error('Editor do Studio ausente.');
 console.log('Bundle estático gerado em dist: '+pages.length+' páginas e '+folders.length+' diretórios.');

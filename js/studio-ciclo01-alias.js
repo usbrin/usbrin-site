@@ -1,0 +1,1 @@
+(()=>{const p=new URLSearchParams(location.search),demo=p.get('demo');const target=new URL('showroom.html',location.href);target.search='';if(demo&&/^[a-z0-9-]+$/.test(demo))target.searchParams.set('demo',demo);target.hash=location.hash==='#modelos'?'modelos':'';location.replace(target.href)})();
