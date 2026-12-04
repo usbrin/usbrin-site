@@ -1,0 +1,43 @@
+name: Studio Ciclo 01 - QA isolado
+on:
+  push:
+    branches: ['qa/studio-ciclo01-20261204']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sintaxe e build
+        run: |
+          node --check js/studio-ciclo01.js
+          node --check js/studio-ciclo01-modelos.js
+          node --check js/studio-ciclo01-alias.js
+          node --check tests/studio-ciclo01-browser.cjs
+          CF_PAGES_PROJECT_NAME=usbrin-excelencia-qa CF_PAGES_BRANCH=qa PUBLIC_SITE_URL=https://usbrin-excelencia-qa.pages.dev npm run build
+          test "$(find dist -maxdepth 1 -name 'modelo-*.html' | wc -l)" -eq 50
+      - name: Instalar navegador
+        run: |
+          npm install --no-save playwright
+          if ! command -v google-chrome >/dev/null 2>&1; then npx playwright install --with-deps chromium; fi
+      - name: Validar editor no navegador
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          node tests/studio-ciclo01-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-ciclo01-evidencias
+          path: tests/artifacts/studio-ciclo01/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: studio-ciclo01-build
+          path: dist/
+          retention-days: 7
