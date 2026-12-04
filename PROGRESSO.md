@@ -134,3 +134,7 @@ CI 47415556425: compilação e captura autêntica de Vereda restauradas; cliques
 
 ## Abertura direta do Studio
 Gravação do usuário confirma flash da página antiga studio.html entre home e showroom. Todos os links da home (menu desktop/móvel, botões, planos e rodapé) e prefetch apontam para showroom; na compilação QA, URL canônica /showroom. Parâmetros dos planos preservados, alias antigo mantido para links externos. Teste navegador exige apenas uma navegação do menu e registra tempo observado localmente; publicação automática exclusiva em QA após validação. Sem alterações no editor ou modelos.
+
+
+## Ajustes finais da abertura
+CI 47417234780 aprovada, incluindo navegação direta do menu. Aplicada sombra editorial neutra somente à fotografia original de Linho Interiores. Reduzida em 10% a largura combinada dos dois primeiros CTAs em telas acima de 520px, com proporção ligeiramente maior para o texto da equipe. Terceiro CTA e largura uniforme no celular preservados. Testes verificam sombra, largura, ausência de recorte e navegação. Publicação condicionada à CI, apenas QA.

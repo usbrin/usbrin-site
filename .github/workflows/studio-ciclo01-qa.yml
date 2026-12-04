@@ -71,7 +71,7 @@ jobs:
           retention-days: 7
 
   publicar-home-qa:
-    if: github.event.head_commit.message == 'QA — abertura direta do Studio sem página intermediária'
+    if: github.event.head_commit.message == 'QA — sombra editorial e botões compactos na abertura'
     needs: validar
     runs-on: ubuntu-latest
     timeout-minutes: 15
