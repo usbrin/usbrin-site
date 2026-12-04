@@ -119,9 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
       text('#property-count',visible===1?'1 imóvel ilustrativo':visible+' imóveis ilustrativos');
     }));
     const properties={
-      apto:{name:'Apartamento Jardim Vitória',desc:'Apartamento ilustrativo para mostrar como plantas, características e localizações poderiam ser apresentadas em um catálogo imobiliário.',img:'assets/portfolio-imovel-apto.svg',facts:['3 quartos','92 m²','2 vagas','Venda · R$ 620.000 (exemplo)']},
-      casa:{name:'Casa Residencial Bosque',desc:'Conceito de residência contemporânea com foco em área social e jardim, apresentado por meio de uma ficha organizada.',img:'assets/portfolio-prime.svg',facts:['4 quartos','210 m²','4 vagas','Venda · R$ 980.000 (exemplo)']},
-      sala:{name:'Sala Comercial Centro',desc:'Exemplo de apresentação de espaço corporativo com condições de locação, localização e dados técnicos acessíveis.',img:'assets/portfolio-imovel-sala.svg',facts:['Comercial','48 m²','1 vaga','Aluguel · R$ 3.200/mês (exemplo)']}
+      apto:{name:'Apartamento Jardim Vitória',desc:'Apartamento ilustrativo para mostrar como plantas, características e localizações poderiam ser apresentadas em um catálogo imobiliário.',img:'assets/projetos/photo-pexels-262048.webp',facts:['3 quartos','92 m²','2 vagas','Venda · R$ 620.000 (exemplo)']},
+      casa:{name:'Casa Residencial Bosque',desc:'Conceito de residência contemporânea com foco em área social e jardim, apresentado por meio de uma ficha organizada.',img:'assets/editorial/imobiliaria-1457842.webp',facts:['4 quartos','210 m²','4 vagas','Venda · R$ 980.000 (exemplo)']},
+      sala:{name:'Sala Comercial Centro',desc:'Exemplo de apresentação de espaço corporativo com condições de locação, localização e dados técnicos acessíveis.',img:'assets/projetos/photo-pexels-323780.webp',facts:['Comercial','48 m²','1 vaga','Aluguel · R$ 3.200/mês (exemplo)']}
     };
     all('[data-property-open]').forEach(button=>button.addEventListener('click',()=>{
       const item=properties[button.dataset.propertyOpen];if(!item)return;

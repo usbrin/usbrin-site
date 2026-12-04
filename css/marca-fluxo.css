@@ -1,0 +1,5 @@
+
+.hero{background:#121925}.hero-grid{grid-template-columns:.85fr 1.15fr;align-items:center}.hero h1{max-width:13ch}.hero-art{transform:none!important;border-radius:4px;background:#202d3b;padding:10px;box-shadow:0 20px 40px #0003}.hero-art img{display:block;width:100%;height:auto;border-radius:0;transform:none}.dashboard{border:1px solid #718090;border-radius:5px;box-shadow:0 8px 24px #17213812}.dashboard .side{background:#152536;color:#f5f8fb}.dashboard .panel{background:#f2f6f8;color:#172a37}.stats{gap:1px;background:#cbd4d9;border-block:1px solid #cbd4d9}.stat{border:0;border-radius:0;background:white}.chart{border-radius:2px}.benefits .feature{border-radius:0;border-top:2px solid #587188}.banner{background:#182637}.hero-meta span{letter-spacing:.09em}
+
+.painel-abertura{display:block}.painel-abertura:focus-visible{outline:3px solid #a78bea;outline-offset:4px}
+@media(max-width:800px){.hero-grid,.norte-hero-grid,.nexo-hero-grid{grid-template-columns:1fr}.hero-art,.norte-hero-image,.nexo-hero-image{width:100%;max-width:680px}}

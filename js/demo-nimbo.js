@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     for(const id of selection){
       const item=engine.items.find(i=>i.id===id);if(!item)continue;
       const article=document.createElement('article');article.className='compare-item';
-      const image=document.createElement('img');image.src=item.image;image.alt='Ilustração da peça '+item.name;image.width=900;image.height=620;
+      const image=document.createElement('img');image.src=item.image;image.alt='Referência de ambiente para a peça '+item.name;image.width=900;image.height=620;
       const heading=document.createElement('h3');heading.textContent=item.name;
       const dl=document.createElement('dl');
       for(const [label,value] of [['Ambiente',item.category],['Categoria',item.type],['Largura-base ilustrativa',item.width+' cm'],['Valor-base hipotético',money(item.base)]]){
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!result)return;
     $('#width-value').textContent=config.width+' cm';
     $('#preview-image').src=item.image;
-    $('#preview-image').alt='Visualização ilustrativa da peça '+item.name+', sem atualização física do acabamento';
+    $('#preview-image').alt='Referência fotográfica da peça '+item.name+', sem atualização física do acabamento';
     $('#preview-model').textContent=item.name.toLocaleUpperCase('pt-BR');
     $('#preview-cost').textContent=money(result.value);
     $('#preview-summary').textContent=config.width+' cm · '+result.finish+(hardware.checked?' · Ferragens especiais':'');

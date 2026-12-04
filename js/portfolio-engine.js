@@ -14,19 +14,19 @@
     return object;
   };
   const projects = deepFreeze([
-    {id:'residencial',name:'Residencial Horizonte',category:'Residencial',location:'Estudo conceitual A',area:185,phase:'Concepção',discipline:'Arquitetura e coordenação',summary:'Implantação, iluminação e compatibilização visual de disciplinas.',points:['Concepção volumétrica','Estudo de espaços','Painel de marcos'],image:'assets/pilar-residencial.svg'},
-    {id:'corporativo',name:'Edifício Eixo',category:'Corporativo',location:'Estudo conceitual B',area:520,phase:'Desenvolvimento',discipline:'Modelagem e documentação',summary:'Organização de fachadas, soluções e documentos de referência.',points:['Estudo da fachada','Documentação organizada','Acompanhamento por etapa'],image:'assets/pilar-corporativo.svg'},
-    {id:'logistico',name:'Complexo Base',category:'Industrial',location:'Estudo conceitual C',area:760,phase:'Planejamento',discipline:'Planejamento e processos',summary:'Organização ilustrativa de fluxos, implantação e execução.',points:['Fluxos operacionais','Implantação de áreas','Relatório ilustrativo'],image:'assets/pilar-industrial.svg'}
+    {id:'residencial',name:'Residencial Horizonte',category:'Residencial',location:'Estudo conceitual A',area:185,phase:'Concepção',discipline:'Arquitetura e coordenação',summary:'Implantação, iluminação e compatibilização visual de disciplinas.',points:['Concepção volumétrica','Estudo de espaços','Painel de marcos'],image:'assets/editorial/pilar-439391.webp'},
+    {id:'corporativo',name:'Edifício Eixo',category:'Corporativo',location:'Estudo conceitual B',area:520,phase:'Desenvolvimento',discipline:'Modelagem e documentação',summary:'Organização de fachadas, soluções e documentos de referência.',points:['Estudo da fachada','Documentação organizada','Acompanhamento por etapa'],image:'assets/editorial/pilar-374023.webp'},
+    {id:'logistico',name:'Complexo Base',category:'Industrial',location:'Estudo conceitual C',area:760,phase:'Planejamento',discipline:'Planejamento e processos',summary:'Organização ilustrativa de fluxos, implantação e execução.',points:['Fluxos operacionais','Implantação de áreas','Relatório ilustrativo'],image:'assets/editorial/pilar-534220.webp'}
   ]);
   const constructionRates = deepFreeze({residencial:2950,corporativo:3550,industrial:2650});
   const complexityFactors = deepFreeze({essencial:1,intermediaria:1.16,detalhada:1.32});
   const items = deepFreeze([
-    {id:'n01',name:'Linha Horizonte',category:'Sala',type:'Estante modular',base:5400,width:240,range:'180–320 cm',description:'Nichos abertos, superfícies contínuas e composição modular.',image:'assets/nimbo-estante.svg'},
-    {id:'n02',name:'Casa Nativa',category:'Quarto',type:'Roupeiro',base:7900,width:260,range:'180–320 cm',description:'Portas de proporção vertical e organização interior.',image:'assets/nimbo-roupeiro.svg'},
-    {id:'n03',name:'Orla',category:'Cozinha',type:'Armário',base:8600,width:280,range:'180–320 cm',description:'Frentes limpas e armazenamento adaptável.',image:'assets/nimbo-cozinha.svg'},
-    {id:'n04',name:'Arco',category:'Sala',type:'Rack',base:4100,width:220,range:'180–320 cm',description:'Volumes leves com organização de cabos simulada.',image:'assets/nimbo-rack.svg'},
-    {id:'n05',name:'Nexo',category:'Escritório',type:'Estação de trabalho',base:3700,width:200,range:'180–320 cm',description:'Superfície ampla e módulos de apoio.',image:'assets/nimbo-estacao.svg'},
-    {id:'n06',name:'Vale',category:'Quarto',type:'Cabeceira',base:2900,width:210,range:'180–320 cm',description:'Revestimentos e linhas horizontais discretas.',image:'assets/nimbo-cabeceira.svg'}
+    {id:'n01',name:'Linha Horizonte',category:'Sala',type:'Estante modular',base:5400,width:240,range:'180–320 cm',description:'Nichos abertos, superfícies contínuas e composição modular.',image:'assets/editorial/nimbo-245208.webp'},
+    {id:'n02',name:'Casa Nativa',category:'Quarto',type:'Roupeiro',base:7900,width:260,range:'180–320 cm',description:'Portas de proporção vertical e organização interior.',image:'assets/editorial/nimbo-1454806.webp'},
+    {id:'n03',name:'Orla',category:'Cozinha',type:'Armário',base:8600,width:280,range:'180–320 cm',description:'Frentes limpas e armazenamento adaptável.',image:'assets/editorial/nimbo-279719.webp'},
+    {id:'n04',name:'Arco',category:'Sala',type:'Rack',base:4100,width:220,range:'180–320 cm',description:'Volumes leves com organização de cabos simulada.',image:'assets/editorial/nimbo-1571458.webp'},
+    {id:'n05',name:'Nexo',category:'Escritório',type:'Estação de trabalho',base:3700,width:200,range:'180–320 cm',description:'Superfície ampla e módulos de apoio.',image:'assets/editorial/nimbo-373548.webp'},
+    {id:'n06',name:'Vale',category:'Quarto',type:'Cabeceira',base:2900,width:210,range:'180–320 cm',description:'Revestimentos e linhas horizontais discretas.',image:'assets/editorial/nimbo-1648776.webp'}
   ]);
   const finishes = deepFreeze({carvalho:{label:'Carvalho claro',factor:1},nogueira:{label:'Nogueira natural',factor:1.14},grafite:{label:'Grafite fosco',factor:1.09}});
   function estimateConstruction(input) {

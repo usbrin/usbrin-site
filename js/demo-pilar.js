@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   all('[data-project-open]').forEach(button=>button.addEventListener('click',()=>{
     const item=engine.projects.find(project=>project.id===button.dataset.projectOpen);if(!item)return;
     $('#dialog-image').src=item.image;
-    $('#dialog-image').alt='Ilustração conceitual de '+item.name;
+    $('#dialog-image').alt='Referência fotográfica de '+item.name;
     $('#dialog-type').textContent=item.category.toUpperCase()+' / '+item.location.toUpperCase();
     $('#dialog-title').textContent=item.name;
     $('#dialog-description').textContent=item.summary;
