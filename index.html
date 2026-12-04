@@ -21,7 +21,7 @@
 
 
 
-<link rel="preload" href="assets/linho-home.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/linho-editorial.webp" as="image" imagesrcset="assets/projetos/photo-1600210492486-724fe5c67fb0.webp 960w, assets/linho-editorial.webp 1664w" imagesizes="(max-width: 800px) min(620px, 92vw), min(54vw, 720px)" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=20261201-menu-grupos">
 <link rel="stylesheet" href="css/institucional.css">
 <link rel="stylesheet" href="css/inicio.css">
@@ -40,8 +40,8 @@
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#solucoes">Soluções</a>
-      <a href="#planos-usbrin">Preços</a>
       <a href="#como-funciona">Como trabalhamos</a>
+      <a href="#planos-usbrin">Preços</a>
       <a href="#contato">Contato</a>
       <span class="nav-divider" aria-hidden="true"></span>
       <a href="portfolio.html">50 Projetos</a>
@@ -61,8 +61,8 @@
 <nav class="mobile-nav mobile-nav--grouped" id="mobile-menu" aria-label="Navegação móvel">
   <a href="#inicio">Início</a>
   <a href="#solucoes">Soluções</a>
-  <a href="#planos-usbrin">Preços</a>
   <a href="#como-funciona">Como trabalhamos</a>
+  <a href="#planos-usbrin">Preços</a>
   <a href="#contato">Contato</a>
   <span class="nav-divider" aria-hidden="true"></span>
   <a href="portfolio.html">50 Projetos</a>
@@ -85,7 +85,7 @@
           <a href="#demonstracoes" class="btn btn-secondary">Conheça nossos projetos</a>
         </div>
       </div>
-      <figure class="obra"><a href="demo-linho-interiores.html"><img src="assets/linho-home.webp" alt="Sala de estar do projeto demonstrativo Linho Interiores" width="960" height="660" fetchpriority="high"><figcaption><span>Linho Interiores <small>Portfólio de interiores</small></span><span>Abrir projeto ↗</span></figcaption></a></figure>
+      <figure class="obra"><a href="demo-linho-interiores.html"><img src="assets/linho-editorial.webp" srcset="assets/projetos/photo-1600210492486-724fe5c67fb0.webp 960w, assets/linho-editorial.webp 1664w" sizes="(max-width: 800px) min(620px, 92vw), min(54vw, 720px)" alt="Sala de estar do projeto demonstrativo Linho Interiores" width="1664" height="1248" fetchpriority="high"><figcaption><span>Linho Interiores <small>Portfólio de interiores</small></span><span>Abrir projeto ↗</span></figcaption></a></figure>
     </div>
   </section>
 
@@ -102,12 +102,23 @@
   <!-- ================= SEGMENTOS ================= -->
   <section class="home-sectors" id="solucoes" aria-labelledby="sectors-title">
     <div class="container">
-      <span class="home-label">Onde a USBRIN atua</span>
-      <h2 id="sectors-title">Um site para cada tipo de negócio.</h2>
+      <div class="sector-intro">
+        <div><span class="home-label">Onde a USBRIN atua</span><h2 id="sectors-title">Um site para cada tipo de negócio.</h2></div>
+        <p>Cada empresa possui suas próprias necessidades. Desenvolvemos sites personalizados para diferentes segmentos, respeitando a identidade, os objetivos e a realidade de cada negócio.</p>
+      </div>
       <div class="sector-layout">
-        <article><img src="assets/projetos/photo-1517248135467-4c7edcad34c4.webp" width="800" height="500" loading="lazy" alt=""><h3>Lojas, restaurantes e hotéis</h3><p>Apresente produtos, cardápios ou acomodações e facilite pedidos e reservas.</p></article>
-        <article><img src="assets/projetos/photo-1576091160399-112ba8d25d1d.webp" width="800" height="500" loading="lazy" alt=""><h3>Clínicas, escritórios e serviços</h3><p>Mostre especialidades e facilite o agendamento ou o pedido de orçamento.</p></article>
-        <article><img src="assets/projetos/photo-1600585154340-be6161a56a0c.webp" width="800" height="500" loading="lazy" alt=""><h3>Construtoras e imobiliárias</h3><p>Reúna fotos, plantas e informações para quem procura um imóvel ou quer conhecer suas obras.</p></article>
+        <article>
+          <img src="assets/comercio-editorial.webp" width="1160" height="773" loading="lazy" decoding="async" alt="Salão de restaurante com mesas de madeira e cozinha aberta.">
+          <div><h3>Comércio e gastronomia</h3><p>Lojas, restaurantes e padarias podem apresentar produtos, divulgar ofertas e receber pedidos pelo cardápio ou catálogo.</p></div>
+        </article>
+        <article>
+          <img src="assets/servicos-editorial.webp" width="720" height="480" loading="lazy" decoding="async" alt="Profissional de saúde de jaleco consultando um celular.">
+          <div><h3>Serviços e profissionais</h3><p>Clínicas, escritórios, consultorias e imobiliárias podem apresentar especialidades, imóveis e serviços e facilitar o primeiro contato.</p></div>
+        </article>
+        <article>
+          <img src="assets/empresas-editorial.webp" width="720" height="480" loading="lazy" decoding="async" alt="Edifícios comerciais vistos da rua, com fachadas de vidro e linhas verticais.">
+          <div><h3>Empresas e instituições</h3><p>Indústrias e construtoras podem mostrar obras e instalações. Hotéis e instituições de ensino podem apresentar acomodações, cursos e formas de inscrição ou reserva.</p></div>
+        </article>
       </div>
       <p class="sector-note">Desenvolvemos landing pages, sites institucionais, portfólios e catálogos. Lojas virtuais e integrações recebem orçamento conforme o escopo.</p>
     </div>
@@ -432,9 +443,10 @@
   </div>
 </footer>
 
-<a href="https://wa.me/5569992967459" target="_blank" rel="noopener" class="wa-float" aria-label="Falar pelo WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.51 3.62 1.4 5.12L2 22l5.13-1.49a9.86 9.86 0 0 0 4.9 1.29h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.05.89.9-2.97-.19-.3a8.08 8.08 0 0 1-1.25-4.36c0-4.47 3.64-8.11 8.13-8.11 2.17 0 4.21.85 5.74 2.38a8.05 8.05 0 0 1 2.38 5.73c0 4.47-3.64 8.05-8.22 8.05Zm4.44-6.05c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.55.12-.16.24-.63.78-.77.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35 1 2.51c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
-</a>
+<button type="button" class="back-to-top" aria-label="Voltar ao início" hidden>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+</button>
+<script src="js/voltar-ao-inicio.js" defer></script>
 
 <script src="js/main.js?v=20261030" defer></script>
 <script src="js/quote.js?v=20261030-pt" defer></script>
