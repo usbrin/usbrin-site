@@ -138,7 +138,8 @@
 @media(max-width:520px){.hero .obra img{box-shadow:0 14px 28px -12px rgba(32,27,33,.30);}}
 
 /* Consolidação comercial — identidade e fotografia aprovadas preservadas. */
-.hero:has(.obra){padding-top:calc(79px + clamp(28px,3.4vw,56px));padding-bottom:clamp(44px,5vw,80px);}
+.hero:has(.obra){min-height:100vh;min-height:100dvh;display:grid;align-content:center;grid-template-columns:minmax(0,1fr);padding-top:calc(79px + clamp(28px,3.4vw,56px));padding-bottom:clamp(44px,5vw,80px);}
+.hero:has(.obra) .hero-grid{width:100%;}
 .hero:has(.obra) h1{font-size:clamp(37px,4.45vw,67px);line-height:1.04;max-width:16ch;margin-block:12px 17px;}
 .hero:has(.obra) .hero-copy p{margin-bottom:24px;}
 .hero:has(.obra) .hero-actions--studio{margin-bottom:0;}

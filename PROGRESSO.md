@@ -150,3 +150,7 @@ Removida a faixa de quatro diferenciais. Seção de dois caminhos movida integra
 
 ## Correção de alinhamento da abertura
 Corrigido padding superior para compensar o cabeçalho fixo de 79px, com margem adicional adaptativa; em telas baixas, respiro de 26px. Grade de dois CTAs superiores com larguras iguais e terceiro ocupando a soma das duas colunas, sem desalinhamento à direita. Celular estreito mantém empilhamento uniforme. Mantidos conteúdo, imagem com sombra, tipografia e seção Contratação exatamente como aprovados. Testes conferem coordenadas e ausência de recorte, além das verificações anteriores. Apenas QA.
+
+
+## Primeira tela em altura integral
+Abertura com min-height 100vh/100dvh e centralização vertical no espaço útil abaixo do cabeçalho fixo; altura mínima, não fixa, permitindo expansão natural em telas baixas/estreitas sem cortar conteúdo. Preservados alinhamento dos três botões, imagem, sombra e todo o conteúdo. Testes de preenchimento da viewport, ausência da próxima seção na primeira tela, limites do conteúdo e responsividade em oito resoluções desktop e quatro móveis. Publicação apenas QA condicionada aos testes.
