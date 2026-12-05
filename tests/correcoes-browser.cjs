@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
+const os = require('node:os');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const {isExternalRequest, openOfflineDocument} = require('./offline-document.cjs');
@@ -106,17 +107,21 @@ async function verifyPhotos(browser, base, slug) {
     assert.equal(download.suggestedFilename(), 'index.html');
 
     const offline = await browser.newContext({offline: true});
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'usbrin-export-'));
     try {
+      const file = path.join(folder, 'index.html');
+      await download.saveAs(file);
       const exported = await offline.newPage();
       const external = [];
       exported.on('request', request => {
         if (isExternalRequest(request.url())) external.push(request.url());
       });
-      await openOfflineDocument(exported, await download.path());
+      await openOfflineDocument(exported, file);
       assert.deepEqual(fingerprints(await photoCards(exported)), expected);
       assert.deepEqual(external, []);
     } finally {
       await offline.close();
+      fs.rmSync(folder, {recursive: true, force: true});
     }
     return {slug, photos: expected, detailPhotos: 6, offline: true};
   } finally {
