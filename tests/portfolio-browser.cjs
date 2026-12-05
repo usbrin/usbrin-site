@@ -15,6 +15,8 @@ const server=http.createServer((req,res)=>{
   let file=path.resolve(publicRoot,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
   if(!file.startsWith(publicRoot+path.sep)){res.writeHead(403);res.end();return;}
   if(file.endsWith(path.sep))file=path.join(file,'index.html');
+  // Reproduce the extensionless HTML routes served by Cloudflare Pages.
+  if(!path.extname(file)&&fs.existsSync(file+'.html'))file+='.html';
   try{const b=fs.readFileSync(file);res.writeHead(200,{'Content-Type':type[path.extname(file).slice(1)]||'application/octet-stream'});res.end(b);}
   catch{res.writeHead(404);res.end('Not found');}
 });
