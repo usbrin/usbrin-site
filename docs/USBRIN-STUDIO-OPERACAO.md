@@ -1,4 +1,7 @@
 # USBRIN Studio — Operação comercial e liberação
+
+> Registro histórico de outubro de 2026. Consulte o [procedimento pós-auditoria](VALIDACAO-POS-AUDITORIA.md) e o [README](../README.md) para o build, o editor e a homologação atuais.
+
 Data: 30/10/2026
 Status: candidato a lançamento, NÃO validado em produção.
 PR: https://github.com/usbrin/usbrin-site/pull/2

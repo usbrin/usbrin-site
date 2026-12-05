@@ -1,5 +1,8 @@
 # USBRIN — publicação no Cloudflare Pages Free
 
+> Registro histórico de outubro de 2026. Consulte o [procedimento pós-auditoria](VALIDACAO-POS-AUDITORIA.md) e o [README](../README.md) para o build, o editor e a homologação atuais.
+
+
 ## Escolha oficial de hospedagem — 30/10/2026
 Cloudflare Pages Free para o **mesmo** repositório `usbrin/usbrin-site`, sem recriar o site ou substituir a identidade visual. O repositório GitHub continuará como fonte de código; o serviço de hospedagem passa de GitHub Pages para Cloudflare Pages, após a verificação.
 

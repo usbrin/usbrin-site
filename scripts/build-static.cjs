@@ -21,14 +21,17 @@ for(const folder of folders){
 }
 // Gera a curadoria local apenas para o Studio; dados incorporados permitem fontes no iframe sandbox.
 const studioFonts=[{"id":"instrument","name":"Instrument Sans","file":"instrument-sans.woff2","fallback":"sans-serif","family":"Studio Instrument Sans"},{"id":"inter","name":"Inter","file":"projetos/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2","fallback":"sans-serif","family":"Studio Inter"},{"id":"dm","name":"DM Sans","file":"projetos/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2","fallback":"sans-serif","family":"Studio DM Sans"},{"id":"manrope","name":"Manrope","file":"projetos/xn7gYHE41ni1AdIRggexSg.woff2","fallback":"sans-serif","family":"Studio Manrope"},{"id":"archivo","name":"Archivo","file":"projetos/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2","fallback":"sans-serif","family":"Studio Archivo"},{"id":"outfit","name":"Outfit","file":"projetos/QGYvz_MVcBeNP4NJtEtq.woff2","fallback":"sans-serif","family":"Studio Outfit"},{"id":"space","name":"Space Grotesk","file":"projetos/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2","fallback":"sans-serif","family":"Studio Space Grotesk"},{"id":"oswald","name":"Oswald","file":"projetos/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2","fallback":"sans-serif","family":"Studio Oswald"},{"id":"playfair","name":"Playfair Display","file":"projetos/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2","fallback":"serif","family":"Studio Playfair Display"},{"id":"fraunces","name":"Fraunces","file":"projetos/6NUI8FyLNQOQZAnv9bYEvCeYdG9Ea92uemAO8Uik.woff2","fallback":"serif","family":"Studio Fraunces"},{"id":"cormorant","name":"Cormorant Garamond","file":"projetos/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2","fallback":"serif","family":"Studio Cormorant Garamond"},{"id":"italiana","name":"Italiana","file":"projetos/QldNNTtLsx4E__B0XQmWaXw.woff2","fallback":"serif","family":"Studio Italiana"}];
-const studioFontCss=studioFonts.map(f=>{const bytes=fs.readFileSync(path.join(root,'assets/fonts',f.file));return '@font-face{font-family:"'+f.family+'";font-style:normal;font-weight:'+(f.id==='italiana'?'400':'400 700')+';font-display:swap;src:url(data:font/woff2;base64,'+bytes.toString('base64')+') format("woff2")}'}).join('\n');
-fs.writeFileSync(path.join(output,'css/studio-fontes.css'),studioFontCss);
+const fontFace=(font,src)=>`@font-face{font-family:"${font.family}";font-style:normal;font-weight:${font.id==='italiana'?'400':'400 700'};font-display:swap;src:url("${src}") format("woff2")}`;
+const studioFontCss=studioFonts.map(font=>{
+  const bytes=fs.readFileSync(path.join(root,'assets/fonts',font.file));
+  return fontFace(font,'data:font/woff2;base64,'+bytes.toString('base64'));
+}).join('\n');
+// O painel carrega cada fonte sob demanda. O iframe e a exportação continuam autocontidos.
+fs.writeFileSync(path.join(output,'css/studio-fontes.css'),studioFonts.map(font=>fontFace(font,'../assets/fonts/'+font.file)).join('\n'));
 fs.writeFileSync(path.join(output,'js/studio-fontes.js'),'window.USBRIN_STUDIO_FONTS='+JSON.stringify(studioFonts)+';\n');
 // Include the original license notices of all bundled open fonts in standalone exports.
 const licenseFiles=[path.join(root,'assets/fonts/OFL-Instrument-Sans.txt'),...fs.readdirSync(path.join(root,'assets/fonts/projetos')).filter(n=>n.endsWith('-license.txt')).sort().map(n=>path.join(root,'assets/fonts/projetos',n))];
 fs.writeFileSync(path.join(output,'assets/studio-font-licenses.txt'),licenseFiles.map(n=>path.basename(n)+'\n'+fs.readFileSync(n,'utf8')).join('\n\n----------------\n\n'));
-// Fallback real do projeto para builds locais sem navegador. A CI substitui por captura autêntica do editor.
-fs.copyFileSync(path.join(output,'assets/curadoria/vereda-planejados-1200.webp'),path.join(output,'assets/studio-interface-v2.webp'));
 // Usa a demonstração original, incorporando recursos na prévia isolada para Cloudflare Access.
 const bundleModel=require('./bundle-studio-model.cjs');
 for (const demo of pages.filter(page => page.startsWith('demo-'))) {

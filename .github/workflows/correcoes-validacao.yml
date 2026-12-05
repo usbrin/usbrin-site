@@ -1,0 +1,82 @@
+name: Correções pós-auditoria — QA
+on:
+  push:
+    branches: ['qa/correcoes-pos-auditoria-20261205']
+permissions:
+  contents: read
+concurrency:
+  group: correcoes-pos-auditoria-qa
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CF_PAGES_PROJECT_NAME: usbrin-excelencia-qa
+      CF_PAGES_BRANCH: qa
+      PUBLIC_SITE_URL: https://usbrin-excelencia-qa.pages.dev
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.22.0'
+          cache: npm
+      - run: npm ci
+      - name: Unitários e equivalência de build
+        run: npm test
+      - name: Preparar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build de homologação
+        run: npm run build
+      - name: Início, editor e regressões
+        run: |
+          node tests/home-cta.cjs
+          node tests/correcoes-browser.cjs
+          node tests/studio-ciclo01-browser.cjs
+          node tests/studio-security.cjs
+      - name: Exportações e portfólio
+        run: |
+          node tests/studio-export-audit.cjs
+          node tests/portfolio-browser.cjs
+      - name: Gerar pacote candidato
+        run: |
+          mkdir -p candidato
+          printf '%s\n' "$GITHUB_SHA" > candidato/COMMIT.txt
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner --mode='a=rX,u+w' -C dist -cf - . | gzip -n > candidato/usbrin-qa.tar.gz
+          cd candidato
+          sha256sum usbrin-qa.tar.gz | tee SHA256SUMS
+      - name: Guardar build validado
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: usbrin-candidato-qa
+          path: candidato/
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+      - name: Guardar matrizes e evidências
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: usbrin-regressao
+          path: |
+            tests/artifacts/matriz-demos.json
+            tests/artifacts/correcoes/resultado.json
+            tests/artifacts/home-cta/
+            tests/artifacts/studio-ciclo01/resultado-seguranca.json
+            tests/artifacts/studio-export-audit/resultado-exportacao.json
+          retention-days: 14
+      - name: Publicar preview separado no projeto de QA
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 25eaef72c8dbc252be724778072cb0e4
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test "$(cat candidato/COMMIT.txt)" = "$GITHUB_SHA"
+          (cd candidato && sha256sum -c SHA256SUMS)
+          mkdir -p candidato/descompactado
+          tar -xzf candidato/usbrin-qa.tar.gz -C candidato/descompactado
+          npx --yes wrangler@4.171.0 pages deploy candidato/descompactado \
+            --project-name=usbrin-excelencia-qa \
+            --branch=correcoes-pos-auditoria-20261205 \
+            --commit-hash="$GITHUB_SHA" --commit-dirty=false

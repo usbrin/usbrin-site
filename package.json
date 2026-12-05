@@ -6,6 +6,11 @@
   "scripts": {
     "build": "node scripts/build-static.cjs",
     "test:pricing": "node --test tests/studio-pricing.test.cjs",
-    "test:portfolio": "node --test tests/portfolio.test.cjs"
+    "test:portfolio": "node --test tests/portfolio.test.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.62.1"
   }
 }

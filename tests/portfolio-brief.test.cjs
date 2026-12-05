@@ -16,7 +16,8 @@ test('Os cinquenta conceitos têm CTA de referência sem alterar o Studio',()=>{
  assert.match(html,/id="brief-objective"/);
  assert.match(html,/id="brief-notes"/);
  assert.match(html,/src="js\/portfolio-brief\.js"/);
- assert.ok(read('studio.html').includes('id="studio-form"'));
+ assert.match(read('studio.html'),/studio-ciclo01-alias\.js/);
+ assert.match(read('showroom.html'),/id="modelFrame"/);
 });
 test('O briefing não realiza solicitação silenciosa nem coleta por rede',()=>{
  const js=read('js/portfolio-brief.js');

@@ -45,8 +45,10 @@ const server=http.createServer((req,res)=>{
     ok(/<link rel="icon" type="image\/png" sizes="96x96" href="\/assets\/usbrin-favicon-circular\.png">/.test(html),'Referência padronizada ao favicon: '+filename);
   }
   const demos=['portfolio.html','demo-restaurante.html','demo-construtora.html','demo-clinica.html','demo-imobiliaria.html','demo-atelier.html','demo-fluxo.html','demo-flor-raiz.html','demo-ponte-idiomas.html','demo-pilar.html','demo-nimbo.html','demo-norte-contabil.html','demo-nexo-automacao.html','demo-volta-tech.html','demo-casa-patta.html','demo-lume-moda.html','demo-base-norte.html','demo-aurea-joias.html','demo-essencia-cosmeticos.html','demo-vista-hotel.html','demo-motor-forma.html','demo-vereda-planejados.html','demo-sorriso-claro.html','demo-cafe-orvalho.html','demo-helena-luz.html','demo-forno-82.html','demo-salao-orla.html','demo-eixo-consultoria.html','demo-doce-mira.html','demo-opala-cloud.html','demo-nara-derma.html','demo-pausa.html','demo-arena-movimento.html','demo-aflora-spa.html','demo-linho-interiores.html','demo-casa-smash.html','demo-aurora-eventos.html','demo-maia-advocacia.html','demo-brilho-casa.html','demo-luz-solar.html','demo-barbearia-quadro.html','demo-escola-trilhas.html','demo-oficio-tecnico.html','demo-aulas-prisma.html','demo-vertice-digital.html','demo-casa-rio.html','demo-rota-brasil.html','demo-selva-viva.html','demo-ponto-filmes.html','demo-grid-estudio.html','demo-harmonia-lab.html'];
-  for(const width of [360,390,768,1366]){
-    await page.setViewportSize({width,height:850});
+  const viewports=[[320,568],[375,667],[390,844],[768,1024],[1024,768],[1280,720],
+    [1366,768],[1440,900],[1536,864],[1920,1080],[2560,1440],[844,390]];
+  for(const [width,height] of viewports){
+    await page.setViewportSize({width,height});
     for(const filename of demos){
       await page.goto(base+filename,{waitUntil:'domcontentloaded'});
       ok(await page.locator('h1').count()===1,filename+' tem um h1 em '+width);
@@ -795,6 +797,8 @@ const server=http.createServer((req,res)=>{
   ok(photoFailures.length===0,'Auditoria completa das 21 demos: '+JSON.stringify(photoFailures));
 
   const dir=path.join(root,'tests','artifacts');fs.mkdirSync(dir,{recursive:true});
+  const matrix=new Map();
+  const axeSource=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   for(const width of [390,1366]){
     await page.setViewportSize({width,height:width===390?844:900});
     for(const filename of demos){
@@ -810,11 +814,27 @@ const server=http.createServer((req,res)=>{
         ]);
         return {loaded:pictures.filter(img=>img.complete&&img.naturalWidth>0).length,total:pictures.length};
       });
+      if(filename.startsWith('demo-')){
+        const slug=filename.slice(5,-5);
+        if(!matrix.has(slug))matrix.set(slug,{slug, viewports:viewports.map(([w,h])=>w+'×'+h), media:{}});
+        const row=matrix.get(slug);
+        row.media[width]=photoState.loaded;
+        if(width===1366){
+          await page.evaluate(axeSource);
+          row.wcag=await page.evaluate(async()=>{
+            const report=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+            return report.violations.map(violation=>({id:violation.id, targets:violation.nodes.map(node=>node.target)}));
+          });
+        }
+      }
       if(filename==='demo-aurea-joias.html'||filename==='demo-essencia-cosmeticos.html')
         console.log('FOTOGRAFIAS',filename,width,JSON.stringify(photoState));
       await page.screenshot({path:path.join(dir,'portfolio-'+path.basename(filename,'.html')+'-'+width+'.png'),fullPage:true,animations:'disabled'});
     }
   }
+  fs.writeFileSync(path.join(dir,'matriz-demos.json'),JSON.stringify([...matrix.values()],null,2)+'\n');
+  ok(matrix.size===50,'A matriz inclui os 50 projetos');
+  ok([...matrix.values()].every(row=>row.wcag.length===0),'Sem violações axe nos projetos: '+JSON.stringify([...matrix.values()].filter(row=>row.wcag.length)));
   ok(errors.length===0,'Erros de script ou assets locais: '+JSON.stringify(errors));
   console.log('Portfólio: '+checks+' verificações UX aprovadas, '+demos.length*2+' capturas geradas.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

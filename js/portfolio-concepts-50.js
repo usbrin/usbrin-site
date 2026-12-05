@@ -30,7 +30,7 @@
  if(widget==='tabs'){
    const buttons=[...document.querySelectorAll('button[data-tab]')];
    function activate(button,focus=false){const index=Number(button.dataset.tab),card=cards[index];if(!card)return;
-     buttons.forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1;});
+     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
      $('detail-title').textContent=card.name;$('detail-description').textContent=card.desc;$('detail-group').textContent=card.group;
      if(focus)button.focus();
    }

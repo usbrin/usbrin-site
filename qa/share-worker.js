@@ -1,14 +1,45 @@
 // Reusa o serviço de chaves do showroom de homologação. Sem armazenamento local.
+const MAX_BODY_BYTES = 1024;
+
+async function readBody(request) {
+  const length = request.headers.get('Content-Length');
+  if (length && Number(length) > MAX_BODY_BYTES) return null;
+  if (!request.body) return '';
+
+  const reader = request.body.getReader();
+  const buffer = new Uint8Array(MAX_BODY_BYTES);
+  let used = 0;
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (used + value.byteLength > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      buffer.set(value, used);
+      used += value.byteLength;
+    }
+    return new TextDecoder('utf-8', {fatal: true}).decode(buffer.subarray(0, used));
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/chave') return env.ASSETS.fetch(request);
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin)
       return new Response(null, {status: 403});
-    const body = await request.text();
-    if (body.length > 1024) return new Response(null, {status: 413});
     let data;
-    try { data = JSON.parse(body); } catch { return new Response(null, {status: 400}); }
+    try {
+      const body = await readBody(request);
+      if (body === null) return new Response(null, {status: 413});
+      data = JSON.parse(body);
+    } catch {
+      return new Response(null, {status: 400});
+    }
     if (!data || typeof data !== 'object' || Array.isArray(data) ||
         Object.keys(data).some(key => key !== 'token') ||
         ('token' in data && typeof data.token !== 'string')) return new Response(null, {status: 400});

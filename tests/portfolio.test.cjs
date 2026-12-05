@@ -127,10 +127,11 @@ test('Coleção de cinquenta: inventário numerado e links existentes', () => {
 });
 
 test('Studio, parceiros e estrutura comercial permanecem na entrega', () => {
-  for(const name of ['index.html','studio.html','parceiros.html','js/studio.js','js/studio-pricing.js']){
+  for(const name of ['index.html','studio.html','showroom.html','parceiros.html','js/studio-ciclo01.js','js/studio-ciclo01-alias.js']){
     assert.ok(fs.existsSync(path.join(root,name)), 'Arquivo preexistente ausente: '+name);
   }
-  assert.match(read('index.html'), /href="studio.html"/);
+  assert.match(read('index.html'), /href="showroom\.html"/);
+  assert.match(build, /'showroom.html'/);
   assert.match(build, /'studio.html'/);
   assert.match(build, /'parceiros.html'/);
 });

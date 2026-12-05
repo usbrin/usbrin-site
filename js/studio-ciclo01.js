@@ -7,7 +7,45 @@ let draft=null,ready=false,editing=true,selected=null,sections=[],layers=[],widt
 const MAX_HISTORY_CHARS=12000000; // Limite de memória do histórico, sem alterar o conteúdo do rascunho.
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function read(){try{const raw=localStorage.getItem(KEY);if(!raw||raw.length>MAX_DRAFT)return null;return importData({format:'usbrin-studio-project',version:1,project:JSON.parse(raw)})}catch{return null}}
-function save(manual=false){if(!draft)return;try{const serialized=JSON.stringify(draft);if(serialized.length>MAX_DRAFT)throw Error('Limite do projeto excedido.');localStorage.setItem(KEY,serialized);$('saveStatus').textContent=manual?'Projeto salvo neste navegador':'Rascunho salvo neste navegador';$('resumeTop').hidden=!$('editor').hidden}catch{$('saveStatus').textContent='Não foi possível salvar. Espaço local indisponível.'}}
+function warnOnExit(event){
+  event.preventDefault();
+  event.returnValue='';
+}
+let savePending=false;
+function setSavePending(pending){
+  if(savePending===pending)return;
+  savePending=pending;
+  if(pending)window.addEventListener('beforeunload',warnOnExit);
+  else window.removeEventListener('beforeunload',warnOnExit);
+}
+function save(manual=false){
+  if(!draft)return true;
+  try{
+    const serialized=JSON.stringify(draft);
+    if(serialized.length>MAX_DRAFT)throw Error('Limite do projeto excedido.');
+    localStorage.setItem(KEY,serialized);
+    setSavePending(false);
+    $('saveStatus').textContent=manual?'Projeto salvo neste navegador':'Rascunho salvo neste navegador';
+    $('resumeTop').hidden=!$('editor').hidden;
+    return true;
+  }catch{
+    setSavePending(true);
+    $('saveStatus').textContent='Alterações nesta aba. Não foi possível salvar no navegador.';
+    return false;
+  }
+}
+function showSaveRecovery(){
+  $('recoveryStatus').textContent='';
+  if(!$('saveRecovery').open)$('saveRecovery').showModal();
+}
+function canLeaveDraft(){
+  if(!savePending||save())return true;
+  showSaveRecovery();
+  return false;
+}
+function downloadDraft(){
+  if(draft)window.USBRINExport.saveProject(draft);
+}
 function mark(){const data=JSON.stringify(draft);if(history[cursor]!==data){history.splice(cursor+1);history.push(data);while(history.length>2&&(history.length>30||history.reduce((total,item)=>total+item.length,0)>MAX_HISTORY_CHARS))history.shift();cursor=history.length-1}$('undo').disabled=cursor<=0;$('redo').disabled=cursor>=history.length-1;save();paint()}
 function move(delta){const i=cursor+delta;if(i<0||i>=history.length)return;cursor=i;draft=JSON.parse(history[i]);if(activePage!=='original'&&!draft.pages.some(p=>p.id===activePage))activePage='original';$('undo').disabled=cursor<=0;$('redo').disabled=cursor>=history.length-1;save();paint();drawTool();if(selected)drawInspector(selected)}
 function paint(){if(!ready||!draft)return;const {assets=[],...project}=draft;const visual=JSON.parse(JSON.stringify(project.visual));for(const n of Object.values(visual.nodes||{})){if(n.assetId){const a=assets.find(x=>x.id===n.assetId);if(a)n.image=a.data;delete n.assetId}}const payload={...project,visual,studioPage:activePage,advanced:true,edit:editing,checkout:false,style:'',theme:'',hero:'',logo:project.logo||''};frame.contentWindow.postMessage({kind:'design',ref:draft.slug,payload},'*')}
@@ -16,10 +54,21 @@ function card(p,featured=false){const a=make('article',null,'modelcard'),img=mak
 const suggestedTypes={landing:new Set(['Cardápio','Serviços','Portfólio','Guia de atendimento','Apresentação de software']),business:new Set(['Institucional','Serviços','Portfólio','Educação','Apresentação de software']),catalogo:new Set(['Catálogo','Loja','Cardápio'])};
 function drawModels(){const q=norm($('search').value),type=$('type').value,group=type.startsWith('suggest:')?suggestedTypes[type.slice(8)]:null,list=models.filter(p=>(!type||(group?group.has(p.type):type===p.type))&&norm(p.name+' '+p.segment+' '+p.type).includes(q));$('count').textContent=list.length+' de 50 projetos';$('modelGrid').replaceChildren(...list.map(p=>card(p)));if(!list.length)$('modelGrid').append(make('p','Nenhum modelo encontrado.'))}
 function showModels(){drawModels();if(!$('modelsDialog').open)$('modelsDialog').showModal()}
-function openProject(slug,resume=false){if(!model(slug))return;const saved=read();if(draft&&draft.slug===slug&&!resume){if($('modelsDialog').open)$('modelsDialog').close();return}if(!resume&&saved&&saved.slug===slug){resume=true}if(!resume&&saved&&saved.slug!==slug&&!confirm('Este navegador guarda um rascunho de '+model(saved.slug).name+'. Iniciar outro modelo substituirá o rascunho local. Continuar?'))return;
+function openProject(slug,resume=false){if(!model(slug))return;if(draft&&draft.slug===slug&&!resume){if($('modelsDialog').open)$('modelsDialog').close();return}if(!canLeaveDraft())return;const saved=read();if(!resume&&saved&&saved.slug===slug){resume=true}if(!resume&&saved&&saved.slug!==slug&&!confirm('Este navegador guarda um rascunho de '+model(saved.slug).name+'. Iniciar outro modelo substituirá o rascunho local. Continuar?'))return;
 draft=resume&&saved?.slug===slug?saved:blank(slug);activePage=draft.homePage||'original';ready=false;sections=[];layers=[];selected=null;editing=true;tool='identity';history=[];cursor=-1;
 if($('modelsDialog').open)$('modelsDialog').close();$('welcome').hidden=true;$('editor').hidden=false;$('editor').classList.remove('previewing','expanded');$('expand').setAttribute('aria-pressed','false');$('resumeTop').hidden=true;$('modelName').textContent=model(slug).name;$('frameTitle').textContent=model(slug).name+' · '+(activePage==='original'?'Início':pageById(activePage)?.title||'Prévia');$('pageLabel').textContent=activePage==='original'?'PRÉVIA DO SITE':'PRÉVIA · '+(pageById(activePage)?.title||'Página');$('previewToggle').textContent='Visualizar';$('previewToggle').setAttribute('aria-pressed','false');$('canvasNote').textContent='Selecione um elemento no site para editar.';clearTimeout(readyTimer);$('canvasNote').textContent='Carregando a prévia do projeto…';frame.src='modelo-'+slug+'.html';readyTimer=setTimeout(()=>{if(!ready&&draft?.slug===slug)$('canvasNote').textContent='Não foi possível preparar a prévia. Atualize a página ou verifique a conexão.'},12000);drawTool();drawInspector(null);mark();requestAnimationFrame(fit)}
-function home(){clearTimeout(readyTimer);save();$('editor').hidden=true;$('welcome').hidden=false;$('resumeTop').hidden=!read();draft=null;frame.removeAttribute('src');ready=false}
+function backToWelcome(){
+  clearTimeout(readyTimer);
+  setSavePending(false);
+  for(const id of ['saveRecovery','finishDialog','modelsDialog'])if($(id).open)$(id).close();
+  $('editor').hidden=true;
+  $('welcome').hidden=false;
+  $('resumeTop').hidden=!read();
+  draft=null;
+  frame.removeAttribute('src');
+  ready=false;
+}
+function home(){if(canLeaveDraft())backToWelcome()}
 function field(host,label,el,fn){const l=make('label',label);l.append(el);host.append(l);el.addEventListener('change',fn);return el}
 const fonts=window.USBRIN_STUDIO_FONTS||[],MAX_DRAFT=3000000,MAX_IMAGE=1200000;
 function record(id){return draft.visual.nodes[id]||={base:{},mobile:{}}}
@@ -87,7 +136,19 @@ window.addEventListener('message',e=>{if(!draft||e.source!==frame.contentWindow|
 for(const slug of ['casa-patta','vista-hotel','vereda-planejados']){const p=model(slug);if(p)$('featured').append(card(p,true))}for(const t of [...new Set(models.map(p=>p.type))].sort())$('type').add(new Option(t,t));
 for(const [id,label] of [['landing','Sugestões · Página de apresentação'],['business','Sugestões · Site institucional'],['catalogo','Sugestões · Catálogo digital']])$('type').add(new Option(label,'suggest:'+id));
 for(const id of ['start','start2','allModels'])$(id).onclick=showModels;$('search').oninput=drawModels;$('type').onchange=drawModels;$('resumeTop').hidden=!read();$('resumeTop').onclick=()=>{const p=read();if(p)openProject(p.slug,true)};
-$('home').onclick=home;$('undo').onclick=()=>move(-1);$('redo').onclick=()=>move(1);$('save').onclick=()=>save(true);$('previewToggle').onclick=togglePreview;$('finish').onclick=()=>$('finishDialog').showModal();$('finishSave').onclick=()=>{save(true);$('finishDialog').close()};$('downloadProject').onclick=()=>{if(draft)window.USBRINExport.saveProject(draft)};$('downloadHtml').onclick=async()=>{if(!draft||!ready){$('exportStatus').textContent='Aguarde o carregamento da prévia.';return}const b=$('downloadHtml'),was=editing;b.disabled=true;editing=false;paint();try{const result=await window.USBRINExport.exportHtml(frame,draft.slug,s=>$('exportStatus').textContent=s);$('exportStatus').textContent='index.html gerado · '+(result.bytes/1048576).toFixed(1)+' MB'+(result.external.length?' · Alguns recursos externos exigem internet.':' · Recursos locais incorporados.')}catch(e){$('exportStatus').textContent=e.message||'Não foi possível exportar.'}finally{editing=was;paint();b.disabled=false}};
+$('home').onclick=home;$('undo').onclick=()=>move(-1);$('redo').onclick=()=>move(1);$('save').onclick=()=>{if(!save(true))showSaveRecovery()};$('previewToggle').onclick=togglePreview;$('finish').onclick=()=>$('finishDialog').showModal();$('finishSave').onclick=()=>{if(save(true))$('finishDialog').close();else showSaveRecovery()};$('downloadProject').onclick=downloadDraft;
+$('retryLocalSave').onclick=()=>{
+  if(save(true))$('saveRecovery').close();
+  else $('recoveryStatus').textContent='O armazenamento continua indisponível. Você pode baixar o JSON e continuar editando nesta aba.';
+};
+$('downloadRecovery').onclick=()=>{
+  downloadDraft();
+  $('recoveryStatus').textContent='Confira a cópia JSON nos downloads antes de fechar a aba.';
+};
+$('discardUnsaved').onclick=()=>{
+  if(confirm('Descartar as alterações desta aba e voltar à entrada? O último rascunho salvo no navegador será mantido.'))backToWelcome();
+};
+$('downloadHtml').onclick=async()=>{if(!draft||!ready){$('exportStatus').textContent='Aguarde o carregamento da prévia.';return}const b=$('downloadHtml'),was=editing;b.disabled=true;editing=false;paint();try{const result=await window.USBRINExport.exportHtml(frame,draft.slug,s=>$('exportStatus').textContent=s);$('exportStatus').textContent='index.html gerado · '+(result.bytes/1048576).toFixed(1)+' MB'+(result.external.length?' · Alguns recursos externos exigem internet.':' · Recursos locais incorporados.')}catch(e){$('exportStatus').textContent=e.message||'Não foi possível exportar.'}finally{editing=was;paint();b.disabled=false}};
 function importData(input){if(!input||typeof input!=='object'||Array.isArray(input)||input.format!=='usbrin-studio-project'||input.version!==1)throw Error('Arquivo de projeto inválido.');const p=input.project;if(!p||typeof p!=='object'||Array.isArray(p)||typeof p.slug!=='string'||!model(p.slug)||!p.visual||typeof p.visual!=='object'||Array.isArray(p.visual))throw Error('Modelo inválido.');const clean=blank(p.slug),str=(v,n)=>typeof v==='string'?v.slice(0,n):'',hex=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)?v:'',img=v=>typeof v==='string'&&v.length<=MAX_IMAGE&&/^data:image\/webp;base64,[a-z0-9+/=]+$/i.test(v)?v:'',uuid=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v),node=v=>typeof v==='string'&&(/^[n]\d{1,5}$/.test(v)||/^b[a-f0-9-]{36}$/.test(v)),font=v=>fonts.some(f=>f.id===v)||['sans','serif','mono'].includes(v)?v:'',arr=v=>Array.isArray(v)?v:[];
 function target(v){if(typeof v!=='string'||v.length>2048)return '';if(/^#[a-zA-Z0-9_-]{1,80}$/.test(v))return v;try{const u=new URL(v);if(['https:','http:','mailto:','tel:'].includes(u.protocol)&&!u.username&&!u.password)return u.href}catch{}return ''}
 function style(v){const a={};for(const k of ['color','background'])if(hex(v?.[k]))a[k]=hex(v[k]);for(const [k,min,max] of [['size',8,144],['space',0,100],['margin',0,100],['radius',0,100],['border',0,12],['weight',100,900],['width',10,100],['line',80,240]])if(Number.isInteger(v?.[k])&&v[k]>=min&&v[k]<=max)a[k]=v[k];if(font(v?.font))a.font=font(v.font);if(['left','right','center'].includes(v?.align))a.align=v.align;if(['contain','cover'].includes(v?.fit))a.fit=v.fit;return a}
@@ -100,10 +161,10 @@ const blockIds=new Set();clean.visual.blocks=arr(p.visual.blocks).filter(b=>b&&t
 const sectionIds=new Set();function sections(v){return arr(v).filter(x=>x&&/^s[a-f0-9-]{36}$/.test(x.id)&&!sectionIds.has(x.id)&&(sectionIds.add(x.id),true)).slice(0,30).map(x=>({id:x.id,kind:Object.hasOwn(templates,x.kind)?x.kind:'blank',title:str(x.title,120),body:str(x.body,4000),align:['left','center','right'].includes(x.align)?x.align:'left',background:hex(x.background),color:hex(x.color),cta:str(x.cta,80),target:x.target==='original'||/^p[a-f0-9-]{36}$/.test(x.target)?x.target:''}))}
 clean.homeSections=sections(p.homeSections);const ids=new Set(),slugs=new Set(['original','index']);clean.pages=arr(p.pages).filter(x=>x&&/^p[a-f0-9-]{36}$/.test(x.id)&&!ids.has(x.id)&&(ids.add(x.id),true)).slice(0,20).map(x=>{const title=str(x.title,80)||'Nova página',base=slugify(str(x.slug,60)||title);let slug=base,i=2;while(slugs.has(slug))slug=base.slice(0,55)+'-'+i++;slugs.add(slug);return {id:x.id,title,slug,menu:x.menu===true,sections:sections(x.sections)}});clean.homePage=clean.pages.some(x=>x.id===p.homePage)?p.homePage:'original';for(const s of [...clean.homeSections,...clean.pages.flatMap(x=>x.sections)])if(s.target!=='original'&&!clean.pages.some(x=>x.id===s.target))s.target='';if(JSON.stringify(clean).length>MAX_DRAFT)throw Error('Projeto excede o limite de armazenamento local.');return clean}
 async function verifyImportedImages(project){const images=new Set([project.logo,...project.assets.map(a=>a.data),...Object.values(project.visual.nodes).map(n=>n.image)].filter(Boolean));for(const uri of images){const bytes=Uint8Array.from(atob(uri.slice(uri.indexOf(',')+1)),c=>c.charCodeAt(0));const blob=new Blob([bytes],{type:'image/webp'});const head=new Uint8Array(await blob.slice(0,12).arrayBuffer());if(head.length!==12||String.fromCharCode(...head.slice(0,4))!=='RIFF'||String.fromCharCode(...head.slice(8,12))!=='WEBP')throw Error('O projeto contém uma imagem WebP inválida.');let bitmap;try{bitmap=await createImageBitmap(blob);if(!bitmap.width||!bitmap.height||bitmap.width>1600||bitmap.height>1600)throw Error('Imagem fora dos limites do Studio.')}finally{bitmap?.close()}}}
-$('importWelcome').onclick=()=>$('importProject').click();$('importProject').onchange=async()=>{const input=$('importProject');try{const file=input.files[0];if(!file)return;if(file.size>5*1024*1024)throw Error('Arquivo maior que 5 MB.');const project=importData(JSON.parse(await file.text()));await verifyImportedImages(project);if(read()&&!confirm('Substituir o rascunho local pelo projeto importado?'))return;localStorage.setItem(KEY,JSON.stringify(project));draft=null;if($('finishDialog').open)$('finishDialog').close();openProject(project.slug,true)}catch(e){alert(e.message||'Não foi possível importar.')}finally{input.value=''}};
+$('importWelcome').onclick=()=>$('importProject').click();$('importProject').onchange=async()=>{const input=$('importProject');try{const file=input.files[0];if(!file)return;input.disabled=true;const previousDraft=draft;if(file.size>5*1024*1024)throw Error('Arquivo maior que 5 MB.');const project=importData(JSON.parse(await file.text()));await verifyImportedImages(project);if(previousDraft!==draft)throw Error('O projeto aberto mudou. Selecione o arquivo novamente.');if(!canLeaveDraft())return;if(read()&&!confirm('Substituir o rascunho local pelo projeto importado?'))return;localStorage.setItem(KEY,JSON.stringify(project));draft=null;if($('finishDialog').open)$('finishDialog').close();openProject(project.slug,true)}catch(e){alert(e.message||'Não foi possível importar.')}finally{input.disabled=false;input.value=''}};
 
-$('deleteLocalProject').onclick=()=>{if(!confirm('Excluir definitivamente o rascunho deste navegador? Baixe uma cópia JSON antes se quiser recuperá-lo.'))return;try{localStorage.removeItem(KEY);draft=null;ready=false;selected=null;history=[];cursor=-1;layers=[];sections=[];frame.removeAttribute('src');$('finishDialog').close();$('editor').hidden=true;$('welcome').hidden=false;$('resumeTop').hidden=true}catch{status($('finishDialog'),'Não foi possível excluir o rascunho.')}};
+$('deleteLocalProject').onclick=()=>{if(!confirm('Excluir definitivamente o rascunho deste navegador? Baixe uma cópia JSON antes se quiser recuperá-lo.'))return;try{localStorage.removeItem(KEY);selected=null;history=[];cursor=-1;layers=[];sections=[];backToWelcome()}catch{status($('finishDialog'),'Não foi possível excluir o rascunho.')}};
 $('expand').onclick=()=>{const on=$('editor').classList.toggle('expanded');$('expand').setAttribute('aria-pressed',String(on));requestAnimationFrame(fit)};
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;drawTool()});document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>{width=Number(b.dataset.width);document.querySelectorAll('[data-width]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fit()});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
-new ResizeObserver(fit).observe($('canvaswrap'));window.addEventListener('pagehide',()=>save());const query=new URLSearchParams(location.search),requested=query.get('demo'),tipo=query.get('tipo');if(model(requested)){const p=read();openProject(requested,p?.slug===requested)}else if(location.hash==='#modelos'||Object.hasOwn(suggestedTypes,tipo)){if(Object.hasOwn(suggestedTypes,tipo))$('type').value='suggest:'+tipo;showModels()}
+new ResizeObserver(fit).observe($('canvaswrap'));window.addEventListener('pagehide',()=>{if(savePending)save()});const query=new URLSearchParams(location.search),requested=query.get('demo'),tipo=query.get('tipo');if(model(requested)){const p=read();openProject(requested,p?.slug===requested)}else if(location.hash==='#modelos'||Object.hasOwn(suggestedTypes,tipo)){if(Object.hasOwn(suggestedTypes,tipo))$('type').value='suggest:'+tipo;showModels()}
 })();

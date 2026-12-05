@@ -1,48 +1,42 @@
 # USBRIN — Site oficial
 
-Site estático em HTML, CSS e JavaScript, sem banco de dados; utiliza build de cópia/ajuste de URLs para publicar em Cloudflare Pages. Repositório original: https://github.com/usbrin/usbrin-site
+Site em HTML, CSS e JavaScript estáticos, publicado no Cloudflare Pages. O repositório inclui a página comercial, 50 projetos autorais demonstrativos e o USBRIN Studio.
 
-## Execução local
+## Build e execução local
+
+Use Node.js 22.22.0 para reproduzir a validação da branch de correções. O build usa apenas módulos nativos do Node.js. As dependências no lockfile são para testes.
 
 ```sh
-python3 -m http.server 8000
+npm ci
+npm run build
+python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Abra http://localhost:8000. O servidor não é necessário em produção; publique apenas os arquivos do site, sem `.git`, testes ou documentação.
+Abra a home em `http://127.0.0.1:8765/` e o Studio em `/showroom.html`. O editor precisa dos arquivos `modelo-*.html` e das folhas de estilo geradas em `dist`.
 
 ## Estrutura
 
-- `index.html`: apresentação, quatro demonstrações, soluções, processo, FAQ nativo e formulário; acesso ao Studio no branch de desenvolvimento.
-- `studio.html`: configurador híbrido e prévia conceitual, com valores preliminares (noindex enquanto não aprovado).
-- `css/studio.css`: estilo do Studio, responsivo.
-- `js/studio.js` e `js/studio-pricing.js`: interação, regras comerciais e geração do resumo.
-- `css/style.css`: identidade e responsividade.
-- `js/main.js`: navegação, carrossel e interações visuais.
-- `js/quote.js`: validação, prévia e composição do link WhatsApp.
-- `demo-*.html`: quatro empresas fictícias, preservadas e identificadas.
-- `assets/`: logos originais e derivados otimizados.
-- `sitemap.xml`: endereço canônico da página principal; demos têm `noindex`.
+- `index.html`, `portfolio.html`, `privacidade.html` e `parceiros.html` contêm as páginas institucionais.
+- `demo-*.html` são os 50 projetos conceituais. O portfólio informa que são demonstrações.
+- `showroom.html` e `js/studio-ciclo01.js` implementam o editor. `studio.html` encaminha links existentes preservando os parâmetros suportados.
+- `scripts/build-static.cjs` monta `dist` a partir de uma lista de páginas e incorpora as prévias com isolamento no iframe. A captura em `assets/studio-interface-v2.webp` é o arquivo homologado no GitHub Actions e o build o copia sem recompressão.
+- `js/studio-exportar.js` gera um HTML estático, com navegação entre as páginas criadas. O Studio também baixa e importa a cópia editável em JSON.
 
-## Contato e orçamento
+## Contato e dados
 
-WhatsApp: https://wa.me/5569992967459. E-mail: usbrin.contato@gmail.com.
+O formulário comercial gera uma prévia local. A pessoa pode revisar o texto e abrir o WhatsApp por ação explícita. O Studio guarda no navegador um rascunho com o conteúdo personalizado e oferece descarte explícito, importação e exportação. O fluxo é descrito em `privacidade.html`.
 
-O formulário exige nome, tipo e objetivo. Empresa, funcionalidades e detalhes são opcionais. Os dados ficam somente na página até o visitante abrir o WhatsApp. A prévia usa `textContent` e o texto do link usa `encodeURIComponent`; não existe envio automático, armazenamento, backend ou rastreamento adicionado. Ao editar um campo, a prévia anterior é invalidada. Sem JavaScript, os contatos diretos e FAQ continuam disponíveis.
+## Validação e publicação
 
-O parâmetro `?demo=restaurante`, `construtora`, `clinica` ou `imobiliaria` acrescenta uma referência conhecida ao pedido. Outros valores são ignorados. A página inicial não publica preços. O Studio exibe preços-base **aprovados para um piloto de cinco contratos**, não vinculantes e sujeitos ao briefing e proposta definitiva. Os valores fictícios de pratos e imóveis permanecem nas demonstrações. Consulte `docs/USBRIN-STUDIO-OPERACAO.md`.
+```sh
+npm test
+npx playwright install chromium
+npm run build
+node tests/correcoes-browser.cjs
+node tests/studio-ciclo01-browser.cjs
+node tests/studio-security.cjs
+node tests/studio-export-audit.cjs
+node tests/portfolio-browser.cjs
+```
 
-## Recuperação
-
-Versão original: commit `63e47c868b6cd3b92fc8f25ecf9be61d4b57b550`, preservado na branch `backup/pre-optimization-2026-10-29`. Para desfazer a atualização, reverta o commit de integração por um novo commit, sem reescrever o histórico.
-
-## Hospedagem
-
-O GitHub Pages contém restrições para operar negócios e sites destinados principalmente a facilitar transações comerciais: https://docs.github.com/pt/pages/getting-started-with-github-pages/github-pages-limits . Antes de ampliar a operação comercial, confirme o enquadramento com o GitHub ou escolha uma hospedagem adequada. Não há checkout ou processamento de pagamento neste site.
-
-**Hospedagem selecionada para lançamento:** Cloudflare Pages Free, conectando este mesmo repositório GitHub. O build é `npm run build`, saída `dist`, com `CF_PAGES_URL` usado para atualizar o canonical e o sitemap. Para a primeira implantação, selecione `feature/usbrin-studio-mvp` como branch de produção (ainda não mesclada); após homologação, mescle PR #2 e mude a branch de produção para `main`. Consulte `docs/CLOUDFLARE-PUBLICACAO.md`. Não há checkout, cobrança, backend, alteração de DNS ou implantação Cloudflare confirmados neste commit. Os arquivos `vercel.json` e `docs/VERCEL-PUBLICACAO.md` são referências anteriores, **não** instruções para o lançamento escolhido.
-
-## Testes
-
-Instale Playwright no ambiente de desenvolvimento e disponibilize Chromium. Execute `CHROMIUM_PATH=/caminho/do/chromium node tests/browser.cjs`. O teste cria seu próprio servidor local na porta 8001 e não envia mensagens. Consulte `docs/VALIDACAO-2026-10-29.md` para resultados e limites.
-
-Para o Studio: execute `node --test tests/studio-pricing.test.cjs` e, com Playwright/Chromium instalados, `CHROMIUM_PATH=/caminho/do/chromium node tests/studio-browser.cjs`. A documentação de operação e pré-lançamento está em `docs/USBRIN-STUDIO-OPERACAO.md`.
+O script `tests/home-cta.cjs` integra a validação com as variáveis de QA descritas em [Validação pós-auditoria](docs/VALIDACAO-POS-AUDITORIA.md). A branch de correções tem workflow próprio que empacota o build depois dos testes e usa um alias separado no projeto de QA. Os procedimentos anteriores de publicação ficam no histórico. Para recuperar a versão pública, consulte os deployments anteriores do projeto Pages e o SHA associado. O snapshot anterior ao trabalho de 29 de outubro também permanece na branch `backup/pre-optimization-2026-10-29`, no commit `63e47c868b6cd3b92fc8f25ecf9be61d4b57b550`.
