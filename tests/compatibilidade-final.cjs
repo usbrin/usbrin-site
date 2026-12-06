@@ -19,12 +19,19 @@ const rules = fs.readFileSync(path.join(dist,'_headers'),'utf8').trim().split(/\
 function headersFor(route) {
   return Object.assign({},...rules.filter(([p])=>p==='/*'||p===route).map(([,h])=>h));
 }
+let protectedProbeDelivered=false;
 const server=http.createServer((req,res)=>{
   try{
-    const route=new URL(req.url,'http://localhost').pathname;
+    const url=new URL(req.url,'http://localhost');
+    const route=url.pathname;
+    if(route==='/showroom'&&url.searchParams.has('frame-probe'))res.once('finish',()=>{protectedProbeDelivered=res.statusCode===200});
     if(route==='/frame-test'){
       res.writeHead(200,{'Content-Type':mime['.html']});
-      return res.end('<!doctype html><title>Test only</title><iframe id="probe" src="/showroom"></iframe>');
+      return res.end('<!doctype html><title>Test only</title><main id="harness">Frame test</main>');
+    }
+    if(route==='/frame-control'){
+      res.writeHead(200,{'Content-Type':mime['.html']});
+      return res.end('<!doctype html><title>Control</title><main id="frame-control">Allowed</main>');
     }
     let file=path.resolve(dist,'.'+(route==='/'?'/index.html':decodeURIComponent(route)));
     if(!file.startsWith(dist+path.sep))throw Error('path');
@@ -39,6 +46,11 @@ const server=http.createServer((req,res)=>{
   const base='http://127.0.0.1:'+server.address().port;
   const results={engine,checks:[],modelCount:0};
   const record=(name,detail={})=>{results.checks.push({name,ok:true,...detail});fs.writeFileSync(path.join(out,'resultado.json'),JSON.stringify(results,null,2));};
+  const deadline=setTimeout(()=>{
+    results.error='Tempo máximo de 180 segundos excedido; a validação não foi aprovada.';
+    fs.writeFileSync(path.join(out,'resultado.json'),JSON.stringify(results,null,2));
+    console.error(results.error);process.exit(1);
+  },180000);
   let browser,context,offline,folder;
   try{
     browser=await playwright[engine].launch({headless:true});
@@ -135,12 +147,43 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(requests,[]);
     record('exportação HTML sem rede',{mode:direct?'file:// offline':'documento inicial interceptado; toda rede bloqueada',directFile:direct,embeddedImages:media.length});
     assert.deepEqual(errors,[]);
-    await page.goto(base+'/frame-test');
-    await page.locator('#probe').waitFor();
-    await page.waitForTimeout(1200);
-    const embedded=await page.frameLocator('#probe').locator('#welcome').count().catch(()=>0);
-    assert.equal(embedded,0,'Documento superior do editor não pode ser incorporado');
-    record('bloqueio de enquadramento do editor');
+    // Never enter a denied frame via Playwright: Firefox can stall in that frame.
+    // Test from a fresh, already-loaded parent and keep all observations bounded.
+    const probeContext=await browser.newContext();
+    const probe=await probeContext.newPage();
+    const probeFailures=[];
+    probe.on('requestfailed',r=>{if(r.url().includes('frame-probe=1'))probeFailures.push(r.failure()?.errorText||'request failed')});
+    await probe.goto(base+'/frame-test',{waitUntil:'domcontentloaded',timeout:10000});
+    await probe.evaluate(()=>{
+      window.probeLoaded=false;
+      const frame=document.createElement('iframe');
+      frame.id='probe';
+      frame.addEventListener('load',()=>{window.probeLoaded=true});
+      frame.src='/frame-control';
+      document.body.append(frame);
+    });
+    await probe.waitForFunction(()=>document.querySelector('#probe').contentDocument?.querySelector('#frame-control')!==null&&Boolean(document.querySelector('#probe').contentDocument?.querySelector('#frame-control')),{},{timeout:10000});
+    await probe.evaluate(()=>{
+      window.probeLoaded=false;
+      document.querySelector('#probe').src='/showroom?frame-probe=1';
+    });
+    let state;
+    for(let i=0;i<40;i++){
+      await new Promise(resolve=>setTimeout(resolve,200));
+      state=await probe.evaluate(()=>{
+        const frame=document.querySelector('#probe');
+        const doc=frame.contentDocument;
+        let href=null;
+        try{href=frame.contentWindow.location.href}catch{}
+        return {loaded:window.probeLoaded,accessible:!!doc,editor:!!doc?.querySelector('#welcome'),control:!!doc?.querySelector('#frame-control'),href};
+      });
+      assert.equal(state.editor,false,'Documento superior do editor não pode ser incorporado');
+      if(protectedProbeDelivered&&!state.control&&(state.loaded||!state.accessible||probeFailures.length>0))break;
+    }
+    assert.ok(protectedProbeDelivered,'Resposta protegida não foi entregue');
+    assert.ok(!state.control&&!state.editor&&(state.loaded||!state.accessible||probeFailures.length>0),'Bloqueio não comprovado: '+JSON.stringify(state));
+    record('bloqueio de enquadramento do editor',{positiveControl:true,protectedResponseDelivered:true,observation:state,requestFailures:probeFailures});
+    await probeContext.close();
     console.log(JSON.stringify(results));
   }catch(error){
     results.error=String(error.stack||error);
@@ -150,5 +193,6 @@ const server=http.createServer((req,res)=>{
     await offline?.close();await context?.close();await browser?.close();
     if(folder)fs.rmSync(folder,{recursive:true,force:true});
     server.close();
+    clearTimeout(deadline);
   }
 })().catch(e=>{console.error(e);process.exitCode=1});

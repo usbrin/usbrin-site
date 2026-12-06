@@ -31,6 +31,7 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - name: Validar fluxos críticos e cabeçalhos
+        timeout-minutes: 4
         run: node tests/compatibilidade-final.cjs
       - name: Guardar evidências por navegador
         if: always()
