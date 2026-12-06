@@ -1,0 +1,41 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/instrument-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root { --institucional: 'Instrument Sans',system-ui,sans-serif; --font-display: var(--institucional); --font-body: var(--institucional); }
+body,body :where(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,small,strong,span,summary,legend) { font-family:var(--institucional); }
+body:not(:has(.hero .obra)) .site-header--grouped {background:#151418;color:#fff}
+body:not(:has(.hero .obra)) .site-header--grouped .main-nav a:last-child {background:#fff;color:#19181b;padding:.72rem 1rem;border-radius:4px}
+.hero:has(.obra) {background:#f4f2ee;color:#1c1a20;padding:clamp(46px,7vw,108px) 0}
+.hero:has(.obra)::before {display:none}
+.hero:has(.obra) .hero-grid {grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px)}
+.hero:has(.obra) h1 {font-size:clamp(42px,5.2vw,78px);line-height:1.02;max-width:14ch}
+.hero:has(.obra) p {color:#49464b;line-height:1.55}
+.hero:has(.obra) .btn-primary {background:#242027;color:white}
+.hero:has(.obra) .btn-secondary {color:#302c34;border-color:#989299;background:transparent}
+.obra {margin:0;min-width:0}
+.obra img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover}
+.obra figcaption {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #aaa5ab;padding:14px 0;gap:12px;color:#26222a;font-weight:650}
+.obra small {display:block;font-size:13px;font-weight:450;color:#5e5860}
+.brand-film {margin:18px 0;color:#d8c4f2}
+.brand-film summary {cursor:pointer}
+.brand-film video {width:min(100%,480px);margin-top:12px}
+.site-footer {background:#131216;padding-block:clamp(32px,5vw,70px) 22px}
+.site-footer .footer-brand strong {display:block;margin-bottom:8px;color:white}
+.site-footer .footer-top {gap:clamp(14px,3vw,48px);padding-bottom:32px}
+.site-footer .footer-col ul {gap:7px}
+@media(max-width:800px){.hero:has(.obra) .hero-grid {grid-template-columns:1fr}.obra {max-width:620px}}
+@media(max-width:520px){.site-footer .footer-top {grid-template-columns:repeat(2,minmax(0,1fr))}.footer-contact,.footer-brand {grid-column:1/-1}}
+.type-choice {display:inline-flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.type-choice select {background:#26242c;color:#fff;border:1px solid #706b78;padding:.65em;max-width:100%}
+.tipo-site {display:block;color:#c7bed0;margin-bottom:.6em}
+.hero:has(.obra) h1 {color:#211e25}
+@media(max-width:420px){.top .top-inner {gap:6px}.top .logo small {display:none}}
+@media(max-width:360px){
+ .top .top-actions {min-width:0;gap:3px}
+ .top .brand {min-width:0}
+ .top .top-actions button {padding-inline:5px}
+}

@@ -1,0 +1,5 @@
+
+.hero{background:#142b31}.lesson-photo,.campus-photo{margin:0;overflow:hidden}.lesson-photo img{display:block;width:100%;height:clamp(330px,35vw,520px);object-fit:cover}.hero .hero-grid{align-items:center;grid-template-columns:.85fr 1.15fr}.language{border-radius:2px;border-top:4px solid #345761}.trail{background:#eaecdf}.campus-photo{grid-column:1/-1}.campus-photo img{width:100%;height:clamp(160px,19vw,290px);object-fit:cover;object-position:50% 44%}.classroom .class-grid{align-items:start}.promise-item{border-radius:0}.footer{border-top:3px solid #78894b}
+@media(max-width:780px){.hero .hero-grid{grid-template-columns:1fr}.lesson-photo img{height:clamp(250px,66vw,420px)}}
+
+.lesson-photo figcaption{background:#e4edae;color:#192e32;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero .lesson-photo figcaption p{margin:0;color:inherit;font-size:.9rem}

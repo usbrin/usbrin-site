@@ -1,0 +1,502 @@
+[
+  {
+    "nome": "Brasa & Mesa",
+    "slug": "restaurante",
+    "tipo": "Cardápio",
+    "segmento": "Gastronomia",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de cardápio foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Alto Norte Engenharia",
+    "slug": "construtora",
+    "tipo": "Institucional",
+    "segmento": "Construção",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de institucional foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Vitta Clínica",
+    "slug": "clinica",
+    "tipo": "Institucional",
+    "segmento": "Saúde",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de institucional foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 63,
+    "final": 0
+  },
+  {
+    "nome": "PrimeLar Imóveis",
+    "slug": "imobiliaria",
+    "tipo": "Catálogo",
+    "segmento": "Imóveis",
+    "classificacao": "Reformular",
+    "decisao": "A casa ocupa a abertura. Fotografias de interiores acompanham a seleção e a ficha do imóvel.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Atelier Forma",
+    "slug": "atelier",
+    "tipo": "Portfólio",
+    "segmento": "Arquitetura",
+    "classificacao": "Reformular",
+    "decisao": "O portfólio contrapõe tipografia editorial e fotografia de arquitetura. As fichas abrem a imagem correspondente a cada estudo.",
+    "inicial": 45,
+    "final": 0
+  },
+  {
+    "nome": "Fluxo",
+    "slug": "fluxo",
+    "tipo": "Apresentação de software",
+    "segmento": "Tecnologia",
+    "classificacao": "Reformular",
+    "decisao": "A captura do painel de entregas leva à ferramenta navegável. Indicadores, equipe e evolução semanal permanecem no mesmo contexto.",
+    "inicial": 62,
+    "final": 0
+  },
+  {
+    "nome": "Flor & Raiz",
+    "slug": "flor-raiz",
+    "tipo": "Loja",
+    "segmento": "Comércio",
+    "classificacao": "Reformular",
+    "decisao": "Os arranjos aparecem em fotografia na abertura, no catálogo e na ficha. A seleção de produtos continua ligada à cesta.",
+    "inicial": 67,
+    "final": 0
+  },
+  {
+    "nome": "Ponte Idiomas",
+    "slug": "ponte-idiomas",
+    "tipo": "Educação",
+    "segmento": "Educação",
+    "classificacao": "Reformular",
+    "decisao": "A fotografia de estudantes e a conversa em dupla situam a proposta de ensino. O percurso de idiomas continua interativo.",
+    "inicial": 57,
+    "final": 0
+  },
+  {
+    "nome": "Pilar Engenharia",
+    "slug": "pilar",
+    "tipo": "Portfólio",
+    "segmento": "Engenharia",
+    "classificacao": "Reformular",
+    "decisao": "A galeria apresenta referências reais de estrutura e escala. Os estudos utilizam essas imagens também ao abrir os detalhes.",
+    "inicial": 80,
+    "final": 0
+  },
+  {
+    "nome": "Nimbo Móveis",
+    "slug": "nimbo",
+    "tipo": "Catálogo",
+    "segmento": "Comércio",
+    "classificacao": "Reformular",
+    "decisao": "O catálogo, a comparação e o configurador utilizam fotografias de ambientes. Medida, acabamento e ferragens atualizam o resumo e a estimativa.",
+    "inicial": 150,
+    "final": 0
+  },
+  {
+    "nome": "Norte Contábil",
+    "slug": "norte-contabil",
+    "tipo": "Institucional",
+    "segmento": "Serviços profissionais",
+    "classificacao": "Reformular",
+    "decisao": "O demonstrativo mensal ocupa a abertura. Campos editáveis e resultados financeiros fictícios seguem reunidos no laboratório.",
+    "inicial": 70,
+    "final": 0
+  },
+  {
+    "nome": "Nexo Automação",
+    "slug": "nexo-automacao",
+    "tipo": "Apresentação de software",
+    "segmento": "Tecnologia",
+    "classificacao": "Reformular",
+    "decisao": "A abertura mostra uma execução do próprio console. O visitante acompanha as etapas e o registro de eventos no fluxo.",
+    "inicial": 6,
+    "final": 0
+  },
+  {
+    "nome": "VOLTA Tech Store",
+    "slug": "volta-tech",
+    "tipo": "Loja",
+    "segmento": "E-commerce",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de loja foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 29,
+    "final": 0
+  },
+  {
+    "nome": "Casa Patta",
+    "slug": "casa-patta",
+    "tipo": "Loja",
+    "segmento": "E-commerce",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de loja foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 110,
+    "final": 0
+  },
+  {
+    "nome": "Lume Moda",
+    "slug": "lume-moda",
+    "tipo": "Loja",
+    "segmento": "Moda",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de loja foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 133,
+    "final": 0
+  },
+  {
+    "nome": "Base Norte",
+    "slug": "base-norte",
+    "tipo": "Catálogo",
+    "segmento": "Comércio",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de catálogo foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 130,
+    "final": 0
+  },
+  {
+    "nome": "Áurea Joias",
+    "slug": "aurea-joias",
+    "tipo": "Catálogo",
+    "segmento": "Joalheria",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de catálogo foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 133,
+    "final": 0
+  },
+  {
+    "nome": "Essência Cosméticos",
+    "slug": "essencia-cosmeticos",
+    "tipo": "Catálogo",
+    "segmento": "Cosméticos",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de catálogo foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 130,
+    "final": 0
+  },
+  {
+    "nome": "Vista Hotel",
+    "slug": "vista-hotel",
+    "tipo": "Hospedagem",
+    "segmento": "Hotelaria",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de hospedagem foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 126,
+    "final": 0
+  },
+  {
+    "nome": "Motor & Forma",
+    "slug": "motor-forma",
+    "tipo": "Serviços",
+    "segmento": "Serviços",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de serviços foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 9,
+    "final": 0
+  },
+  {
+    "nome": "Vereda Planejados",
+    "slug": "vereda-planejados",
+    "tipo": "Configurador",
+    "segmento": "Móveis planejados",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de configurador foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 84,
+    "final": 0
+  },
+  {
+    "nome": "Sorriso Claro",
+    "slug": "sorriso-claro",
+    "tipo": "Institucional",
+    "segmento": "Odontologia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de institucional foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 108,
+    "final": 0
+  },
+  {
+    "nome": "Café Orvalho",
+    "slug": "cafe-orvalho",
+    "tipo": "Cardápio",
+    "segmento": "Cafeteria",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de cardápio foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 138,
+    "final": 0
+  },
+  {
+    "nome": "Helena Luz",
+    "slug": "helena-luz",
+    "tipo": "Portfólio",
+    "segmento": "Fotografia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de portfólio foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 9,
+    "final": 0
+  },
+  {
+    "nome": "Forno 82",
+    "slug": "forno-82",
+    "tipo": "Cardápio",
+    "segmento": "Gastronomia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de cardápio foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 57,
+    "final": 0
+  },
+  {
+    "nome": "Salão Orla",
+    "slug": "salao-orla",
+    "tipo": "Serviços",
+    "segmento": "Beleza",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de serviços foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 61,
+    "final": 0
+  },
+  {
+    "nome": "Eixo Consultoria",
+    "slug": "eixo-consultoria",
+    "tipo": "Institucional",
+    "segmento": "Serviços profissionais",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de institucional foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 81,
+    "final": 0
+  },
+  {
+    "nome": "Doce Mira",
+    "slug": "doce-mira",
+    "tipo": "Catálogo",
+    "segmento": "Gastronomia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de catálogo foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 57,
+    "final": 0
+  },
+  {
+    "nome": "Opala Cloud",
+    "slug": "opala-cloud",
+    "tipo": "Apresentação de software",
+    "segmento": "Tecnologia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de apresentação de software foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 69,
+    "final": 0
+  },
+  {
+    "nome": "Nara Derma",
+    "slug": "nara-derma",
+    "tipo": "Guia de atendimento",
+    "segmento": "Dermatologia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de guia de atendimento foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 39,
+    "final": 0
+  },
+  {
+    "nome": "Pausa",
+    "slug": "pausa",
+    "tipo": "Guia de atendimento",
+    "segmento": "Psicologia",
+    "classificacao": "Refinar",
+    "decisao": "Retrato, título e perguntas iniciais compõem a abertura de acolhimento. O painel de conversa ganhou separação lateral.",
+    "inicial": 39,
+    "final": 0
+  },
+  {
+    "nome": "Arena Movimento",
+    "slug": "arena-movimento",
+    "tipo": "Agenda",
+    "segmento": "Academia",
+    "classificacao": "Refinar",
+    "decisao": "A fotografia de treino ocupa duas linhas ao lado da chamada e da grade de aulas.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Aflora Spa",
+    "slug": "aflora-spa",
+    "tipo": "Guia de atendimento",
+    "segmento": "Spa",
+    "classificacao": "Refinar",
+    "decisao": "A fotografia recebeu recorte em arco. A escolha do tempo para o ritual fica junto à chamada.",
+    "inicial": 39,
+    "final": 0
+  },
+  {
+    "nome": "Linho Interiores",
+    "slug": "linho-interiores",
+    "tipo": "Portfólio",
+    "segmento": "Interiores",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de portfólio foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 33,
+    "final": 0
+  },
+  {
+    "nome": "Casa Smash",
+    "slug": "casa-smash",
+    "tipo": "Cardápio",
+    "segmento": "Hamburgueria",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de cardápio foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Aurora Eventos",
+    "slug": "aurora-eventos",
+    "tipo": "Planejador",
+    "segmento": "Eventos e buffet",
+    "classificacao": "Refinar",
+    "decisao": "A fotografia de mesa acompanha o título em itálico e a consulta de formatos ocupa uma faixa própria.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Maia Advocacia",
+    "slug": "maia-advocacia",
+    "tipo": "Guia de atendimento",
+    "segmento": "Advocacia",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de guia de atendimento foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 36,
+    "final": 0
+  },
+  {
+    "nome": "Brilho Casa",
+    "slug": "brilho-casa",
+    "tipo": "Planejador",
+    "segmento": "Limpeza",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de planejador foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 51,
+    "final": 0
+  },
+  {
+    "nome": "Luz Solar",
+    "slug": "luz-solar",
+    "tipo": "Guia de projeto",
+    "segmento": "Energia solar",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de guia de projeto foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 36,
+    "final": 0
+  },
+  {
+    "nome": "Barbearia Quadro",
+    "slug": "barbearia-quadro",
+    "tipo": "Agenda",
+    "segmento": "Barbearia",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de agenda foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Escola Trilhas",
+    "slug": "escola-trilhas",
+    "tipo": "Agenda",
+    "segmento": "Escola",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de agenda foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 54,
+    "final": 0
+  },
+  {
+    "nome": "Ofício Técnico",
+    "slug": "oficio-tecnico",
+    "tipo": "Educação",
+    "segmento": "Cursos técnicos",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de educação foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 36,
+    "final": 0
+  },
+  {
+    "nome": "Aulas Prisma",
+    "slug": "aulas-prisma",
+    "tipo": "Educação",
+    "segmento": "Cursos online",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de educação foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 36,
+    "final": 0
+  },
+  {
+    "nome": "Vértice Digital",
+    "slug": "vertice-digital",
+    "tipo": "Planejador",
+    "segmento": "Marketing",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de planejador foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 36,
+    "final": 0
+  },
+  {
+    "nome": "Casa Rio",
+    "slug": "casa-rio",
+    "tipo": "Hospedagem",
+    "segmento": "Pousada",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de hospedagem foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 54,
+    "final": 0
+  },
+  {
+    "nome": "Rota Brasil",
+    "slug": "rota-brasil",
+    "tipo": "Roteiro de viagens",
+    "segmento": "Agência de viagens",
+    "classificacao": "Refinar",
+    "decisao": "A abertura e a experiência de roteiro de viagens foram preservadas. A leitura recebeu ajustes nas superfícies identificadas.",
+    "inicial": 3,
+    "final": 0
+  },
+  {
+    "nome": "Selva Viva",
+    "slug": "selva-viva",
+    "tipo": "Roteiro de viagens",
+    "segmento": "Ecoturismo",
+    "classificacao": "Refinar",
+    "decisao": "A fotografia abre a leitura no celular. O caderno de campo e a consulta de percursos recebem divisórias tracejadas.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Ponto Filmes",
+    "slug": "ponto-filmes",
+    "tipo": "Portfólio",
+    "segmento": "Audiovisual",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de portfólio foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Grid Estúdio",
+    "slug": "grid-estudio",
+    "tipo": "Portfólio",
+    "segmento": "Design",
+    "classificacao": "Preservar",
+    "decisao": "A abertura e a experiência de portfólio foram preservadas. A inspeção inicial não apontou falha mensurável de contraste.",
+    "inicial": 0,
+    "final": 0
+  },
+  {
+    "nome": "Harmonia Lab",
+    "slug": "harmonia-lab",
+    "tipo": "Guia de projeto",
+    "segmento": "Produção musical",
+    "classificacao": "Refinar",
+    "decisao": "A sala de produção e o título dividem a abertura. O mapa da sessão ganhou uma faixa de consulta horizontal no computador.",
+    "inicial": 0,
+    "final": 0
+  }
+]

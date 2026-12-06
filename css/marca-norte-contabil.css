@@ -1,0 +1,5 @@
+
+.norte-hero{background:#f0f0e8}.norte-hero-grid{grid-template-columns:.9fr 1.1fr}.norte-hero h1{font-family:Georgia,serif;font-weight:500}.norte-hero-image{border-radius:0;background:#d5ddd1;padding:clamp(12px,2vw,30px)}.norte-hero-image img{display:block;width:100%;height:auto;object-fit:contain;box-shadow:0 8px 20px #1635291f}.norte-hero-image>span{position:static;display:block;color:#234537;background:transparent;margin:.7rem 0 0}.finance-results{background:#fcfcf6;color:#20362b;border:1px solid #899a8d;border-radius:0}.result-feature{border-block:1px solid #9fae9c}.result-grid>*,.finance-form,.norte-intro article{border-radius:0}.norte-intro article{border-top:3px solid #4b725b}.norte-method{border-top:1px solid #8f9c8f}.finance-form input{font-variant-numeric:tabular-nums}
+
+.painel-abertura{display:block}.painel-abertura:focus-visible{outline:3px solid #a78bea;outline-offset:4px}
+@media(max-width:800px){.hero-grid,.norte-hero-grid,.nexo-hero-grid{grid-template-columns:1fr}.hero-art,.norte-hero-image,.nexo-hero-image{width:100%;max-width:680px}}

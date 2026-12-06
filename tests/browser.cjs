@@ -1,7 +1,8 @@
 const fs=require('fs'), path=require('path'),http=require('http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const server=http.createServer((req,res)=>{let f=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(f.endsWith('/'))f+='index.html';try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','webp':'image/webp','png':'image/png'})[f.split('.').pop()]||'application/octet-stream');res.end(b);}catch{res.statusCode=404;res.end('Not found');}});
+require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-static.cjs')],{cwd:root});
+const server=http.createServer((req,res)=>{let f=path.join(root,'dist',decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(f.endsWith('/'))f+='index.html';try{const b=fs.readFileSync(f);res.setHeader('Content-Type',({'html':'text/html','js':'text/javascript','css':'text/css','webp':'image/webp','png':'image/png'})[f.split('.').pop()]||'application/octet-stream');res.end(b);}catch{res.statusCode=404;res.end('Not found');}});
 
 const assert=require('node:assert/strict');
 (async()=>{
@@ -20,9 +21,12 @@ const assert=require('node:assert/strict');
    const broken=await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute('href').slice(1))).map(a=>a.getAttribute('href')));
    ok(!broken.length,'Anchors: '+JSON.stringify(broken));
    if(file==='index.html'){
-    ok(!/R\$/.test(await p.locator('body').innerText()),'No public prices');
-    await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')!==null,'FAQ open');
-    await p.locator('.faq-question').first().click();ok(await p.locator('details').first().getAttribute('open')===null,'FAQ closed');
+    ok(JSON.stringify(await p.locator('.commercial-plan .commercial-price strong').allTextContents())===JSON.stringify(['R$ 345,00','R$ 595,00','R$ 895,00']),'Current public prices');
+    ok(await p.locator('#faq details').count()===15,'15 FAQ entries');
+    ok(await p.locator('#usbrin-about-title').isVisible(),'Institutional section visible');
+    ok(await p.locator('.usbrin-about-premium ol li').count()===4,'Four institutional pillars');
+    await p.locator('.faq-question').first().click();ok(await p.locator('#faq details').first().getAttribute('open')!==null,'FAQ open');
+    await p.locator('.faq-question').first().click();ok(await p.locator('#faq details').first().getAttribute('open')===null,'FAQ closed');
     if(width<=1100){
      await p.locator('.nav-toggle').click();ok(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='true','Menu opens');
      await p.locator('.mobile-nav a[href="#contato"]').first().click();ok(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='false','Menu closes on selection');
@@ -46,7 +50,11 @@ const assert=require('node:assert/strict');
  }
  await p.locator('#quote-company').fill('');await p.locator('#quote-notes').fill('');await p.locator('input[value="Contato pelo WhatsApp"]').uncheck();await p.locator('button[type="submit"]').click();ok((await p.locator('#quote-preview').innerText()).includes('A definir com a orientação'),'Optional fields empty');
  await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:8001/');
- await p.locator('[data-demo-next]').click();await p.waitForFunction(()=>document.querySelector('.demo-grid').scrollLeft>0);ok(true,'Carousel next');await p.locator('[data-demo-prev]').click();await p.waitForFunction(()=>document.querySelector('.demo-grid').scrollLeft<5);ok(true,'Carousel previous');
+ const featured = p.locator('#demonstracoes .featured-card');
+ ok(await featured.count()===6,'Six featured projects on mobile');
+ const target=await featured.first().getAttribute('href');
+ await featured.first().click();ok(new URL(p.url()).pathname.endsWith('/'+target),'Featured project opens from mobile');
+ await p.goBack();ok(await p.locator('#demonstracoes .featured-all').getAttribute('href')==='portfolio.html','Complete gallery linked');
  await p.goto('http://localhost:8001/?demo=unknown');ok(await p.locator('#quote-context').isHidden(),'Unknown parameter ignored');
  // Internal resources and all local links exist, including each demo request.
  for(const file of pages){
@@ -55,8 +63,8 @@ const assert=require('node:assert/strict');
   for(const dest of paths){const response=await p.request.get(new URL(dest,'http://localhost:8001/').href);ok(response.ok(),'Local link/resource '+dest);}
  }
  await p.setViewportSize({width:390,height:844});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../mobile-home.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../mobile-form.png'});
- await p.setViewportSize({width:1440,height:1000});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../desktop-home.png'});await p.locator('#demonstracoes').scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll('.demo-preview img')].every(i=>i.complete&&i.naturalWidth>0));ok(true,'Demo images decoded');await p.screenshot({path:root+'/../desktop-demos.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../desktop-form.png'});
- const nojs=await browser.newContext({javaScriptEnabled:false});const n=await nojs.newPage();await n.goto('http://localhost:8001/');ok(await n.locator('#quote-form').isHidden(),'No-JS form hidden');ok(await n.locator('.hero-copy').isVisible(),'No-JS content visible');await n.locator('.faq-question').first().click();ok(await n.locator('details').first().getAttribute('open')!==null,'No-JS FAQ');ok(await n.locator('.contact-actions a').count()===2,'No-JS direct contact');
+ await p.setViewportSize({width:1440,height:1000});await p.goto('http://localhost:8001/');await p.screenshot({path:root+'/../desktop-home.png'});await p.locator('#demonstracoes').scrollIntoViewIfNeeded();await p.waitForFunction(()=>[...document.querySelectorAll('#demonstracoes .featured-card img')].every(i=>i.complete&&i.naturalWidth>0));ok(true,'Demo images decoded');await p.screenshot({path:root+'/../desktop-demos.png'});await p.locator('#quote-form').scrollIntoViewIfNeeded();await p.screenshot({path:root+'/../desktop-form.png'});
+ const nojs=await browser.newContext({javaScriptEnabled:false});const n=await nojs.newPage();await n.goto('http://localhost:8001/');ok(await n.locator('#quote-form').isHidden(),'No-JS form hidden');ok(await n.locator('.hero-copy').isVisible(),'No-JS content visible');await n.locator('.faq-question').first().click();ok(await n.locator('#faq details').first().getAttribute('open')!==null,'No-JS FAQ');ok(await n.locator('.contact-actions a').count()===2,'No-JS direct contact');
  ok(errors.length===0,'No JS runtime errors');
  const output={checks,errors,networkFailures:[...new Map(network.map(x=>[x.url,x])).values()],viewports:[320,390,768,1024,1440],pages};
  console.log(JSON.stringify(output,null,2));fs.writeFileSync(root+'/../validation.json',JSON.stringify(output,null,2));await browser.close();server.close();

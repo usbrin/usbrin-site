@@ -1,0 +1,16 @@
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=300
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/privacidade.html
+  X-Robots-Tag: noindex
+
+/showroom
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+
+/showroom.html
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY

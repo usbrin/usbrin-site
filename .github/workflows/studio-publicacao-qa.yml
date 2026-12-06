@@ -1,0 +1,54 @@
+name: Publicação pontual Studio QA
+on:
+  push:
+    branches: ['qa/studio-ciclo01-20261204']
+    paths: ['.github/workflows/studio-publicacao-qa.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: usbrin-excelencia-qa-upload
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event.head_commit.message == 'QA — publicar somente o pacote 943fd57 validado'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verificar credencial de publicação existente
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Credencial de publicação Cloudflare não configurada no GitHub Actions."
+            exit 1
+          fi
+      - name: Verificar origem do pacote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/usbrin/usbrin-site/actions/runs/47411447831 --jq '.head_sha + " " + .conclusion' | grep -Fx '943fd57757073692829375c65b037d11d8cb1084 success'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-ciclo01-build
+          run-id: 47411447831
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Conferir pacote validado
+        run: |
+          test "$(find dist -type f | wc -l)" -eq 940
+          test "$(find dist -maxdepth 1 -name 'modelo-*.html' | wc -l)" -eq 50
+          test -f dist/showroom.html
+          test -f dist/_headers
+          test -f dist/_worker.js
+          test -f dist/_routes.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publicar apenas no projeto de homologação
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 25eaef72c8dbc252be724778072cb0e4
+          CI: 'true'
+        run: |
+          npx --yes wrangler@4 pages deploy dist --project-name=usbrin-excelencia-qa --branch=qa --commit-hash=943fd57757073692829375c65b037d11d8cb1084 --commit-message="Studio QA: pacote validado 943fd57" --commit-dirty=false
