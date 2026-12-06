@@ -112,14 +112,28 @@ const server=http.createServer((req,res)=>{
     await page.locator('#downloadHtml').click();
     const htmlPath=path.join(folder,'index.html');
     await (await dl).saveAs(htmlPath);
-    offline=await browser.newContext({offline:true});
-    const exported=await offline.newPage();
+    // Chromium valida file:// offline diretamente. WebKit/Firefox em Linux apresentaram
+    // erro interno / bloqueio de navegação nesse modo. Nos dois engines, entrega somente
+    // os bytes do arquivo inicial por interceptação e bloqueia absolutamente toda rede.
+    const direct=engine==='chromium';
+    const documentURL='http://offline.invalid/index.html';
+    offline=await browser.newContext({offline:direct});
     const requests=[];
-    exported.on('request',r=>{if(/^https?:/i.test(r.url()))requests.push(r.url())});
-    await exported.goto(pathToFileURL(htmlPath).href);
-    await exported.locator('h1').first().waitFor({state:'visible'});
+    if(!direct){
+      await offline.route('**/*',route=>{
+        const req=route.request();
+        if(req.url()===documentURL&&req.isNavigationRequest())return route.fulfill({path:htmlPath,contentType:'text/html; charset=utf-8'});
+        return route.abort();
+      });
+    }
+    const exported=await offline.newPage();
+    exported.on('request',r=>{if(/^https?:/i.test(r.url())&&(direct||r.url()!==documentURL||!r.isNavigationRequest()))requests.push(r.url())});
+    await exported.goto(direct?pathToFileURL(htmlPath).href:documentURL,{timeout:20000});
+    await exported.locator('h1').first().waitFor({state:'visible',timeout:10000});
+    const media=await exported.locator('img').evaluateAll(async imgs=>Promise.all(imgs.filter(i=>i.getAttribute('src')?.startsWith('data:')).map(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0})));
+    assert.ok(media.length>0&&media.every(Boolean),'Imagens incorporadas devem decodificar');
     assert.deepEqual(requests,[]);
-    record('exportação HTML file:// offline');
+    record('exportação HTML sem rede',{mode:direct?'file:// offline':'documento inicial interceptado; toda rede bloqueada',directFile:direct,embeddedImages:media.length});
     assert.deepEqual(errors,[]);
     await page.goto(base+'/frame-test');
     await page.locator('#probe').waitFor();
